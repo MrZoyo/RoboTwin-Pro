@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U10-pr534-gripper-friction: finger friction 1.0, task-scoped
+
+Port of RoboTwin PR #534 (bsy24, closed without merge; head
+845ae6d138c7081e2f5d791e3a2953d4778e8735) behind a switch. With the
+default material (friction 0.5) a clamped part whose contact faces are
+not parallel to the finger pads is squeezed and turns in the hand, as
+the skillet handle in place_bread_skillet does. With the switch on,
+load_robot gives the collision shapes of the robot.gripper_name links a
+material with static and dynamic friction 1.0 and restitution 0. The
+statements are those of the PR; the PR reads a task-config key instead,
+but demo_clean.yml is shared by all 50 tasks, so here the fix acts only
+in the task listed in _mp_fixes.TASK_SCOPE: place_bread_skillet.
+
+Physics change. Scene draws and object poses after setup are unchanged,
+but the dynamics of every grasp in place_bread_skillet change, so its
+seed lists and data must be made with the switch on. Other tasks run the
+upstream code even with the switch on.
+
+Upstream-PR: RoboTwin-Platform/RoboTwin#534 (not merged)
+Fix-Id: U10-pr534-gripper-friction
+---
+ envs/_base_task.py | 8 ++++++++
+ envs/_mp_fixes.py  | 3 +++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index acdb47b06bda6c8aa6874f6883964ac67fab6ade..c1a269402affc4ab5d9ecb1240bd5f8599508944 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -405,6 +405,14 @@ class Base_Task(gym.Env):
+         else:
+             self.robot.reset(self.scene, self.need_topp, **kwags)
+ 
++        if _mp_fixes.on("U10-pr534-gripper-friction") and _mp_fixes.in_scope("U10-pr534-gripper-friction", self.task_name):
++            material = self.scene.create_physical_material(_mp_fixes.GRIPPER_FRICTION, _mp_fixes.GRIPPER_FRICTION, 0)
++            for entity in (self.robot.left_entity, self.robot.right_entity):
++                for link in entity.get_links():
++                    if link.get_name() in self.robot.gripper_name:
++                        for shape in link.get_collision_shapes():
++                            shape.set_physical_material(material)
++
+         for link in self.robot.left_entity.get_links():
+             link: sapien.physx.PhysxArticulationLinkComponent = link
+             link.set_mass(1)
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index d667ebdacdf52913bd0cfd25549d88a06fe6e71e..16ad403b222535ef58854d596a406b2fe2433b36 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -73,13 +73,16 @@ KNOWN: dict[str, str] = {
+     "P01-planner-attempt-bound": "cuRobo planning is bounded by max_attempts only; the default 10 s wall-clock timeout no longer cuts it short (not reported upstream).",
+     "P02-curobo-reduction-fix": "cuRobo is imported from the patched overlay named by MP_CUROBO_OVERLAY, whose L-BFGS block sums no longer read stale shared memory (not reported upstream).",
+     "S01-pr537-settle-damping": "Port of RoboTwin PR #537 (closed without merge, head f4581ab6): angular damping 5.0 on every dynamic body while objects settle and are checked in check_stable, then restored. Physics change; acts only in the TASK_SCOPE tasks dump_bin_bigbin, shake_bottle, shake_bottle_horizontally and pick_diverse_bottles.",
++    "U10-pr534-gripper-friction": "Port of RoboTwin PR #534 (closed without merge, head 845ae6d1): the collision shapes of the gripper finger links get a material with static and dynamic friction 1.0 (restitution 0). Physics change; acts only in the TASK_SCOPE task place_bread_skillet.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "S01-pr537-settle-damping": ("dump_bin_bigbin", "shake_bottle", "shake_bottle_horizontally", "pick_diverse_bottles"),
++    "U10-pr534-gripper-friction": ("place_bread_skillet",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
++GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+ 
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"

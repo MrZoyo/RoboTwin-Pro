@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] P01-planner-attempt-bound: bound cuRobo planning by attempts,
+ not wall clock
+
+CuroboPlanner.plan_path and plan_batch build MotionGenPlanConfig(max_attempts=10)
+and keep cuRobo's default timeout of 10 s. cuRobo stops its attempt loops once
+that much wall-clock time has passed, so whether the scripted expert finds a plan
+depends on how busy the machine is. With the switch on, both sites pass
+timeout=1.0e6, so planning is bounded by the 10 attempts only. With the switch
+off, envs/robot/planner.py is unchanged. Not reported upstream; upstream 1170211
+still has the same two lines.
+
+Fix-Id: P01-planner-attempt-bound
+---
+ envs/_mp_fixes.py     | 1 +
+ envs/robot/planner.py | 5 +++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 1943e7aa4a6c383dd41cc387663ca0e8f592b7ed..df113bdb5e9a2cbe5f2d0e1d9e75d147c2aedef6 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -52,6 +52,7 @@ KNOWN: dict[str, str] = {
+     "U06-up-991ac96-a2b-woodenblock": "Backport 991ac96: place_a2b_left/right never draw 086_woodenblock as the grasped object A.",
+     "U07-up-b7de34c-antiparallel": "Backport the b7de34c transforms.py part: opposite-direction alignment rotates 180 degrees instead of not at all.",
+     "U09-up-b7de34c-hanging-mug-instr": "Backport the b7de34c hanging_mug.json fix: read the corrected template copy that names the right arm for hanging.",
++    "P01-planner-attempt-bound": "cuRobo planning is bounded by max_attempts only; the default 10 s wall-clock timeout no longer cuts it short (not reported upstream).",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+diff --git a/envs/robot/planner.py b/envs/robot/planner.py
+index 21ae43267859777734248561e405f5b9643a7462..81053da723e128988733f44d28b91f12e66aa344 100644
+--- a/envs/robot/planner.py
++++ b/envs/robot/planner.py
+@@ -8,6 +8,7 @@ import toppra as ta
+ from mplib.sapien_utils import SapienPlanner, SapienPlanningWorld
+ import transforms3d as t3d
+ import envs._GLOBAL_CONFIGS as CONFIGS
++from .. import _mp_fixes
+ 
+ 
+ try:
+@@ -132,7 +133,7 @@ try:
+                 joint_names=self.active_joints_name,
+             )
+             # plan
+-            plan_config = MotionGenPlanConfig(max_attempts=10)
++            plan_config = MotionGenPlanConfig(max_attempts=10, timeout=1.0e6) if _mp_fixes.on("P01-planner-attempt-bound") else MotionGenPlanConfig(max_attempts=10)
+             if constraint_pose is not None:
+                 pose_cost_metric = PoseCostMetric(
+                     hold_partial_pose=True,
+@@ -217,7 +218,7 @@ try:
+             joint_angles_cuda = torch.cat([joint_angles_cuda] * num_poses, dim=0)
+             start_joint_states = JointState.from_position(joint_angles_cuda, joint_names=self.active_joints_name)
+             # plan
+-            plan_config = MotionGenPlanConfig(max_attempts=10)
++            plan_config = MotionGenPlanConfig(max_attempts=10, timeout=1.0e6) if _mp_fixes.on("P01-planner-attempt-bound") else MotionGenPlanConfig(max_attempts=10)
+             if constraint_pose is not None:
+                 pose_cost_metric = PoseCostMetric(
+                     hold_partial_pose=True,

@@ -1,0 +1,278 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] mp-fixes: add runtime fix switches
+
+Add envs/_mp_fixes.py. It reads the JSON fix profile named by
+MP_ROBOTWIN_FIX_PROFILE once; without the variable every fix is off.
+It provides on(), on_any(), the KNOWN registry, the asset contact-point
+override table with apply_asset_overrides(), and record() for metadata.
+
+No fix is registered and no upstream file changes in this commit.
+---
+ envs/_mp_fixes.py | 256 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 256 insertions(+)
+ create mode 100644 envs/_mp_fixes.py
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..159823fb44c4f017d7e083703b7eaf87e427c5e5
+--- /dev/null
++++ b/envs/_mp_fixes.py
+@@ -0,0 +1,256 @@
++"""Runtime switches for the model-profiling RoboTwin patch set.
++
++Every fix in the patch set has one ID. Patched code only ever takes one of
++these forms, so that with every switch off the code is the upstream code:
++
++    if _mp_fixes.on("ID"):
++        new
++    else:
++        old
++
++    if _mp_fixes.on("ID"):
++        added statements
++
++    value = new if _mp_fixes.on("ID") else old
++
++The switches come from one JSON file named by the MP_ROBOTWIN_FIX_PROFILE
++environment variable (an absolute path). If the variable is not set, every
++switch is off. The file is read once and cached:
++
++    {"schema": 1, "name": "corrected", "fixes": {"A01-bottle19-contact": true}}
++
++A missing file, invalid JSON, a wrong schema, an unregistered ID or a value
++that is not a boolean raises an error instead of being ignored.
++
++This module uses only the standard library and numpy, and imports nothing
++from the rest of RoboTwin.
++"""
++
++from __future__ import annotations
++
++import copy
++import hashlib
++import json
++import math
++import os
++
++import numpy as np
++
++ENV_VAR = "MP_ROBOTWIN_FIX_PROFILE"
++SCHEMA = 1
++
++# Fix ID -> one-line description. Each patch registers its own ID here.
++KNOWN: dict[str, str] = {
++}
++
++# (modelname, model_id) -> override of the contact points in model_data{N}.json.
++#   "fix": the fix ID that switches this entry on
++#   "contact_point_height_m": every contact matrix gets local y translation
++#       pose[1][3] = height / scale[1], i.e. this height in metres
++#   "post_rotation_rpy_deg" (optional): static-frame xyz Euler angles in degrees;
++#       the rotation is right-multiplied onto each local contact rotation
++#   "when_local_axis_up" (optional): "+x", "-x", "+y", "-y", "+z" or "-z"; the override
++#       applies only when that local axis of the placed actor has world z > 0.5
++ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
++}
++
++# Fix IDs that use the loader hook in envs/utils/create_actor.py.
++ASSET_FIX_IDS = tuple(sorted({entry["fix"] for entry in ASSET_OVERRIDES.values()}))
++
++_PROFILE_KEYS = {"schema", "name", "fixes", "description"}
++_AXES = {"+x": (1, 0), "-x": (-1, 0), "+y": (1, 1), "-y": (-1, 1), "+z": (1, 2), "-z": (-1, 2)}
++_profile = None
++_asset_log = []
++
++
++def _load_profile():
++    global _profile
++    if _profile is not None:
++        return _profile
++    path = os.environ.get(ENV_VAR)
++    if path is None:
++        _profile = {"path": None, "sha256": None, "name": None, "fixes": {}}
++        return _profile
++    if not path or not os.path.isabs(path):
++        raise ValueError(f"{ENV_VAR} must be an absolute path to a fix profile, got {path!r}")
++    with open(path, "rb") as stream:
++        raw = stream.read()
++    try:
++        data = json.loads(raw.decode("utf-8"))
++    except ValueError as error:
++        raise ValueError(f"Fix profile {path} is not valid JSON: {error}") from error
++    if not isinstance(data, dict):
++        raise ValueError(f"Fix profile {path} must be a JSON object")
++    unknown_keys = set(data) - _PROFILE_KEYS
++    if unknown_keys:
++        raise ValueError(f"Fix profile {path} has unknown keys: {sorted(unknown_keys)}")
++    if type(data.get("schema")) is not int or data["schema"] != SCHEMA:
++        raise ValueError(f"Fix profile {path} must have schema {SCHEMA}, got {data.get('schema')!r}")
++    if not isinstance(data.get("name"), str) or not data["name"]:
++        raise ValueError(f"Fix profile {path} needs a non-empty string name")
++    fixes = data.get("fixes")
++    if not isinstance(fixes, dict):
++        raise ValueError(f"Fix profile {path} needs a fixes object")
++    for fix_id, value in fixes.items():
++        if fix_id not in KNOWN:
++            raise KeyError(f"Fix profile {path} names unregistered fix {fix_id!r}")
++        if type(value) is not bool:
++            raise ValueError(f"Fix profile {path}: {fix_id} must be true or false, got {value!r}")
++    _profile = {
++        "path": path,
++        "sha256": hashlib.sha256(raw).hexdigest(),
++        "name": data["name"],
++        "fixes": dict(fixes),
++    }
++    return _profile
++
++
++def on(fix_id: str) -> bool:
++    """Return whether a registered fix is switched on."""
++    if fix_id not in KNOWN:
++        raise KeyError(f"Unregistered fix ID {fix_id!r}")
++    return _load_profile()["fixes"].get(fix_id, False)
++
++
++def on_any(*fix_ids: str) -> bool:
++    """Return whether any of the registered fixes is switched on."""
++    states = [on(fix_id) for fix_id in fix_ids]
++    return any(states)
++
++
++def _scale_y(scale):
++    if isinstance(scale, (int, float)) and not isinstance(scale, bool):
++        value = float(scale)
++    elif isinstance(scale, (list, tuple)) and len(scale) == 3:
++        value = float(scale[1])
++    else:
++        raise ValueError(f"model_data scale must be a number or a 3-element list, got {scale!r}")
++    if not math.isfinite(value) or value == 0:
++        raise ValueError(f"model_data scale y must be finite and non-zero, got {value!r}")
++    return value
++
++
++def _euler_sxyz(ai, aj, ak):
++    # Same arithmetic as transforms3d.euler.euler2mat(ai, aj, ak, axes="sxyz").
++    si, sj, sk = math.sin(ai), math.sin(aj), math.sin(ak)
++    ci, cj, ck = math.cos(ai), math.cos(aj), math.cos(ak)
++    cc, cs = ci * ck, ci * sk
++    sc, ss = si * ck, si * sk
++    matrix = np.eye(3)
++    matrix[0, 0] = cj * ck
++    matrix[0, 1] = sj * sc - cs
++    matrix[0, 2] = sj * cc + ss
++    matrix[1, 0] = cj * sk
++    matrix[1, 1] = sj * ss + cc
++    matrix[1, 2] = sj * cs - sc
++    matrix[2, 0] = -sj
++    matrix[2, 1] = cj * si
++    matrix[2, 2] = cj * ci
++    return matrix
++
++
++def _local_axis_world_z(pose, axis):
++    """World z component of a local axis of a pose given as .q (w, x, y, z) or a 7-element sequence."""
++    q = getattr(pose, "q", None)
++    if q is None:
++        values = list(pose)
++        if len(values) != 7:
++            raise ValueError(f"pose must have .q or 7 elements (x, y, z, qw, qx, qy, qz), got {pose!r}")
++        q = values[3:]
++    q = np.asarray(q, dtype=np.float64).reshape(4)
++    norm = np.linalg.norm(q)
++    if not np.isfinite(norm) or norm == 0:
++        raise ValueError(f"pose quaternion must be finite and non-zero, got {q.tolist()}")
++    w, x, y, z = q / norm
++    # Third row of the rotation matrix: world z of the local x, y and z axes.
++    row = (2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y))
++    sign, index = _AXES[axis]
++    return float(sign * row[index])
++
++
++def apply_asset_overrides(modelname, model_id, model_data, pose=None):
++    """Return model_data with the contact-point override for this asset variant applied.
++
++    Only applies when (modelname, int(model_id)) has a table entry and its fix
++    is switched on. An entry with "when_local_axis_up" applies only when that
++    local axis of `pose` (the actor's placement pose) points up; otherwise, or
++    without a pose, the data is unchanged and the skip is logged. The original
++    dict is not modified: a shallow copy is returned with a new
++    contact_points_pose list. Missing or empty contact points are returned
++    unchanged. Every applied or skipped override is logged for record().
++    """
++    if model_id is None or not isinstance(model_data, dict):
++        return model_data
++    entry = ASSET_OVERRIDES.get((str(modelname), int(model_id)))
++    if entry is None or not on(entry["fix"]):
++        return model_data
++    poses = model_data.get("contact_points_pose")
++    if not poses:
++        return model_data
++    axis = entry.get("when_local_axis_up")
++    world_z = None
++    if axis is not None:
++        if axis not in _AXES:
++            raise ValueError(f"{modelname} v{model_id}: unknown when_local_axis_up {axis!r}")
++        world_z = None if pose is None else _local_axis_world_z(pose, axis)
++        if world_z is None or not world_z > 0.5:
++            _asset_log.append({
++                "fix": entry["fix"],
++                "modelname": str(modelname),
++                "model_id": int(model_id),
++                "skipped": "no pose given" if world_z is None else f"local {axis} not up",
++                "local_axis_world_z": world_z,
++            })
++            return model_data
++    before = copy.deepcopy(poses)
++    scale_y = _scale_y(model_data.get("scale"))
++    height = float(entry["contact_point_height_m"])
++    local_y = height / scale_y
++    rpy_deg = entry.get("post_rotation_rpy_deg")
++    post_rotation = None
++    if rpy_deg is not None:
++        post_rotation = _euler_sxyz(*np.deg2rad(np.asarray(rpy_deg, dtype=np.float64)))
++    after = []
++    for index, pose in enumerate(before):
++        matrix = np.asarray(pose, dtype=np.float64)
++        if matrix.shape != (4, 4) or not np.all(np.isfinite(matrix)):
++            raise ValueError(f"{modelname} v{model_id}: contact_points_pose[{index}] "
++                             "is not a finite 4x4 matrix")
++        matrix[1, 3] = local_y
++        if post_rotation is not None:
++            matrix[:3, :3] = matrix[:3, :3] @ post_rotation
++        after.append(matrix.tolist())
++    result = dict(model_data)
++    result["contact_points_pose"] = after
++    _asset_log.append({
++        "fix": entry["fix"],
++        "modelname": str(modelname),
++        "model_id": int(model_id),
++        "field": "contact_points_pose",
++        "scale_y": scale_y,
++        "contact_point_height_m": height,
++        "local_y": local_y,
++        "post_rotation_rpy_deg": None if rpy_deg is None else list(rpy_deg),
++        "when_local_axis_up": axis,
++        "local_axis_world_z": world_z,
++        "before": before,
++        "after": copy.deepcopy(after),
++    })
++    return result
++
++
++def record() -> dict:
++    """Describe the active profile and every asset override applied so far."""
++    profile = _load_profile()
++    return {
++        "profile_path": profile["path"],
++        "profile_sha256": profile["sha256"],
++        "profile_name": profile["name"],
++        "enabled": sorted(fix_id for fix_id, value in profile["fixes"].items() if value),
++        "asset_overrides_applied": copy.deepcopy(_asset_log),
++    }
++
++
++def reset_asset_record():
++    """Forget logged asset overrides, e.g. at the start of a new episode."""
++    _asset_log.clear()

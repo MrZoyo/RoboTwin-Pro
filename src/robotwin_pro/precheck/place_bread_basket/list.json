@@ -1,0 +1,1114 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Lift the light brown porous bread and set it in the breadbasket for holding bread.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base0",
+        "{a}": "right"
+      },
+      "instruction": "Transfer the round bread with braided top to the breadbasket for dough.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Move the cuboid bread from the table into the palm-sized breadbasket.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base5",
+        "{C}": "075_bread/base6",
+        "{a}": "dual"
+      },
+      "instruction": "Pick up both the bread with rounded edges and the brown bread loaf for the breadbasket shaped like a bowl.",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base6",
+        "{a}": "dual"
+      },
+      "instruction": "Put the light golden brown bread and the golden bread inside the white oval breadbasket.",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Ensure the bread with warm golden color and the bread with golden-brown crust are both inside the light brown basket for bread.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base0",
+        "{a}": "dual"
+      },
+      "instruction": "Deposit the soft golden bread and the golden brown bread with braided design inside the beige breadbasket.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Pick the medium bread with rounded sides using the right arm and set it in the light beige rectangular breadbasket.",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Move both breads, the soft golden baked bread and the bread block with light patches, into the smooth beige breadbasket.",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Deposit the small golden baked bread and the hand-sized oval loaf inside the basket with light brown weaving.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Grab the hand-sized bread block and the square-shaped bread and put them in the two-hand-sized breadbasket.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Place the light brown bread with ridges and the bread loaf with uneven edges in the synthetic material breadbasket.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Collect the golden bread loaf and the bread with golden-brown crust in the smooth beige breadbasket.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base0",
+        "{a}": "dual"
+      },
+      "instruction": "Put the bread block with light patches and the bread with golden crust inside the medium-sized rectangular breadbasket.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base5",
+        "{C}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Relocate the rounded square loaf and the rectangular bread soft inside into the basket the round breadbasket.",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Deposit the rectangular bread soft inside and the square loaf of bread inside the woven plastic breadbasket.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base6",
+        "{a}": "dual"
+      },
+      "instruction": "Move both breads, the soft golden baked bread and the bread with rounded corners, into the beige plastic breadbasket.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base0",
+        "{a}": "right"
+      },
+      "instruction": "Place the smooth crusty small bread in the spiral ridged breadbasket.",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Lift the fluffy baked bread and set it in the medium plastic breadbasket oval shape.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Take the soft golden bread and the doughy and soft bread from the table to the brown breadbasket.",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to transfer the golden brown loaf-shaped bread to the light beige rectangular breadbasket.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base5",
+        "{a}": "dual"
+      },
+      "instruction": "Ensure the golden bread loaf with soft inside and the medium bread with rounded sides are both inside the smooth textured breadbasket.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Take the cuboid bread and the small loaf with curved top from the table to the oval breadbasket.",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to transfer the bread loaf with bumpy surface to the smooth textured brown breadbasket.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base5",
+        "{a}": "dual"
+      },
+      "instruction": "Relocate the soft golden baked bread and the bread with soft texture into the basket the spiral ridged breadbasket.",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Set the two breads the rectangular bread soft inside and the soft brown bread in the beige plastic breadbasket.",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base5",
+        "{a}": "dual"
+      },
+      "instruction": "Place both breads the bread block with light patches and the bread with rounded edges into the textured beige breadbasket.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Put the small bread and the square-shaped bread inside the white oval breadbasket.",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Relocate the golden bread loaf from the table to the breadbasket shaped like a bowl.",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base0",
+        "{a}": "right"
+      },
+      "instruction": "Place the soft golden bread in the oval basket for bread.",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base3",
+        "{a}": "dual"
+      },
+      "instruction": "Transfer both the soft brown bread and the small golden brown bread to the two-hand-sized breadbasket.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Move the single bread the small loaf with curved top into the plastic breadbasket with mesh sides.",
+      "seed": 100036,
+      "shard_index": 3,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base6",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Transfer both the slice-shaped bread and the doughy and soft bread to the light and textured breadbasket.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Place the light brown loaf with smooth sides and the cuboid bread in the palm-sized breadbasket.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Take the cuboid bread and the light golden brown bread from the table to the breadbasket with smooth woven texture.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Move every bread, the golden bread loaf and the bread with firm crust edges, into the smooth beige breadbasket.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base0",
+        "{C}": "075_bread/base6",
+        "{a}": "dual"
+      },
+      "instruction": "Relocate the round bread with braided top and the bread with firm crust edges into the basket the white oval breadbasket.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base2",
+        "{B}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to place the square loaf of bread in the beige basket for holding bread.",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Take the soft bread and drop it in the beige basket with white grid design.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base0",
+        "{a}": "left"
+      },
+      "instruction": "Deposit the light golden brown bread and the soft golden bread inside the breadbasket with wicker weave pattern.",
+      "seed": 100045,
+      "shard_index": 4,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Collect the golden bread loaf and the bread loaf with uneven edges in the breadbasket with wicker weave pattern.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base5",
+        "{C}": "075_bread/base6",
+        "{a}": "dual"
+      },
+      "instruction": "Take the medium bread with rounded sides and the soft golden baked bread from the table to the oval-shaped breadbasket.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base0",
+        "{a}": "right"
+      },
+      "instruction": "Pick the golden bread loaf with soft inside using the right arm and set it in the breadbasket with textured sides.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base5",
+        "{a}": "dual"
+      },
+      "instruction": "Deposit the cuboid bread and the bread with soft texture inside the medium oval basket for bread.",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base4",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base5",
+        "{a}": "dual"
+      },
+      "instruction": "Lift the soft bread and the bread with soft texture and place them in the smooth beige breadbasket.",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base1",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Move every bread, the soft bread and the bread block with light patches, into the breadbasket with smooth woven texture.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base1",
+        "{B}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Set the golden brown loaf-shaped bread inside the basket the basket for carrying bread beige.",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Set the smooth loaf with rounded edges inside the basket the light brown basket for bread.",
+      "seed": 100055,
+      "shard_index": 5,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base3",
+        "{B}": "075_bread/base3",
+        "{C}": "075_bread/base1",
+        "{a}": "dual"
+      },
+      "instruction": "Pick up both the hand-sized oval loaf and the light golden brown bread for the brown breadbasket.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "076_breadbasket/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Transfer the small golden brown bread to the light and textured breadbasket.",
+      "seed": 100057,
+      "shard_index": 5,
+      "shard_pos": 7
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "task": "place_bread_basket",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100001,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100003,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100011,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100014,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100021,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100036,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100040,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100045,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100052,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100054,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100055,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100057,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

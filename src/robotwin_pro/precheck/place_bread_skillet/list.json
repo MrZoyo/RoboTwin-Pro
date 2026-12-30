@@ -1,0 +1,1142 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Set the light brown bread with ridges inside the hefty black skillet.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Lift the medium skillet with rough outside with the left arm while the other arm places the bread block with light patches.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Hold the black cooking tool skillet in the left arm while the other arm transfers the light brown bread with ridges.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Hold the gray pan up and transfer the golden crusted bread slice into it.",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Move the fluffy baked bread from the table into the smooth non-stick skillet.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Hold the versatile skillet for stovetop cooking in the left arm while the other arm transfers the hand-sized bread block.",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Lift and hold the dark pan with sturdy grip with the left arm while placing the bread with warm golden color inside.",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Position the light golden brown bread inside the pan-shaped black skillet.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base6",
+        "{a}": "right"
+      },
+      "instruction": "Raise the metal skillet, then place the brown bread loaf inside with the other arm.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Position the rounded square loaf inside the skillet with sturdy material.",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Lift the skillet the pan with dark finish and place the small loaf with curved top inside it.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Lift both objects and set the bread with golden surface color inside the skillet with extended grip handle.",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Raise the round skillet with open handle end with the right arm; the other arm places the light brown bread with ridges.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Hold the smooth cast iron skillet in one arm; place the fluffy baked bread with the other.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Lift and hold the smooth round cooking skillet with the right arm while placing the bread block with light patches inside.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Move and hold the metal skillet, then place the hand-sized oval loaf inside.",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Set the bread with golden-brown crust inside the smooth non-stick skillet.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Pick up the square-shaped bread and put it in the black cooking tool skillet.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Pick up the bread with rounded edges and set it inside the held the solid dark-colored round pan.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Place the bread with firm crust edges inside the black skillet with long handle.",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Set the golden bread loaf inside the skillet with extended grip handle.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Raise the versatile skillet for stovetop cooking with the left arm; the other arm places the sponge-textured golden bread.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Lift both objects and set the golden brown loaf-shaped bread inside the smooth non-stick skillet.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Hold the round cooking pan up and transfer the golden bread loaf into it.",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm for the smooth round pan made of iron; the other arm moves the golden brown loaf-shaped bread.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Keep the heavy black cooking skillet lifted while putting the light brown loaf with smooth sides into it.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Position the golden bread inside the heavy cast iron skillet.",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Hold the rounded skillet with a holey handle with the right arm; the other arm places the fluffy baked bread.",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm for the skillet with wide round base and the other arm for the golden bread.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Place the golden bread loaf inside the round skillet with handle.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base3",
+        "{B}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Transfer the golden bread loaf into the smooth cast iron skillet.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base1",
+        "{a}": "left"
+      },
+      "instruction": "Move and hold the dark pan with sturdy grip, then place the bread with rough texture inside.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Raise the black skillet for frying foods, then place the golden baked bread inside with the other arm.",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm for the black skillet with smooth base and the other arm for the golden bread.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Set the cuboid bread inside the flat-bottomed skillet with long handle.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Put the bread with golden surface color into the center of the pan-shaped black skillet.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Keep the skillet with black cooking surface raised with the right arm; the other arm places the smooth loaf with rounded edges.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Grab the slice-shaped bread and place it in the round skillet with handle.",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Place the brown loaf from the table into the lifted the skillet with sturdy material.",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Move the soft square bread into the round skillet with open handle end while keeping the skillet raised.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Move and hold the skillet for frying food, then place the soft square bread inside.",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "right"
+      },
+      "instruction": "Keep the gray skillet for stovetop cooking lifted while putting the smooth loaf with rounded edges into it.",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Lift the soft square bread and place it inside the versatile skillet for stovetop cooking.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base0",
+        "{B}": "075_bread/base3",
+        "{a}": "left"
+      },
+      "instruction": "Keep the flat-bottom skillet lifted while putting the smooth loaf with rounded edges into it.",
+      "seed": 100055,
+      "shard_index": 5,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Transfer the rounded square loaf into the round cooking pan.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base6",
+        "{a}": "left"
+      },
+      "instruction": "Keep the skillet with extended grip handle raised with the left arm; the other arm places the bread with firm crust edges.",
+      "seed": 100058,
+      "shard_index": 5,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "right"
+      },
+      "instruction": "Move and hold the dark pan with sturdy grip, then place the square-shaped bread piece inside.",
+      "seed": 100059,
+      "shard_index": 5,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Hold the round pan with hole in handle with the left arm; the other arm places the bread with rounded edges.",
+      "seed": 100060,
+      "shard_index": 6,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base2",
+        "{B}": "075_bread/base1",
+        "{a}": "right"
+      },
+      "instruction": "Hold the skillet with sturdy material in the right arm while the other arm transfers the cuboid bread.",
+      "seed": 100061,
+      "shard_index": 6,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "106_skillet/base1",
+        "{B}": "075_bread/base5",
+        "{a}": "left"
+      },
+      "instruction": "Keep the heavy black cooking skillet lifted while putting the medium-sized bread piece into it.",
+      "seed": 100062,
+      "shard_index": 6,
+      "shard_pos": 2
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+    "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "task": "place_bread_skillet",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100009,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100011,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100012,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100024,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100029,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100030,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100034,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100038,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100039,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100040,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100055,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100057,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100058,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100059,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100060,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100061,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100062,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

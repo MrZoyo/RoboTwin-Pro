@@ -1,0 +1,164 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X04-plus-robot-init: RoboTwin 2.0-Plus initial joint noise
+
+Port of the initial robot state perturbation of RoboTwin 2.0-Plus (the
+block after move_to_homestate() in _init_task_env_) with the values of
+its task_config/demo_robot_state.yml. With the switch on, the arm joint
+targets of both arms become home + N(0, 0.1) rad, clipped to +-0.225 rad
+around home (Robot.set_arm_joints, zero velocity targets), and with
+probability 0.25 both grippers are set to 0.05 or 0.95 (Robot.set_gripper),
+each chosen with probability 0.5. Draws in the upstream order, from the
+global np.random stream reseeded by _mp_plus.swapped() and restored
+afterwards.
+
+Physical change: the robot's initial state differs from the base run of
+the same seed; the scene draws are unchanged. As upstream, the gripper
+values are set before together_open_gripper(), which then opens both
+grippers; the record therefore also has the gripper values and the real
+arm joints after it (at set_origin_endpose), besides home, noisy targets
+and the gripper values that were set. Plus's prints go to the record.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X04-plus-robot-init
+---
+ envs/_base_task.py | 56 +++++++++++++++++++++++++++++++++++++++++++---
+ envs/_mp_fixes.py  |  3 ++-
+ envs/_mp_plus.py   |  7 ++++++
+ 3 files changed, 62 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index fa5d0308171865d078188a8dd10f8d6e673324c9..10e11cf089700b831fc3048615008cc3e3269b90 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -84,7 +84,7 @@ class Base_Task(gym.Env):
+         self.crazy_random_light_rate = random_setting.get("crazy_random_light_rate", 0)
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -127,6 +127,48 @@ class Base_Task(gym.Env):
+         self.load_robot(**kwags)
+         self.load_camera(**kwags)
+         self.robot.move_to_homestate()
++        if _mp_fixes.on("X04-plus-robot-init"):
++            from . import _mp_plus
++            robot_cfg = _mp_plus.PARAMS["X04-plus-robot-init"]
++            with _mp_plus.swapped("X04-plus-robot-init", "robot"):
++                joint_std = robot_cfg.get("joint_std", 0.1)
++                max_clip_rad = robot_cfg.get("max_clip_rad", 0.5)
++                gripper_extreme_prob = robot_cfg.get("gripper_extreme_prob", 0.8)
++                apply_to_both = robot_cfg.get("apply_to_both_arms", True)
++
++                # Get home joints (as lists first)
++                left_home_list = self.robot.get_left_arm_jointState()[:-1]   # exclude gripper
++                right_home_list = self.robot.get_right_arm_jointState()[:-1]
++
++                left_home = np.array(left_home_list)
++                right_home = np.array(right_home_list)
++
++                # Gaussian noise
++                left_noise = np.random.normal(0, joint_std, len(left_home))
++                right_noise = np.random.normal(0, joint_std, len(right_home)) if apply_to_both else np.zeros_like(left_noise)
++
++                # Clip to allowed range
++                left_noisy = np.clip(left_home + left_noise, left_home - max_clip_rad, left_home + max_clip_rad)
++                right_noisy = np.clip(right_home + right_noise, right_home - max_clip_rad, right_home + max_clip_rad)
++
++                # Apply to robot
++                self.robot.set_arm_joints(left_noisy.tolist(), np.zeros(len(left_noisy)).tolist(), "left")
++                if apply_to_both:
++                    self.robot.set_arm_joints(right_noisy.tolist(), np.zeros(len(right_noisy)).tolist(), "right")
++
++                # Gripper extremes (optional, controlled by prob)
++                gripper_extreme = bool(np.random.rand() < gripper_extreme_prob)
++                left_g = right_g = None
++                if gripper_extreme:
++                    left_g = np.random.choice([0.05, 0.95])
++                    right_g = np.random.choice([0.05, 0.95]) if apply_to_both else left_g
++                    self.robot.set_gripper(left_g, "left")
++                    if apply_to_both:
++                        self.robot.set_gripper(right_g, "right")
++            _mp_plus.note("X04-plus-robot-init", left_home=left_home.tolist(), right_home=right_home.tolist(),
++                          left_noisy=left_noisy.tolist(), right_noisy=right_noisy.tolist(),
++                          gripper_extreme=gripper_extreme, left_gripper_set=None if left_g is None else float(left_g),
++                          right_gripper_set=None if right_g is None else float(right_g))
+ 
+         render_freq = self.render_freq
+         self.render_freq = 0
+@@ -134,6 +176,14 @@ class Base_Task(gym.Env):
+         self.render_freq = render_freq
+ 
+         self.robot.set_origin_endpose()
++        if _mp_fixes.on("X04-plus-robot-init"):
++            from . import _mp_plus
++            # together_open_gripper() above has run since the perturbation: the state the episode starts from.
++            _mp_plus.note("X04-plus-robot-init",
++                          after_open_gripper={"left_gripper": self.robot.get_left_gripper_val(),
++                                              "right_gripper": self.robot.get_right_gripper_val(),
++                                              "left_arm_real": self.robot.get_left_arm_real_jointState()[:-1],
++                                              "right_arm_real": self.robot.get_right_arm_real_jointState()[:-1]})
+         self.load_actors()
+ 
+         if self.cluttered_table:
+@@ -163,7 +213,7 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -769,7 +819,7 @@ class Base_Task(gym.Env):
+         self.eval_video_ffmpeg = ffmpeg
+ 
+     def close_env(self, clear_cache=False):
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 75925b9fa1c47532d91fa9e381c6b595243f0e7d..7c8dfe5a3b31529169bd85bf4a23b390e7c181ae 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -91,6 +91,7 @@ KNOWN: dict[str, str] = {
+     "X01-plus-noise": "RoboTwin 2.0-Plus sensor noise (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_vision_noise.yml): get_obs corrupts the RGB of every camera in every frame with one noise type per episode (motion, gaussian, zoom, fog, glass by seed % 5) at severity 2. Parameters and per-frame draws come from streams derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream and the scene are as with the switch off.",
+     "X02-plus-light": "RoboTwin 2.0-Plus lighting (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_light.yml, the apply_lighting_ablation branch of setup_scene): every directional and point light gets a colour uniform in [0, 3.5] per channel (L1); with 50 % shadows are on (L4) and then the directional light gets a random direction (L2); with 50 % the L3 specular block runs. Ambient light is the base code's. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_light false.",
+     "X03-plus-camera": "RoboTwin 2.0-Plus camera viewpoint (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_camera.yml), head camera only: C1 scales its distance to the point (0, 0, table_z_bias + 0.37) by a factor uniform in [0.85, 1.0]; C3 turns it by yaw, pitch and roll each uniform in [0, 5] deg with a random sign; C2 is disabled as in Plus and not ported. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py after the base jitter draws, so the global np.random stream and the scene are as with the switch off.",
++    "X04-plus-robot-init": "RoboTwin 2.0-Plus initial robot state (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_robot_state.yml): after move_to_homestate the arm joint targets of both arms get Gaussian noise (std 0.1 rad, clipped to +-0.225 rad around home), and with probability 0.25 both grippers are set to 0.05 or 0.95. Physical change: the robot's initial state differs from the base run; the draws come from a stream derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream is unchanged.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -149,7 +150,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # X layer: the RoboTwin 2.0-Plus perturbation switches (envs/_mp_plus.py), in patch order. The three call sites in
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+-PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera")
++PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 06ddc40d6f91466fce2c5a8481b948d8ed3b1039..89d87f108a91d995ba74d1acd6eb999962642d73 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -86,6 +86,13 @@ PARAMS: dict[str, dict] = {
+         "c1": {"enabled": True, "prob": 1.0, "min_scale": 0.85, "max_scale": 1.0},
+         "c3": {"enabled": True, "prob": 1.0, "max_angle_deg": 5, "min_angle_deg": 0},
+     },
++    "X04-plus-robot-init": {
++        "source": "task_config/demo_robot_state.yml: apply_robot_init_random true, robot_init",
++        "joint_std": 0.1,
++        "max_clip_rad": 0.225,
++        "gripper_extreme_prob": 0.25,
++        "apply_to_both_arms": True,
++    },
+ }
+ 
+ _episode = None

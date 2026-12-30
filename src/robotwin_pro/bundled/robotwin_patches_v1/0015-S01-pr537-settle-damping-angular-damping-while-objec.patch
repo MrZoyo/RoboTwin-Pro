@@ -1,0 +1,103 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] S01-pr537-settle-damping: angular damping while objects
+ settle, task-scoped
+
+Port of RoboTwin PR #537 (bsy24, closed without merge; head
+f4581ab67291dcc051753e8f2243287f464d309a) behind a switch. PhysX has no
+rolling resistance, so an object that lands on a round side keeps
+turning and the seed is rejected by check_stable. With the switch on,
+check_stable gives every dynamic, non-kinematic rigid body angular
+damping 5.0 for the 2,000 settle steps and the 500 check steps, and
+restores the previous damping afterwards. The statements are those of
+the PR; the PR reads a task-config key instead, but demo_clean.yml is
+shared by all 50 tasks, so here the fix acts only in the tasks listed in
+_mp_fixes.TASK_SCOPE: dump_bin_bigbin, shake_bottle,
+shake_bottle_horizontally and pick_diverse_bottles.
+
+Physics change. It changes the settled scene of every seed of those four
+tasks, so their seed lists and data must be made with the switch on.
+Other tasks run the upstream code even with the switch on.
+
+Upstream-PR: RoboTwin-Platform/RoboTwin#537 (not merged)
+Fix-Id: S01-pr537-settle-damping
+---
+ envs/_base_task.py | 11 +++++++++++
+ envs/_mp_fixes.py  | 18 ++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 2ef434bb0aa709dc3b5f69ffb4bcca9565ed0b60..acdb47b06bda6c8aa6874f6883964ac67fab6ade 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -165,6 +165,14 @@ class Base_Task(gym.Env):
+         for actor in self.scene.get_all_actors():
+             actors_list.append(actor)
+ 
++        if _mp_fixes.on("S01-pr537-settle-damping") and _mp_fixes.in_scope("S01-pr537-settle-damping", self.task_name):
++            restore = []
++            for actor in actors_list:
++                for component in actor.get_components():
++                    if isinstance(component, sapien.physx.PhysxRigidDynamicComponent) and not component.kinematic:
++                        restore.append((component, component.get_angular_damping()))
++                        component.set_angular_damping(_mp_fixes.SETTLE_ANGULAR_DAMPING)
++
+         def get_sim(p1, p2):
+             return np.abs(cal_quat_dis(p1.q, p2.q) * 180)
+ 
+@@ -191,6 +199,9 @@ class Base_Task(gym.Env):
+         for idx, actor in enumerate(actors_list):
+             actors_pose_list.append([actor.get_pose()])
+         check(500)
++        if _mp_fixes.on("S01-pr537-settle-damping") and _mp_fixes.in_scope("S01-pr537-settle-damping", self.task_name):
++            for component, damping in restore:
++                component.set_angular_damping(damping)
+         return is_stable, unstable_list
+ 
+     def play_once(self):
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index eec9e6d9f8b22c9401b17cb490c25848a17d5737..d667ebdacdf52913bd0cfd25549d88a06fe6e71e 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -13,6 +13,12 @@ these forms, so that with every switch off the code is the upstream code:
+ 
+     value = new if _mp_fixes.on("ID") else old
+ 
++Some fixes act only in the tasks listed for them in TASK_SCOPE. Their call
++sites test the switch first, so that nothing else is evaluated when it is off:
++
++    if _mp_fixes.on("ID") and _mp_fixes.in_scope("ID", self.task_name):
++        added statements
++
+ The switches come from one JSON file named by the MP_ROBOTWIN_FIX_PROFILE
+ environment variable (an absolute path). If the variable is not set, every
+ switch is off. The file is read once and cached:
+@@ -66,8 +72,15 @@ KNOWN: dict[str, str] = {
+     "U09-up-b7de34c-hanging-mug-instr": "Backport the b7de34c hanging_mug.json fix: read the corrected template copy that names the right arm for hanging.",
+     "P01-planner-attempt-bound": "cuRobo planning is bounded by max_attempts only; the default 10 s wall-clock timeout no longer cuts it short (not reported upstream).",
+     "P02-curobo-reduction-fix": "cuRobo is imported from the patched overlay named by MP_CUROBO_OVERLAY, whose L-BFGS block sums no longer read stale shared memory (not reported upstream).",
++    "S01-pr537-settle-damping": "Port of RoboTwin PR #537 (closed without merge, head f4581ab6): angular damping 5.0 on every dynamic body while objects settle and are checked in check_stable, then restored. Physics change; acts only in the TASK_SCOPE tasks dump_bin_bigbin, shake_bottle, shake_bottle_horizontally and pick_diverse_bottles.",
+ }
+ 
++# Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
++TASK_SCOPE: dict[str, tuple[str, ...]] = {
++    "S01-pr537-settle-damping": ("dump_bin_bigbin", "shake_bottle", "shake_bottle_horizontally", "pick_diverse_bottles"),
++}
++SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
++
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"
+ CUROBO_OVERLAY_ENV = "MP_CUROBO_OVERLAY"
+@@ -159,6 +172,11 @@ def on(fix_id: str) -> bool:
+     return _load_profile()["fixes"].get(fix_id, False)
+ 
+ 
++def in_scope(fix_id: str, task_name) -> bool:
++    """Return whether a task-scoped fix acts in this task (TASK_SCOPE); call it only after on(fix_id)."""
++    return task_name in TASK_SCOPE[fix_id]
++
++
+ def on_any(*fix_ids: str) -> bool:
+     """Return whether any of the registered fixes is switched on."""
+     states = [on(fix_id) for fix_id in fix_ids]

@@ -1,0 +1,997 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Cyan",
+        "{a}": "left"
+      },
+      "instruction": "the left arm transfers the plastic stapler with metallic interior to the Cyan mat.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base3",
+        "{B}": "Magenta",
+        "{a}": "right"
+      },
+      "instruction": "Set the stapler for fastening papers down on the Magenta mat",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "Move the red top black bottom stapler to the Black mat with the left arm",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Cyan",
+        "{a}": "right"
+      },
+      "instruction": "Set the small lightweight blue stapler down on the Cyan mat",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "Lift the manual stapler with black base and drop it onto Green mat",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Magenta",
+        "{a}": "right"
+      },
+      "instruction": "the right arm transfers the red stapler with black base to the Magenta mat.",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Black",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to shift the compact black stapler onto the Black mat",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "With the left arm, position the simple stapler on the Green mat",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "Move the black stapler with smooth finish to the Black mat.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base0",
+        "{B}": "Green",
+        "{a}": "right"
+      },
+      "instruction": "Using the right arm, set the metallic stapler with blue cover on the Green colored mat",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Red",
+        "{a}": "right"
+      },
+      "instruction": "Shift the blue stapler with silver staple tray manually to the Red mat",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Blue",
+        "{a}": "right"
+      },
+      "instruction": "Relocate the blue stapler with silver staple tray to the Blue colored mat",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Black",
+        "{a}": "right"
+      },
+      "instruction": "Relocate the handheld stapler to the Black mat.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base0",
+        "{B}": "Gray",
+        "{a}": "right"
+      },
+      "instruction": "Pick the blue stapler with shiny silver parts using the right arm and move it to Gray mat.",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Gray",
+        "{a}": "right"
+      },
+      "instruction": "With the right arm, position the blue stapler on the Gray mat",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "Grab the red stapler with black base and stick it onto Green mat",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base3",
+        "{B}": "Green",
+        "{a}": "right"
+      },
+      "instruction": "Move the white body stapler with accents to the Green mat with the right arm",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "Place the simple stapler onto the Green colored mat.",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Yellow",
+        "{a}": "left"
+      },
+      "instruction": "the left arm moves the plastic stapler with metal top to the Yellow mat.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Carry the black stapler with curved top to the Blue colored mat",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Grab the small lightweight blue stapler and stick it onto Blue mat",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Grab the stapler with white metallic components using the left arm and shift it to Blue",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Green",
+        "{a}": "right"
+      },
+      "instruction": "Carry the plastic stapler with silver mechanism and drop it onto the Green mat",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Yellow",
+        "{a}": "left"
+      },
+      "instruction": "With the left arm, move the stapler with blue plastic handle to the Yellow mat",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base0",
+        "{B}": "Cyan",
+        "{a}": "left"
+      },
+      "instruction": "Grab the blue stapler using the left arm and shift it to Cyan",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "the left arm grabs the black stapler with curved top and sets it on Black mat.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "Transfer the blue stapler with curved design to the Green mat",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Gray",
+        "{a}": "left"
+      },
+      "instruction": "Set the curved red stapler on the Gray mat with the left arm.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Magenta",
+        "{a}": "left"
+      },
+      "instruction": "Carry the red top black bottom stapler to the Magenta colored mat",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Cyan",
+        "{a}": "right"
+      },
+      "instruction": "Transfer the black smooth-textured stapler to the Cyan mat",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base0",
+        "{B}": "Cyan",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to place the stapler with curved blue top onto the Cyan mat",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Black",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to place the blue stapler onto the Black mat",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "Place the red top black bottom stapler onto the Black colored mat.",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base2",
+        "{B}": "Red",
+        "{a}": "left"
+      },
+      "instruction": "Pick up the metal and plastic stapler with the left arm and set it on Red",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Red",
+        "{a}": "right"
+      },
+      "instruction": "Slide the small red stapler to the Red colored mat.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Red",
+        "{a}": "right"
+      },
+      "instruction": "the right arm places the blue stapler on the Red mat.",
+      "seed": 100036,
+      "shard_index": 3,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base6",
+        "{B}": "Gray",
+        "{a}": "right"
+      },
+      "instruction": "With the right arm, move the blue rectangular stapler with curves to the Gray mat",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Position the desk stapler with red body on the Blue mat.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base3",
+        "{B}": "Magenta",
+        "{a}": "left"
+      },
+      "instruction": "Position the modern design stapler on the Magenta mat.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Cyan",
+        "{a}": "right"
+      },
+      "instruction": "Grab the compact black stapler, place it on the Cyan mat",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Gray",
+        "{a}": "left"
+      },
+      "instruction": "Transfer the manual stapler with black base to the Gray mat",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Magenta",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to grab the compact red stapler with silver accents and place it on Magenta mat",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Yellow",
+        "{a}": "left"
+      },
+      "instruction": "Grab the handheld red stapler, place it on the Yellow mat",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Black",
+        "{a}": "right"
+      },
+      "instruction": "With the right arm, position the black stapler with smooth finish on the Black mat",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base5",
+        "{B}": "Cyan",
+        "{a}": "left"
+      },
+      "instruction": "Place the red stapler onto the Cyan colored mat",
+      "seed": 100045,
+      "shard_index": 4,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base3",
+        "{B}": "Green",
+        "{a}": "left"
+      },
+      "instruction": "Set the small office stapler on the Green mat with the left arm.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Red",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm and place the black stapler with shiny interior on Red mat.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base0",
+        "{B}": "Magenta",
+        "{a}": "right"
+      },
+      "instruction": "Drop the curved blue and silver stapler carefully on the Magenta mat",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base1",
+        "{B}": "Gray",
+        "{a}": "left"
+      },
+      "instruction": "Move the small black stapler with metal core with the left arm to the Gray mat",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "048_stapler/base4",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "Grab the stapler for fastening papers using the left arm and set it on Black mat.",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "task": "move_stapler_pad",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100011,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100036,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100045,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

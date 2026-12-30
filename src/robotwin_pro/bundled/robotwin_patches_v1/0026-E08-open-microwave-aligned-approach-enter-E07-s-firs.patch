@@ -1,0 +1,213 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] E08-open-microwave-aligned-approach: enter E07's first grasp
+ along its axis
+
+Acts only together with U04-up-0381302-microwave-arc and
+E07-open-microwave-no-slip, and only in open_microwave.
+
+With E07 the move to the 5 cm pre-grasp is one free cuRobo path from
+the home pose. Its shape is the one U04's 8 cm pre-grasp move has
+(same series of points up to about 12 cm out): it comes in from the
+hinge side and turns onto the grasp axis only about 5 cm out. U04 stops
+that path at 8 cm and goes in straight; E07 follows it to 5 cm, so
+60 mm out the hand is still 17-19 mm (median) towards the hinge from
+where it closes (044_microwave 1: -22 mm). The planner's world holds
+only the table, not the microwave. Two policies trained on E07
+demonstrations cut that corner and closed short of the handle
+(open_microwave 19/50 and 11/50, against 35/50 and 34/50 with U04
+data).
+
+On 044_microwave 0 with the door closed, E07 also picks the rotation
+candidate 0.6 rad (choose_best_pose returns the first candidate whose
+pre-grasp plans from the current state) on about half the seeds,
+including seeds where the nominal orientation is reachable through a
+far point.
+
+Fix. With the three switches on, the first grasp is:
+- the grasp orientation is the first create_target_pose_list candidate
+  (choose_best_pose's order) for which three moves plan one after the
+  other (test plans): a free move to the far point, MICROWAVE_APPROACH_FAR
+  = 7 cm (else 6 cm) in front of E07's aimed point on the grasp axis; a
+  move held on the axis (MICROWAVE_APPROACH_HOLD = [1,1,1,0,1,1]:
+  orientation and the gripper's y and z) to E07's 5 cm pre-grasp; and
+  E07's last move (orientation held, as grasp_actor)
+- the three moves are then made and the gripper closed, as E07
+- the two held moves are re-planned (at most MICROWAVE_APPROACH_REPLANS
+  = 8 plans) while the plan ends with left arm joint 3 (the elbow)
+  above MICROWAVE_APPROACH_ELBOW_MAX = 3.0 rad. Measured with in-memory
+  variants without this check (NVIDIA, 2026-12-20, far point 7-10 cm):
+  of 234 episodes on 044_microwave 0 with the nominal orientation, 30
+  ended the approach with the elbow at 3.08-3.32 rad instead of
+  2.0-3.0; the hand stopped about 5 mm short of the aimed point, and 28
+  of the 30 slipped, re-grasped or failed, none of the other 204. The
+  URDF limits of these joints (SAPIEN and cuRobo) are +-10 rad, so
+  this is not a joint limit.
+The swing, the slip test and the re-grasps are E07's and U04's,
+unchanged; the success check and the scene are untouched. In replay
+(need_plan False) the same moves take the stored paths.
+
+All switches off, envs/open_microwave.py folds to upstream; with U04
+alone, U04 and E07, E07 alone, E08 alone or E07 and E08 it folds to
+the 25-patch file's fold; with U04 and E08 (E07 off) it folds to the
+U04 fold (patchset.compare_all_off / fold_switches).
+
+Fix-Id: E08-open-microwave-aligned-approach
+---
+ envs/_mp_fixes.py      | 12 ++++++
+ envs/open_microwave.py | 97 +++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 107 insertions(+), 2 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 694d8d5..9a83d36 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -83,6 +83,7 @@ KNOWN: dict[str, str] = {
+     "A07-cup7-scale": "021_cup variant 7 is loaded at scale 0.04 instead of 0.08 (the scale of variant 6, whose mesh is nearly the same size), i.e. 5.4 cm wide and 6.4 cm high instead of 10.8 by 12.7 cm (visual mesh bounds), with the grasp, functional and target points of A06's layout for that size. Scene change: this mug's size changes wherever variant 7 is drawn (only place_container_plate draws it), so expert runs and policy rollouts in evaluation change for those seeds; the success check is unchanged (not reported upstream).",
+     "E06-place-shoe-shoe4-grasp": "place_shoe scripted expert: for 041_shoe variant 4 the shoe gets one contact point per arm (SHOE4_GRASP), because squeezing it at the asset's points tips it about 12 deg in the gripper (one side face leans in by about 17 deg at the grasp height) and the place pose is then out of reach (cuRobo IK_FAIL): left = the asset's point 1 moved 1.65 cm towards the heel; right = the asset's point 0 moved 3.5 cm towards the heel, 0.4 cm lower and 0.36 cm to -x, where the two side faces are parallel (measured on the collision mesh) and the point is midway between them. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 4 and is not changed; not reported upstream).",
+     "E07-open-microwave-no-slip": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc (no effect while U04 is off): the first grasp of the door handle comes from 5 cm (pre_grasp_dis 0.05 instead of 0.08) and aims MICROWAVE_FIRST_GRASP_SHIFT = 8 mm off contact point 0 along its z axis, towards the door hinge. With U04 alone the closed door leaves no room for the outer finger: on 044_microwave 0 it lands on the neighbouring link (link_3) and the hand stops about 2 cm short, so the handle slips out while the door is swung (9 of the 50 evaluation seeds slipped on the first swing and were re-grasped). The swing about the hinge, the slip test and the re-grasps are U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
++    "E08-open-microwave-aligned-approach": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc and E07-open-microwave-no-slip (no effect while either is off): E07's first grasp is entered straight along the grasp axis. The hand first moves freely to a point MICROWAVE_APPROACH_FAR (7 cm, else 6 cm) in front of E07's aimed point on the grasp axis, then held on that axis (MICROWAVE_APPROACH_HOLD: orientation and the two directions across the approach) to E07's pre-grasp 5 cm out, then E07's last move and close. The grasp orientation is the first rotation candidate (choose_best_pose's order) whose three moves all plan; on 044_microwave 0 with the door closed that is the nominal orientation where it is reachable, instead of E07's first candidate that plans to the pre-grasp alone. The two held moves are re-planned (at most MICROWAVE_APPROACH_REPLANS plans) while they end with the elbow (left arm joint 3) above MICROWAVE_APPROACH_ELBOW_MAX: on 044_microwave 0 cuRobo otherwise ends about one episode in eight with the elbow folded to 3.1-3.3 rad, the hand stops about 5 mm short and the handle slips. With E07 alone the move to the 5 cm pre-grasp is a free cuRobo path that comes in diagonally from the hinge side and only turns onto the axis 5 cm out (6 cm out the hand is still about 18 mm towards the hinge from where it closes); a policy trained on those demonstrations cut that corner and missed the handle. The grasp point, the swing, the slip test and the re-grasps are E07's and U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -96,6 +97,7 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "E05-place-shoe-shoe2-grasp": ("place_shoe",),
+     "E06-place-shoe-shoe4-grasp": ("place_shoe",),
+     "E07-open-microwave-no-slip": ("open_microwave",),
++    "E08-open-microwave-aligned-approach": ("open_microwave",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+@@ -127,6 +129,16 @@ SHOE4_GRASP = {"left": (1, None, None, -0.15), "right": (0, -0.033, 0.425, -0.31
+ # contact point 0's frame; its z axis is the finger closing axis, pointing from the hinge side to the door's free edge)
+ MICROWAVE_FIRST_GRASP_PRE = 0.05
+ MICROWAVE_FIRST_GRASP_SHIFT = (0.0, 0.0, -0.008)
++# E08: open_microwave first grasp entered along the grasp axis: distances (m) of the far point in front of the aimed point,
++# tried in order, and the constraint_pose of the move from there to the pre-grasp (orientation, and the gripper's y and z
++# across the approach; the approach is the gripper's x axis, aloha-agilex's delta_matrix is the identity). The two held
++# moves are re-planned (at most MICROWAVE_APPROACH_REPLANS plans) while they end with left arm joint 3 (the elbow) above
++# MICROWAVE_APPROACH_ELBOW_MAX (rad): on 044_microwave 0 cuRobo sometimes ends them with the elbow folded to 3.1-3.3 rad
++# instead of 2.0-2.9, and the hand then stops about 5 mm short of the handle and slips.
++MICROWAVE_APPROACH_FAR = (0.07, 0.06)
++MICROWAVE_APPROACH_HOLD = [1, 1, 1, 0, 1, 1]
++MICROWAVE_APPROACH_ELBOW_MAX = 3.0
++MICROWAVE_APPROACH_REPLANS = 8
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/open_microwave.py b/envs/open_microwave.py
+index 12c81a5..d30b7f4 100644
+--- a/envs/open_microwave.py
++++ b/envs/open_microwave.py
+@@ -65,6 +65,94 @@ class open_microwave(Base_Task):
+             return self.grasp_actor(ShiftedContact(), arm_tag=arm_tag, pre_grasp_dis=_mp_fixes.MICROWAVE_FIRST_GRASP_PRE,
+                                     contact_point_id=0)
+ 
++    if (_mp_fixes.on("U04-up-0381302-microwave-arc") and _mp_fixes.on("E07-open-microwave-no-slip")
++            and _mp_fixes.on("E08-open-microwave-aligned-approach")):
++
++        def e08_first_grasp(self, arm_tag):
++            """E07's first grasp entered along its own axis, then closed: a free move to the far point
++            (MICROWAVE_APPROACH_FAR in front of the aimed point), a move held on the axis (MICROWAVE_APPROACH_HOLD) to
++            E07's pre-grasp, E07's last move (orientation held, as in grasp_actor). Orientation: the first rotation
++            candidate (create_target_pose_list order, as choose_best_pose) whose three moves all plan one after the
++            other from the current state, each far distance in turn (test plans). The two held moves are planned here
++            and re-planned while they end with the elbow folded past MICROWAVE_APPROACH_ELBOW_MAX."""
++            hold_last = [1, 1, 1, 0, 0, 0]
++            if not self.plan_success:
++                return
++            if self.need_plan:
++                poses = self.e08_poses(arm_tag, hold_last)
++                if poses is None:
++                    self.plan_success = False
++                    return
++            else:
++                # replay of a planned episode: the same moves, which take the stored paths
++                poses = ([0, 0, 0, 0, 0, 0, 1], ) * 3
++            far_pose, pre_pose, grasp_pose = poses
++            self.move((arm_tag, [Action(arm_tag, "move", target_pose=far_pose)]))
++            self.e08_held_move(pre_pose, _mp_fixes.MICROWAVE_APPROACH_HOLD)
++            self.e08_held_move(grasp_pose, hold_last)
++            self.move((arm_tag, [Action(arm_tag, "close", target_gripper_pos=0.0)]))
++
++        def e08_poses(self, arm_tag, hold_last):
++            """(far, pre-grasp, grasp) gripper poses of the E08 first grasp (left arm), or None if no candidate plans."""
++            pre = _mp_fixes.MICROWAVE_FIRST_GRASP_PRE
++            M = np.array(self.microwave.get_contact_point(0, "matrix"), dtype=np.float64)
++            M[:3, 3] = M[:3, 3] + M[:3, :3] @ np.asarray(_mp_fixes.MICROWAVE_FIRST_GRASP_SHIFT, dtype=np.float64)
++            R = M[:3, :3] @ np.array([[0, 0, 1], [-1, 0, 0], [0, -1, 0]], dtype=np.float64)  # grasp frame, as get_grasp_pose
++            nominal = (M[:3, 3] + R @ np.array([-0.12 - pre, 0.0, 0.0])).tolist() + t3d.quaternions.mat2quat(R).tolist()
++            center = M[:3, 3].tolist() + t3d.quaternions.mat2quat(M[:3, :3]).tolist()
++
++            def along(pose, d):
++                p = np.asarray(pose[:3], dtype=np.float64) + t3d.quaternions.quat2mat(pose[3:])[:, 0] * d
++                return p.tolist() + list(pose[3:])
++
++            for pre_pose in self.robot.create_target_pose_list(nominal, center, arm_tag):
++                grasp_pose = along(pre_pose, pre)
++                for far in _mp_fixes.MICROWAVE_APPROACH_FAR:
++                    far_pose = along(pre_pose, pre - far)
++                    failed = self.e08_plan_chain([(far_pose, None), (pre_pose, _mp_fixes.MICROWAVE_APPROACH_HOLD),
++                                                  (grasp_pose, hold_last)])
++                    if failed is None:
++                        return far_pose, pre_pose, grasp_pose
++                    if failed != 0:
++                        break  # the far point plans but a move after it does not: a nearer far point will not help
++            return None
++
++        def e08_plan_chain(self, moves):
++            """Index of the first of `moves` ([(gripper pose, constraint_pose)], left arm) that does not plan from the end of
++            the one before (the first from the current state), None if all plan. Plans only; nothing moves."""
++            names = [joint.get_name() for joint in self.robot.left_entity.get_active_joints()]
++            qpos = None
++            for k, (pose, constraint) in enumerate(moves):
++                result = self.robot.left_plan_path(pose, constraint_pose=constraint, last_qpos=qpos)
++                if result["status"] != "Success":
++                    return k
++                qpos = np.array(self.robot.left_entity.get_qpos(), dtype=np.float32)
++                for name, value in zip(self.robot.left_arm_joints_name, result["position"][-1]):
++                    qpos[names.index(name)] = value
++            return None
++
++        def e08_held_move(self, pose, constraint):
++            """left_move_to_pose and the move's take_dense_action as move() runs them, except that the path is re-planned
++            (at most MICROWAVE_APPROACH_REPLANS plans) while it ends with the left elbow (arm joint 3) beyond
++            MICROWAVE_APPROACH_ELBOW_MAX; the last plan is kept either way. Replay takes the stored path."""
++            from copy import deepcopy
++
++            if not self.plan_success:
++                return
++            if self.need_plan:
++                for _ in range(_mp_fixes.MICROWAVE_APPROACH_REPLANS):
++                    result = self.robot.left_plan_path(pose, constraint_pose=constraint)
++                    if result["status"] != "Success" or result["position"][-1][2] <= _mp_fixes.MICROWAVE_APPROACH_ELBOW_MAX:
++                        break
++                self.left_joint_path.append(deepcopy(result))
++            else:
++                result = deepcopy(self.left_joint_path[self.left_cnt])
++                self.left_cnt += 1
++            if result["status"] != "Success":
++                self.plan_success = False
++                return
++            self.take_dense_action({"left_arm": result, "left_gripper": None, "right_arm": None, "right_gripper": None})
++
+     def play_once(self):
+         arm_tag = ArmTag("left")
+ 
+@@ -72,8 +160,13 @@ class open_microwave(Base_Task):
+             # Grasp the door handle with pre-grasp displacement; a fully open gripper hits the door and the body
+             self.move(self.open_gripper(arm_tag=arm_tag, pos=0.4))
+             if _mp_fixes.on("E07-open-microwave-no-slip") and _mp_fixes.in_scope("E07-open-microwave-no-slip", self.task_name):
+-                # From 5 cm, 8 mm towards the hinge: the outer finger then clears the link next to the closed door
+-                self.move(self.e07_first_grasp(arm_tag))
++                if (_mp_fixes.on("E08-open-microwave-aligned-approach")
++                        and _mp_fixes.in_scope("E08-open-microwave-aligned-approach", self.task_name)):
++                    # E07's grasp, entered straight along the grasp axis from 7 (or 6) cm in front of the handle
++                    self.e08_first_grasp(arm_tag)
++                else:
++                    # From 5 cm, 8 mm towards the hinge: the outer finger then clears the link next to the closed door
++                    self.move(self.e07_first_grasp(arm_tag))
+             else:
+                 self.move(self.grasp_actor(self.microwave, arm_tag=arm_tag, pre_grasp_dis=0.08, contact_point_id=0))
+ 

@@ -1,0 +1,149 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] E06-place-shoe-shoe4-grasp: one contact point per arm for
+ shoe 4, task-scoped
+
+In place_shoe the scripted expert grasps 041_shoe with one arm (shoe
+x < 0: left) and puts it on the target pad. With corrected.v5 it
+mostly fails on variant 4: 8 of the 38 seeds of 0-399 that draw it
+(left arm 8 of 16, right 0 of 22) and 13 of the 59 in seeds 400-999
+(left 13 of 31, right 0 of 28).
+
+Measured (2026-12-11/12, corrected.v5, scripted expert, collision
+mesh):
+- the failures are IK_FAIL in the place step, mostly for the right
+  arm; at the asset's points the shoe tips about 11-15 degrees in the
+  gripper
+- at the asset's grasp point (z = 0, y = 0.45, model units) one side
+  face is about vertical and the other leans in by about 18.6 degrees;
+  the two faces differ by about 21 degrees and their midpoint is at
+  x -0.035
+- the same change as E05 (both points 1.65 cm towards the heel, left
+  the asset's point 1, right point 0) helped the left arm (16 of 16 on
+  the 38 seeds) but not the right (2 of 22)
+- a scan of the collision mesh along the shoe (z -0.90 to +0.30 every
+  0.045, heights y 0.30-0.65) finds the two side faces closest to
+  parallel (within 0.7 degrees, 6-6.4 cm apart) at z = -0.315, -0.27,
+  -0.225, -0.18 and -0.495, with the midpoint at x -0.03 to -0.05
+- nine right-arm points screened in memory on the 22 right-arm seeds
+  of 0-399 (0 of 22 at the asset's points): 3 to 22 of 22. The tilt
+  after the grasp does not follow the outcome: the point with a median
+  tilt of 0.7 degrees gave 15 of 22, one with 7.2 degrees 22 of 22
+Not established: why the chosen point works. That parallel faces stop
+the tipping and so make the place reachable does not hold (see the
+tilts above). Not checked: the orientation about the vertical axis
+(not scanned); in another set of rendered records the right-arm
+failures needed a wrist turn of about 138 degrees when placing against
+about 90 degrees for the left arm, which was not linked to the outcome.
+
+Fix. With the switch on, place_shoe.load_actors gives variant 4 one
+contact point, for the arm that play_once will use (its own rule, shoe
+x < 0: left): the left arm keeps the asset's point 1 moved to local
+z = -0.15 (1.65 cm towards the heel at scale 0.11, as E05); the right
+arm keeps the asset's point 0 with its position set to (x -0.033,
+y 0.425, z -0.315) in model units, about 3.5 cm towards the heel,
+0.4 cm lower and 0.36 cm to -x, where the two side faces are closest
+to parallel and the point is midway between them. The table is
+_mp_fixes.SHOE4_GRASP; the new _mp_fixes.shoe4_grasp_config returns a
+changed copy of the shoe's config with that one point,
+contact_points_group [[0]] and contact_points_mask [True]. Acts only
+in the task listed in _mp_fixes.TASK_SCOPE: place_shoe. place_dual_shoes
+also draws variant 4 and is outside the scope. Independent of E05
+(each acts on its own variant); the call site follows E05's.
+
+The right-arm point was picked from the nine screened on the 22
+right-arm seeds of 0-399 (21 of 22 there); the point at z = -0.495
+gave 22 of 22 in the screen and was not validated.
+
+Measured on the cluster on 2026-12-12 (NVIDIA, scripted expert,
+corrected.v5 against corrected.v5 plus E05 and this switch, fixed
+shards of 50 seeds per process), on a candidate tree of the 22 patches
+plus this change (cupshoe-20261211-p227c68b2):
+- the 38 variant-4 seeds of 0-399 (the right-arm point was picked on
+  their 22 right-arm seeds): 8 -> 37 (left 16 of 16, right 21 of 22)
+- seeds 400-999, not used in picking, 59 with variant 4: 13 -> 58
+  (left 30 of 31, right 28 of 28)
+- no seed worse in either set
+- switch off: the 38 seeds the same in outcome, trace, setup poses,
+  end poses and scene hash as on another tree with every switch off
+- other shoes, seeds 0-99 (81 seeds, own shards): E05 and E06 on the
+  same as every switch off in all five
+- shoe 2 (47 seeds) with E05 and E06 on: the same in all five as with
+  E05 alone
+
+Expert-script change in effect. No random draw, actor or initial pose
+changes (setup poses and scene hashes were equal seed for seed);
+check_success reads only the shoe pose and the grippers, so the
+success check and policy rollouts in evaluation are unchanged. The
+expert's actions change, so the seed list and the demonstrations of
+place_shoe must be made again with the switch on. Other tasks are
+unchanged. Not reported upstream.
+
+Fix-Id: E06-place-shoe-shoe4-grasp
+---
+ envs/_mp_fixes.py  | 21 +++++++++++++++++++++
+ envs/place_shoe.py |  4 ++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 5b23f62f3c9b76771ca367e9b941b0fbeff299ca..3874d45f56770d66900ddc4fd67cf30267de1439 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -81,6 +81,7 @@ KNOWN: dict[str, str] = {
+     "A06-cup6-grasp-points": "021_cup variant 6 (and 7 if listed in CUP67_LAYOUT): contact points, groups, functional point and target point replaced by the layout of variants 1-5 (4 contact points grasped from above in 2 groups, 1 bottom functional point); variant 6 is grasped across the whole body because its convex collision fills the inside from 1.4 cm below the rim (not reported upstream). Only place_container_plate draws these variants. Expert only: scene, success check and policy rollouts in evaluation unchanged.",
+     "E05-place-shoe-shoe2-grasp": "place_shoe scripted expert: for 041_shoe variant 2 the shoe gets one contact point per arm (SHOE2_GRASP: left = the asset's point 1, right = the asset's point 0, both moved 1.65 cm towards the heel, where both side faces are near-parallel), because squeezing it at the asset's points often tips it 11-16 deg in the gripper (one side face leans in by about 15 deg) and the place pose is then out of reach (cuRobo IK_FAIL). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 2 and is not changed; not reported upstream).",
+     "A07-cup7-scale": "021_cup variant 7 is loaded at scale 0.04 instead of 0.08 (the scale of variant 6, whose mesh is nearly the same size), i.e. 5.4 cm wide and 6.4 cm high instead of 10.8 by 12.7 cm (visual mesh bounds), with the grasp, functional and target points of A06's layout for that size. Scene change: this mug's size changes wherever variant 7 is drawn (only place_container_plate draws it), so expert runs and policy rollouts in evaluation change for those seeds; the success check is unchanged (not reported upstream).",
++    "E06-place-shoe-shoe4-grasp": "place_shoe scripted expert: for 041_shoe variant 4 the shoe gets one contact point per arm (SHOE4_GRASP), because squeezing it at the asset's points tips it about 12 deg in the gripper (one side face leans in by about 17 deg at the grasp height) and the place pose is then out of reach (cuRobo IK_FAIL): left = the asset's point 1 moved 1.65 cm towards the heel; right = the asset's point 0 moved 3.5 cm towards the heel, 0.4 cm lower and 0.36 cm to -x, where the two side faces are parallel (measured on the collision mesh) and the point is midway between them. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 4 and is not changed; not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -92,6 +93,7 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "E03-dump-bin-regrasp-point": ("dump_bin_bigbin",),
+     "A05-kitchenpot1-contact-tilt": ("lift_pot",),
+     "E05-place-shoe-shoe2-grasp": ("place_shoe",),
++    "E06-place-shoe-shoe4-grasp": ("place_shoe",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+@@ -115,6 +117,25 @@ def shoe2_grasp_config(config, arm):
+     result["contact_points_mask"] = [True]
+     return result
+ 
++
++# E06: arm -> (index of the asset's contact point of 041_shoe 4 to keep, new local x, y, z of its translation; None keeps
++# the asset's value); unscaled model units (scale 0.11)
++SHOE4_GRASP = {"left": (1, None, None, -0.15), "right": (0, -0.033, 0.425, -0.315)}
++
++
++def shoe4_grasp_config(config, arm):
++    """E06: a copy of the 041_shoe 4 model_data with one contact point for `arm` ("left" / "right")."""
++    index, x, y, z = SHOE4_GRASP[str(arm)]
++    result = dict(config)
++    pose = copy.deepcopy(config["contact_points_pose"][index])
++    for row, value in ((0, x), (1, y), (2, z)):
++        if value is not None:
++            pose[row][3] = float(value)
++    result["contact_points_pose"] = [pose]
++    result["contact_points_group"] = [[0]]
++    result["contact_points_mask"] = [True]
++    return result
++
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"
+ CUROBO_OVERLAY_ENV = "MP_CUROBO_OVERLAY"
+diff --git a/envs/place_shoe.py b/envs/place_shoe.py
+index 6144c86c222e91e6b90f39c694ca907e1b138c86..cadcd1291c23c3f9749052ac00761ea814e3be4d 100644
+--- a/envs/place_shoe.py
++++ b/envs/place_shoe.py
+@@ -60,6 +60,10 @@ class place_shoe(Base_Task):
+             if int(self.shoe_id) == 2:
+                 arm = "left" if self.shoe.get_pose().p[0] < 0 else "right"  # the arm play_once will use
+                 self.shoe.config = _mp_fixes.shoe2_grasp_config(self.shoe.config, arm)
++        if _mp_fixes.on("E06-place-shoe-shoe4-grasp") and _mp_fixes.in_scope("E06-place-shoe-shoe4-grasp", self.task_name):
++            if int(self.shoe_id) == 4:
++                arm = "left" if self.shoe.get_pose().p[0] < 0 else "right"  # the arm play_once will use
++                self.shoe.config = _mp_fixes.shoe4_grasp_config(self.shoe.config, arm)
+ 
+         self.prohibited_area.append([-0.2, -0.15, 0.2, -0.01])
+         self.add_prohibit_area(self.shoe, padding=0.1)

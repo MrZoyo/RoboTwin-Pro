@@ -1,0 +1,1176 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Lift the smooth plastic bottle with teal accents with the right arm and set it down",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "left"
+      },
+      "instruction": "Move the small bottle with ridged orange cap to the pad and release it there.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "left"
+      },
+      "instruction": "Move the hand-held cylindrical white bottle to the pad and release it there.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Pick the medium-sized white cylindrical container using the right arm and set it on pad",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Grab the teal and white plastic bottle and carefully set it onto the pad.",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Take the flat base orange bottle and place it onto the pad",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "left"
+      },
+      "instruction": "Control the left arm to pick the palm-sized bottle with orange cover and set it down",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Move the plastic bottle with ridged cap to the pad and let it rest there",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Lift the medium orange bottle with flat bottom using the right arm and position it on the pad.",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Move the plastic bottle with ridged white cap and drop it on the pad",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Pick the white cap on orange bottle with the right arm and drop it onto the pad.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Grab the orange bottle for pills or liquid and position it on the pad",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Lift the medicine bottle with screw cap and gently lower onto the pad",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "right"
+      },
+      "instruction": "Move the plastic bottle with orange screw lid onto the pad using the right arm",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base4",
+        "{a}": "left"
+      },
+      "instruction": "Pick the rounded small bottle up and set it onto the pad",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Hold the medium-sized pharmacy bottle and position it on the pad",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "left"
+      },
+      "instruction": "Grab the smooth plastic bottle with teal accents and position it on the pad",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Place the bottle with smooth body and ridged cap on the pad after lifting it up.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "left"
+      },
+      "instruction": "Pick the smooth plastic bottle using the left arm and set it on pad",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "left"
+      },
+      "instruction": "Take the white cylindrical bottle and put it onto the pad",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Set the orange cylindrical bottle with label on pad after lifting it with the left arm",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Move the orange bottle for pills or liquid and drop it on the pad",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "right"
+      },
+      "instruction": "Move the white bottle with ridged orange lid to the pad and let it rest there",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to set the bottle with teal top and bottom onto the pad",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "right"
+      },
+      "instruction": "Control the right arm to pick the white body bottle with textured cap and set it down",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to pick the rounded bottle with small white cap, then place it on pad",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "left"
+      },
+      "instruction": "Grab the small plastic bottle and drop it on the pad",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "left"
+      },
+      "instruction": "Move the compact bottle with teal and white design to the pad and release it there.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "left"
+      },
+      "instruction": "Set the plastic bottle with orange screw lid down on the pad after picking it.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Lift the medium orange bottle with flat bottom with the left arm and set it down",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Take the orange cylindrical bottle with label and place it onto the pad",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "left"
+      },
+      "instruction": "Grab the white cylindrical bottle and drop it onto the pad",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Lift the medium orange bottle with flat bottom and carefully place it on pad",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Move the medium-sized white cylindrical container to the pad and let it rest there",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Move the orange cylindrical bottle with label and position it on the pad",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base4",
+        "{a}": "right"
+      },
+      "instruction": "Grab the white-capped cylindrical bottle and drop it onto the pad",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Grab the medium-sized white cylindrical container and carefully set it onto the pad.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base4",
+        "{a}": "left"
+      },
+      "instruction": "Place the brown bottle with wide white label onto the pad after picking it.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to set the compact bottle with teal and white design onto the pad",
+      "seed": 100057,
+      "shard_index": 5,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Lift the orange bottle with blue stripe label and set it on the pad",
+      "seed": 100058,
+      "shard_index": 5,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Take the bottle with smooth body and ridged cap and put it onto the pad",
+      "seed": 100059,
+      "shard_index": 5,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Move the plastic bottle with ridged white cap and position it on the pad",
+      "seed": 100060,
+      "shard_index": 6,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base4",
+        "{a}": "left"
+      },
+      "instruction": "Pick the bottle with white label and cap with the left arm and place it down",
+      "seed": 100061,
+      "shard_index": 6,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "left"
+      },
+      "instruction": "Move the white body bottle with textured cap to the pad and let it rest there",
+      "seed": 100062,
+      "shard_index": 6,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "left"
+      },
+      "instruction": "Move the orange cylindrical bottle with label to the pad and let it rest there",
+      "seed": 100063,
+      "shard_index": 6,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base2",
+        "{a}": "right"
+      },
+      "instruction": "Place the plastic bottle with labeled surface on the pad after lifting it up.",
+      "seed": 100064,
+      "shard_index": 6,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base1",
+        "{a}": "right"
+      },
+      "instruction": "Pick the white bottle with orange label up and set it onto the pad",
+      "seed": 100065,
+      "shard_index": 6,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base3",
+        "{a}": "right"
+      },
+      "instruction": "Lift the bottle with white cap and set it on the pad",
+      "seed": 100067,
+      "shard_index": 6,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "left"
+      },
+      "instruction": "Move the compact bottle with teal and white design to the pad and leave it there",
+      "seed": 100068,
+      "shard_index": 6,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "080_pillbottle/base5",
+        "{a}": "right"
+      },
+      "instruction": "Lift the teal-bottom bottle with cylindrical body with the right arm and drop on pad",
+      "seed": 100069,
+      "shard_index": 6,
+      "shard_pos": 9
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "task": "move_pillbottle_pad",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100000,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100003,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100012,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100014,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100019,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100022,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100024,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100027,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100031,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100032,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100033,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100034,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100040,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100048,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100050,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100051,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100055,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100057,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100058,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100059,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100060,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100061,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100062,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100063,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100064,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100065,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100066,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100067,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100068,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100069,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

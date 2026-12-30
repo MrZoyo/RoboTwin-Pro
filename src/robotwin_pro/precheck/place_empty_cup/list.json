@@ -1,0 +1,1080 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the cup with smooth plastic surface carefully onto the round coaster",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Stick the cylindrical light blue cup onto the smooth round palm-sized coaster using the arm",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the cup with light blue color securely on the light gray round grainy coaster using the arm.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the medium blue cylindrical cup securely on the small coaster with grain texture using the arm.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Slide the light blue plastic cup onto the light gray round grainy coaster with the arm.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Make sure the cylindrical light blue cup ends up on the grainy texture coaster.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Carefully place the smooth blue drinking cup onto the flat surface gray wooden coaster without arm",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Grab the smooth blue cup for liquids and place it on the smooth round palm-sized coaster.",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use an arm to drop the smooth blue drinking cup on the round coaster with light streaks.",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Lift the smooth blue cup for liquids and stick it onto the flat round wooden coaster.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use the arm to position the plastic cup for drinks on the coaster with circular shape.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Move the plastic cup for drinks to the grainy texture coaster and set it down.",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Grab the cup with light blue color and place it over the flat surface gray wooden coaster.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Slide the smooth blue drinking cup gently onto the light gray round grainy coaster via the arm.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Move the medium-sized plastic blue cup to the flat surface gray wooden coaster using the arm.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Using the arm, align the light blue plastic cup over the smooth round palm-sized coaster",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Place the medium blue cylindrical cup on top of the grainy texture coaster",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Lift the cup for holding liquids up and drop it on the smooth round palm-sized coaster.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Grab the cylindrical light blue cup and place it over the coaster with circular shape.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Direct the medium-sized plastic blue cup to the coaster made of smooth wood and let it rest.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the smooth blue drinking cup onto the light gray streaked wooden coaster using the arm.",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Grab the rounded base blue cup and set it onto the coaster with circular shape.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Position the cup for holding liquids carefully on the flat round wooden coaster",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Relocate the cylindrical light blue cup precisely onto the coaster with circular shape with arm",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use an arm to drop the cup with light blue color on the light gray streaked wooden coaster.",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Carefully place the smooth blue cup for liquids onto the light gray streaked wooden coaster without arm",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Slide the rounded base blue cup gently onto the flat surface gray wooden coaster via the arm.",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Using the arm, align the cup with light blue color over the coaster made of smooth wood",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Carefully place the cylindrical light blue cup onto the coaster with circular shape without arm",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use arm to place the cup for holding liquids on the small coaster with grain texture",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use the arm to put the cup with smooth plastic surface onto the small coaster with grain texture.",
+      "seed": 100036,
+      "shard_index": 3,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Make sure the medium blue cylindrical cup ends up on the coaster with circular shape.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Position the blue rounded-bottom cup above and drop it on the flat round wooden coaster",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use the arm to put the light blue plastic cup onto the flat round wooden coaster.",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the cup with smooth plastic surface securely on the light gray round grainy coaster using the arm.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Stick the medium-sized plastic blue cup onto the flat round wooden coaster carefully.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Slide the cylindrical light blue cup onto the coaster made of smooth wood with the arm.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use an arm to drop the cup for holding liquids on the grainy texture coaster",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Align the smooth blue cup for liquids and set it down on the round coaster",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Carefully place the cup with smooth plastic surface onto the wooden coaster without arm",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use the arm to set the cylindrical light blue cup on the smooth round palm-sized coaster",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Lift the smooth blue drinking cup up and drop it on the grainy texture coaster.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the cylindrical light blue cup carefully onto the round coaster with light streaks",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Lift the cup with smooth plastic surface and place it onto the flat round wooden coaster.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Using the arm, drop the smooth blue cup for liquids onto the round coaster with light streaks.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Use arm to place the cup with smooth plastic surface on the round coaster with light streaks",
+      "seed": 100057,
+      "shard_index": 5,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Stick the medium blue cylindrical cup onto the coaster made of smooth wood using the arm.",
+      "seed": 100058,
+      "shard_index": 5,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Position the medium-sized plastic blue cup carefully on the flat round wooden coaster",
+      "seed": 100059,
+      "shard_index": 5,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Set the smooth blue drinking cup carefully onto the flat surface gray wooden coaster",
+      "seed": 100060,
+      "shard_index": 6,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "021_cup/base0",
+        "{B}": "019_coaster/base0"
+      },
+      "instruction": "Lift the cylindrical light blue cup and stick it onto the flat surface gray wooden coaster.",
+      "seed": 100061,
+      "shard_index": 6,
+      "shard_pos": 1
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "task": "place_empty_cup",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": true,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100003,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100005,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100006,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100022,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100027,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100031,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100036,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100039,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100043,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": true,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100048,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100053,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100055,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100057,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100058,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100059,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100060,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100061,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

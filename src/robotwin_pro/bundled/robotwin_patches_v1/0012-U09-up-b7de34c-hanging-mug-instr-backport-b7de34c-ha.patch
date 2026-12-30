@@ -1,0 +1,128 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U09-up-b7de34c-hanging-mug-instr: backport b7de34c
+ hanging_mug templates
+
+Backport of the description/task_instruction/hanging_mug.json part of
+upstream b7de34c behind a switch. The original JSON is not changed. The
+new file description/task_instruction/hanging_mug.mp_u09.json is a byte
+copy of that file at b7de34c: nine templates now name the right arm for
+hanging and one that named the wrong arm is corrected.
+
+load_task_instructions() in
+description/utils/generate_episode_instructions.py reads the copy for
+hanging_mug when the switch is on. It is the only runtime reader of the
+templates; scripts/collect_data.py and scripts/eval_policy_xpolicylab.py
+both go through it. The module imports the switches with
+"from envs import _mp_fixes", so the RoboTwin root must be importable;
+both scripts import envs before it.
+
+Upstream: b7de34ca747f75825367dc53cf6dc05e3c531c05
+Fix-Id: U09-up-b7de34c-hanging-mug-instr
+---
+ .../task_instruction/hanging_mug.mp_u09.json  | 59 +++++++++++++++++++
+ .../utils/generate_episode_instructions.py    |  4 ++
+ envs/_mp_fixes.py                             |  1 +
+ 3 files changed, 64 insertions(+)
+ create mode 100644 description/task_instruction/hanging_mug.mp_u09.json
+
+diff --git a/description/task_instruction/hanging_mug.mp_u09.json b/description/task_instruction/hanging_mug.mp_u09.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..276b433ff43b54eb1f33da44e47f80af1de276b3
+--- /dev/null
++++ b/description/task_instruction/hanging_mug.mp_u09.json
+@@ -0,0 +1,59 @@
++{
++  "full_description": "Use left arm to pick the mug on the table, rotate the mug and put the mug down in the middle of the table, use the right arm to pick the mug and hang it onto the rack.",
++  "schema": "{A} notifies the mug, {B} notifies the rack",
++  "preference": "num of words should not exceed 15",
++  "seen": [
++    "Use the left arm to grab {A}, rotate it, set it down, then hang {A} onto {B} with the right arm.",
++    "Lift {A}, turn it, place it back, and move it onto {B} with the right arm.",
++    "Take {A}, rotate it, place it in the center, then hang it on {B}.",
++    "Grab {A}, rotate it, place it in the middle, and hang it on {B}.",
++    "Use your left arm to pick {A}, rotate it, set it down, and hang it onto {B} with the right arm.",
++    "Use the left arm to lift {A}, rotate it, and set it down, then use the right arm to attach it to {B}.",
++    "Pick {A}, turn it, put it in the center, and transfer it to {B}.",
++    "Lift {A} from the table, rotate it, place it in the middle, and hang it on {B}.",
++    "Use the left arm to grab {A}, flip it, set it down, and then attach it to {B} with the right arm.",
++    "Take {A}, rotate it, place it back on the table, and hang it on {B} afterward.",
++    "Using the left arm, pick {A}, turn it, place it down, and hang it on {B} with the right arm.",
++    "Pick {A} up, twist it, place it back, then hang it onto {B}.",
++    "With the left arm, grab {A}, spin it, place it down, then use the right arm to hang it on {B}.",
++    "Take {A}, rotate it, set it in the middle, then hang it on {B}.",
++    "Using your left arm, lift {A}, rotate it, place it down, then your right arm to hang it onto {B}.",
++    "Grab {A}, turn it around, put it back, then attach it to {B}.",
++    "Lift {A}, twist it, set it back, and secure it onto {B}.",
++    "Use the left arm to grab {A}, rotate it, place it down, and hang it onto {B} with the right arm.",
++    "Take {A} from the table, spin it, place it in the center, then hang it on {B}.",
++    "Pick {A} using your left arm, turn it, set it on the table, and hang it on {B} with the right arm.",
++    "Grab {A}, rotate it, place it on the table, and hook it onto {B}.",
++    "Use the left arm to pick {A}, turn it, place it, then hang on {B} with the right arm.",
++    "Pick {A} from the table using one hand, rotate, and hang it on {B}.",
++    "Grab {A} from the table, rotate it, place it, and hang it onto {B}.",
++    "Use your left arm to grab {A}, rotate it, set it down, then hang on {B} with the right arm.",
++    "Take {A} from the table, turn it, set it down, and attach it to {B}.",
++    "With the left arm, pick {A}, rotate it, place it, then hang it onto {B} with the right arm.",
++    "Lift {A}, turn it around, set it in the middle, and place it on {B}.",
++    "Use the left arm to lift {A}, rotate it, put it down, then hook onto {B} with the right arm.",
++    "Pick {A} from the table, rotate it, place it, and then hang it onto {B}.",
++    "Lift {A}, give it a turn, and hang it onto {B}.",
++    "Take {A} with one arm, rotate it, and hang it onto {B}.",
++    "Use the left arm to grab {A}, rotate it, place it in the middle, then use the right arm to hang it onto {B}.",
++    "Lift {A} from the table, turn it, put it down in the middle, then hang it onto {B}.",
++    "Take {A}, rotate it, set it on the table's center, then hang it onto {B}.",
++    "Use your left arm to grab {A}, rotate it, place it in the middle, then use the right arm to hang it onto {B}.",
++    "Pick up {A}, turn it, place it centrally, then hang {A} onto {B}.",
++    "With the left arm, grab {A} from the table, rotate it, place it centrally, and with the right arm, hang it onto {B}.",
++    "Grab {A}, rotate it, place it in the middle, and hang it onto {B}.",
++    "Use one arm to grab {A}, turn it, set it centrally, and use the other to hang it onto {B}.",
++    "Lift {A}, rotate it, put it down in the table's center, then hang it onto {B}.",
++    "Take {A} from the table, rotate it, place it in the center, then hang it onto {B}."
++  ],
++  "unseen": [
++    "Grab {A} from the table, rotate it, and set it in the center. Then hang {A} on {B}.",
++    "Pick up {A}, rotate it, place it on the table, and hang it on {B}.",
++    "Grab {A}, turn it, set it on the table, then hang it on {B}.",
++    "Lift {A}, rotate it, put it down, then attach it to {B}.",
++    "Pick {A} with the left arm, rotate, place it, then hang it on {B} with the right arm.",
++    "Lift {A} from the table, spin it, set it down, and hang it on {B}.",
++    "Grab {A} on the table, rotate it, set it down in the middle, then hang it onto {B}.",
++    "Pick {A} from the table, rotate it, place it in the middle, and hang it onto {B}."
++  ]
++}
+diff --git a/description/utils/generate_episode_instructions.py b/description/utils/generate_episode_instructions.py
+index 8667c2ee714648d5304bbac271f4d6058ff7b6d9..7a17f1c77e6dc5e3bf68f54fa2106f6e7f9de57d 100644
+--- a/description/utils/generate_episode_instructions.py
++++ b/description/utils/generate_episode_instructions.py
+@@ -5,6 +5,7 @@ import os
+ import argparse
+ import random
+ import yaml
++from envs import _mp_fixes
+ 
+ current_file_path = os.path.abspath(__file__)
+ parent_directory = os.path.dirname(current_file_path)
+@@ -140,6 +141,9 @@ def replace_placeholders_unseen(instruction: str, episode_params: Dict[str, str]
+ def load_task_instructions(task_name: str) -> Dict[str, Any]:
+     """Load the task instructions from the JSON file."""
+     file_path = os.path.join(parent_directory, f"../task_instruction/{task_name}.json")
++    if _mp_fixes.on("U09-up-b7de34c-hanging-mug-instr") and task_name == "hanging_mug":
++        # Byte copy of description/task_instruction/hanging_mug.json at upstream b7de34c
++        file_path = os.path.join(parent_directory, "../task_instruction/hanging_mug.mp_u09.json")
+     with open(file_path, "r") as f:
+         task_data = json.load(f)
+     return task_data
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 36184e39cdadd3a6336dc2cc382f18b07022a6f8..1943e7aa4a6c383dd41cc387663ca0e8f592b7ed 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -51,6 +51,7 @@ KNOWN: dict[str, str] = {
+     "U05-up-7a0fef8-stamp-preplace": "Backport 7a0fef8: stamp_seal places the seal with pre_dis 0.03 instead of 0.1.",
+     "U06-up-991ac96-a2b-woodenblock": "Backport 991ac96: place_a2b_left/right never draw 086_woodenblock as the grasped object A.",
+     "U07-up-b7de34c-antiparallel": "Backport the b7de34c transforms.py part: opposite-direction alignment rotates 180 degrees instead of not at all.",
++    "U09-up-b7de34c-hanging-mug-instr": "Backport the b7de34c hanging_mug.json fix: read the corrected template copy that names the right arm for hanging.",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.

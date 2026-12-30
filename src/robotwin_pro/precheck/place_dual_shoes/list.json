@@ -1,0 +1,1193 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Take two the shoe with patterned bottom, ensure tips left, place in the Nike-branded orange shoe-box.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Make sure tips point left, then place the lace-up black and white shoe in the orange cardboard shoe-box.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base4",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Place both items matching the smooth green shoe with laces inside the shoe-box with Nike printed logo, make tips face left.",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Hold two the sports shoe white and black, tips left, and place in the shoe-box with Nike printed logo.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base9",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Lift two the shoe for everyday walking, position them in the rectangular shoe-box with orange lid, tips to the left.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the small brown footwear replica and set them in the rectangular orange shoe-box, tips left.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "With both arms, move two the shoe with red green white pattern into the orange shoe-box, tips facing left.",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base0",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Ensure two the shoe with curved sole are in the medium-sized box with Nike swoosh, tips facing left.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "With both arms, move two the light brown shoe with white sole into the medium orange box with smooth surface, tips facing left.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Lift two the white shoe, position them in the orange Nike shoe-box with logo, tips to the left.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base4",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Hold two the green lace-up sneaker, tips left, and place in the shoe-box with Nike printed logo.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the shoe with grooved bottom, tips left, drop them into the medium-sized box with Nike swoosh.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Set two the smooth white shoe into the Nike-branded orange shoe-box, align tips to the left.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Handle two the rounded-top white shoe, tips directed left, and drop them into the medium orange box with smooth surface.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base0",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Place both items matching the dual-tone shoe with sleek design in the shoe-box with Nike printed logo, tip left when set.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Move a pair of the brown shoe into the rectangular orange shoe-box, left tips first.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base4",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Retrieve two the footwear with padded heel, orienting tips left, and place in the orange cardboard shoe-box.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Hold two the shoe with textured brown sole, tips left, and place in the orange Nike shoe-box with logo.",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base6",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Grab a pair of the lace-up canvas shoe, tips left, put them into the rectangular orange shoe-box.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base8",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Move two the red shoe with white sole, tip ends left, and set them in the medium orange box with smooth surface.",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Drop a pair of the smooth surface white shoe into the rectangular orange shoe-box, tips align left.",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Make sure tips point left, then place the rounded tip leather shoe in the rectangular orange shoe-box.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Place both items matching the synthetic leather white shoe into the smooth bright orange box, ensure shoe tips face left.",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base6",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Lift two the shoe with flat rubber sole, ensure left tips, drop in the bright orange shoe-box.",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Handle two the shoe with red green white pattern, tips directed left, and drop them into the orange cardboard shoe-box.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Grab and place both items matching the white shoe with rubber bottom in the rectangular orange shoe-box, tips left.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base0",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Use both arms to place both items matching the black and white shoe into the smooth bright orange box, tips left.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Ensure two the shoe with textured sole are in the smooth orange box for shoes, tips facing left.",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base9",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Drop a pair of the shoe with black back detail into the smooth orange box for shoes, tips align left.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the shoe for everyday wear together and place in the medium-sized box with Nike swoosh, tips left.",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Place both items matching the synthetic leather shoe inside the smooth orange box for shoes, make tips face left.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Hold two the white shoe, drop them in the bright orange shoe-box, tips pointing left.",
+      "seed": 100045,
+      "shard_index": 4,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base9",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the shoe for everyday walking, tips left, and set them in the smooth bright orange box.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Position two the shoe with textured brown sole into the orange cardboard shoe-box, shoe tips leftward.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base6",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Grab two the shoe with flat rubber sole, tip left, place them in the Nike-branded orange shoe-box.",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Move a pair of the shoe for everyday wear into the orange shoe-box, left tips first.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick two the white shoe with three stripes, ensure tips facing left, and position in the orange shoe-box.",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base2",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick two the shoe with textured brown sole, ensure tips facing left, and position in the shoe-box with Nike printed logo.",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the rounded shoe with visible straps together and place in the rectangular orange shoe-box, tips left.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base7",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Handle two the shoe with open straps, tips directed left, and drop them into the orange cardboard shoe-box.",
+      "seed": 100055,
+      "shard_index": 5,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Use hands to grab two the white shoe with three stripes, tips left, drop into the rectangular shoe-box with orange lid.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base0",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Hold two the average adult-sized shoe, drop them in the orange Nike shoe-box with logo, tips pointing left.",
+      "seed": 100058,
+      "shard_index": 5,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Move a pair of the smooth leather shoe into the rectangular shoe-box with orange lid, left tips first.",
+      "seed": 100059,
+      "shard_index": 5,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base9",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Use both arms to set two the soft rubber-soled white shoe in the orange shoe-box, tips left.",
+      "seed": 100061,
+      "shard_index": 6,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base9",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Place both items matching the shoe with black heel patch in the orange cardboard shoe-box, tip left when set.",
+      "seed": 100062,
+      "shard_index": 6,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Handle two the synthetic leather shoe, tips directed left, and drop them into the orange cardboard shoe-box.",
+      "seed": 100063,
+      "shard_index": 6,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base1",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Grab both the medium-sized rounded white shoe and put them into the bright orange shoe-box, tips left.",
+      "seed": 100067,
+      "shard_index": 6,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Pick up two the shoe for walking with rubber grip, tips left, drop them into the shoe-box with Nike printed logo.",
+      "seed": 100069,
+      "shard_index": 6,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base3",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Grab both the rubber-soled black-striped shoe and put them into the shoe-box with Nike printed logo, tips left.",
+      "seed": 100070,
+      "shard_index": 7,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "041_shoe/base5",
+        "{B}": "007_shoe-box/base0"
+      },
+      "instruction": "Stick both the medium-sized walking shoe in the shoe-box with Nike printed logo, shoe tips pointing left.",
+      "seed": 100071,
+      "shard_index": 7,
+      "shard_pos": 1
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "task": "place_dual_shoes",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100000,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "error_type": "UnStableError",
+      "seed": 100005,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "stage": "setup",
+      "status": "unstable",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100006,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "error_type": "UnStableError",
+      "seed": 100010,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "stage": "setup",
+      "status": "unstable",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100011,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100014,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "error_type": "UnStableError",
+      "seed": 100017,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "stage": "setup",
+      "status": "unstable",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100018,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100022,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100024,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100032,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100038,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100042,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100045,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100047,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "error_type": "UnStableError",
+      "seed": 100049,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "stage": "setup",
+      "status": "unstable",
+      "success": false
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100055,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100057,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100058,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100059,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100060,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100061,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100062,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100063,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100064,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100065,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100066,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100067,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100068,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100069,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100070,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100071,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

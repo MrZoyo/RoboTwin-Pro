@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U03-up-dd4d62b-cabinet-reach: backport dd4d62b
+ put_object_cabinet reach
+
+Backport of upstream dd4d62b behind a switch. put_object_cabinet pulls
+the drawer 5 times instead of 4 and places the object with pre_dis 0.10
+and dis 0.07 instead of 0.13 and 0.1, so the place pose is reachable.
+
+With the switch on, envs/put_object_cabinet.py folds to the upstream
+dd4d62b version.
+
+Upstream: dd4d62b0976b616195ed098a538c1c87a73d1774
+Fix-Id: U03-up-dd4d62b-cabinet-reach
+---
+ envs/_mp_fixes.py          | 1 +
+ envs/put_object_cabinet.py | 7 ++++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 089f20873d75fe89dec19302acd6cae48731560a..055ed75f942553b7bc7cbec09ed6a6ec7e5920eb 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -46,6 +46,7 @@ KNOWN: dict[str, str] = {
+     "A03-basket1-contact": "110_basket variant 1: contact points moved up to the rim at 0.1719 m (not reported upstream).",
+     "U01-up-4babee9-grasp-none": "Backport 4babee9: no reachable grasp pose is a planning failure, not an AssertionError.",
+     "U02-up-157059c-hanging-mug-retreat": "Backport 157059c: hanging_mug backs the mug 3 cm off the hook, then lifts 10 cm.",
++    "U03-up-dd4d62b-cabinet-reach": "Backport dd4d62b: put_object_cabinet pulls the drawer 5 times and places with pre_dis 0.10, dis 0.07.",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+diff --git a/envs/put_object_cabinet.py b/envs/put_object_cabinet.py
+index a79c7ebdaed2508ee0b9db4b9ac1b8f3792bc9e4..5e558de040bc9eb60c0a415053667d4397959c87 100644
+--- a/envs/put_object_cabinet.py
++++ b/envs/put_object_cabinet.py
+@@ -2,6 +2,7 @@ from ._base_task import Base_Task
+ from .model_utils import get_available_model_ids
+ from .utils import *
+ import sapien
++from . import _mp_fixes
+ 
+ 
+ class put_object_cabinet(Base_Task):
+@@ -80,7 +81,7 @@ class put_object_cabinet(Base_Task):
+         self.move(self.grasp_actor(self.cabinet, arm_tag=arm_tag.opposite, pre_grasp_dis=0.05))
+ 
+         # Pull the drawer
+-        for _ in range(4):
++        for _ in range(5 if _mp_fixes.on("U03-up-dd4d62b-cabinet-reach") else 4):
+             self.move(self.move_by_displacement(arm_tag=arm_tag.opposite, y=-0.04))
+ 
+         # Lift the object
+@@ -92,8 +93,8 @@ class put_object_cabinet(Base_Task):
+             self.object,
+             arm_tag=arm_tag,
+             target_pose=target_pose,
+-            pre_dis=0.13,
+-            dis=0.1,
++            pre_dis=0.10 if _mp_fixes.on("U03-up-dd4d62b-cabinet-reach") else 0.13,
++            dis=0.07 if _mp_fixes.on("U03-up-dd4d62b-cabinet-reach") else 0.1,
+         ))
+ 
+         self.info["info"] = {

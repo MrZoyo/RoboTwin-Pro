@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] E03-dump-bin-regrasp-point: other contact point for the left
+ re-grasp, task-scoped
+
+In dump_bin_bigbin the left hand always pours. When the small bin starts
+on the right side, the right hand grasps it, puts it in the middle of
+the table and the left hand grasps it again at contact point 1 (the
+hand-over path); when it starts on the left side, the left hand grasps
+it directly at contact point 1. On the hand-over path the first pour
+often drives the bin into the table top: the bin then turns in the
+gripper, the balls stay behind a finger at the opening or the bin
+drops. The cuRobo planning world holds only the table box
+(world_config in envs/robot/planner.py), not the bin in the hand, so
+the planner does not see the bin sweep the table (read from the code,
+not recomputed in the planner). With the switch on, the left re-grasp
+after the hand-over uses contact point DUMP_BIN_REGRASP_CONTACT_ID (4)
+instead of 1; the direct left grasp is unchanged. Acts only in the
+task listed in _mp_fixes.TASK_SCOPE: dump_bin_bigbin.
+
+Measured on the cluster on 2026-12-11 (corrected.v5 plus this switch,
+scripted expert, seeds 0-399 only), in the candidate patch set (the 18
+patches plus four candidates, of which only this one was on):
+- bin variant 8 (all 58 seeds with that variant in 0-399): 34 -> 54 of 58;
+  right side 13 -> 31 of 32; an in-memory version of the same change
+  gave 54 of 58 in a second, differently sharded run
+- the same 145-seed set (seeds 0-99 plus the 45 bin-8 seeds in
+  100-399): 113 -> 137; among the 87 seeds with other bin variants 7
+  got better and 3 worse (two of the 3 on the left side, where the
+  switch does not act)
+- on the right side no seed touched the table in the first pour
+  (16 of 32 did with the switch off)
+Why contact point 4 keeps the bin off the table was not established.
+
+Expert-script change. No random draw, actor or initial pose changes,
+and the contact point is read only by the expert's grasp in play_once
+(check_success does not read it), so the scene, the success check and
+policy rollouts in evaluation are unchanged. The expert's actions
+change, so the seeds that pass the expert check and the collected data
+change: the seed list and the demonstrations of dump_bin_bigbin must be
+made again with the switch on. Other tasks are unchanged. Not reported
+upstream.
+
+Fix-Id: E03-dump-bin-regrasp-point
+---
+ envs/_mp_fixes.py       | 3 +++
+ envs/dump_bin_bigbin.py | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index d0f44666d9782ceb09f413fe4b8c7806d933689e..d3241232459db43b14af05ee14fef003e45f14e9 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -76,6 +76,7 @@ KNOWN: dict[str, str] = {
+     "U10-pr534-gripper-friction": "Port of RoboTwin PR #534 (closed without merge, head 845ae6d1): the collision shapes of the gripper finger links get a material with static and dynamic friction 1.0 (restitution 0). Physics change; acts only in the TASK_SCOPE task place_bread_skillet.",
+     "S03-dump-bin-ball-inertia": "dump_bin_bigbin garbage balls get the inertia of a solid 8 mm sphere of their 0.1 g mass (2.56e-9 instead of 1.0e-6 kg m^2). Physics change: the settled scene, expert runs and policy rollouts in evaluation change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
+     "E01-scan-object-box-offset": "scan_object scripted expert: the box hand's target is 5 cm further towards its own side (x -0.08 / +0.08 instead of -0.03 / +0.03). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task scan_object (not reported upstream).",
++    "E03-dump-bin-regrasp-point": "dump_bin_bigbin scripted expert: after the hand-over (small bin on the right side) the left hand grasps the bin at contact point DUMP_BIN_REGRASP_CONTACT_ID (4) instead of 1; the direct left grasp is unchanged. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -84,11 +85,13 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "U10-pr534-gripper-friction": ("place_bread_skillet",),
+     "S03-dump-bin-ball-inertia": ("dump_bin_bigbin",),
+     "E01-scan-object-box-offset": ("scan_object",),
++    "E03-dump-bin-regrasp-point": ("dump_bin_bigbin",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+ GARBAGE_BALL_RADIUS = 0.008  # S03: radius of the dump_bin_bigbin garbage balls (create_sphere in load_actors)
+ SCAN_BOX_TARGET_SHIFT = 0.05  # E01: metres, scan_object box target towards the box hand's own side
++DUMP_BIN_REGRASP_CONTACT_ID = 4  # E03: contact point of the left re-grasp after the hand-over (upstream: 1)
+ 
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"
+diff --git a/envs/dump_bin_bigbin.py b/envs/dump_bin_bigbin.py
+index 98c32902e701eff19bfcff8249b1150757267eff..22f4a61d3ce728a160291464ceea1a8d79857f0a 100644
+--- a/envs/dump_bin_bigbin.py
++++ b/envs/dump_bin_bigbin.py
+@@ -133,7 +133,8 @@ class dump_bin_bigbin(Base_Task):
+                     self.deskbin,
+                     arm_tag=place_deskbin_arm_tag,
+                     pre_grasp_dis=0.08,
+-                    contact_point_id=1,
++                    contact_point_id=(_mp_fixes.DUMP_BIN_REGRASP_CONTACT_ID if _mp_fixes.on("E03-dump-bin-regrasp-point")
++                                      and _mp_fixes.in_scope("E03-dump-bin-regrasp-point", self.task_name) else 1),
+                 ),
+             )
+         else:

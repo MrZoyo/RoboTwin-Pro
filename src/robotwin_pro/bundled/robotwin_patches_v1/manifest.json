@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "name": "robotwin_patches_v1",
+  "upstream": {
+    "repository": "https://github.com/RoboTwin-Platform/RoboTwin",
+    "base_commit": "ea8b21121ebb3cd201ff5b3fe361944ac94eda3f",
+    "license": "MIT"
+  },
+  "fix_profile_env": "MP_ROBOTWIN_FIX_PROFILE",
+  "fix_profile_schema": 1,
+  "fixes_file": "fixes.v1.json",
+  "identity_rule": "applied_tree is git rev-parse HEAD^{tree} after git am of the series on the base commit; commit hashes are informational",
+  "verification": "Local static checks only: patch hashes, git am on a fresh base checkout, applied tree, all-off AST equivalence, per-backport fidelity against the upstream commits (patch-fidelity), and a numeric self-check of apply_asset_overrides on synthetic model_data. The cluster verifications of 2026-12-08 and 2026-12-10 (scripted expert, demo_clean) are recorded in fixes.v1.json: the verification object and each fix's verified field. The task-scoped fixes S01, U10, S03, E01, E03, A05, E05, E06, E07 and E08 and the asset fixes A06 and A07 have no upstream commit, so patch-fidelity does not cover them (fidelity_not_checked). E03 (patch 0019, adopted 2026-12-11) was measured on a candidate tree only; A05 (patch 0020, adopted 2026-12-11) was measured on a candidate tree with the same applied tree as the 20-patch bundle; A06 and E05 (patches 0021 and 0022, adopted 2026-12-11) were measured on a candidate tree that differs from the 22-patch bundle and rechecked on the 22-patch tree. A07 (patch 0023, adopted 2026-12-12, a scene change: 021_cup variant 7 at scale 0.04) was measured on a candidate tree that differs from the 23-patch bundle and rechecked on the 23-patch tree. E06 (patch 0024, adopted 2026-12-12) was measured on a candidate tree that differs from the 24-patch bundle and rechecked on the 24-patch tree. All six are on in corrected.v6 (the corrected profile, after its 50-task expert regression of 2026-12-12), and off in corrected.v5, which is kept for reproducing the results of 2026-12-10/11. E07 (patch 0025, adopted 2026-12-14; open_microwave expert, acts only together with U04) was measured on a candidate tree with the same applied tree as the 25-patch bundle (the bundle patch differs from the candidate only in its commit message); it was tried in corrected.v7 (corrected.v6 plus E07) and not adopted; it is off in corrected.v6. E08 (patch 0026, added 2026-12-21; open_microwave expert, acts only together with U04 and E07) was measured on a candidate tree with the same applied tree as the 26-patch bundle (the bundle patch differs from the candidate only in its commit message); it was tried in corrected.v8 (corrected.v7 plus E08) and not adopted. Patches 0027-0041 carry the optional X01-X15 Plus layer, disabled in corrected.v6. Historical probes on the 40-patch Plus branch predate the integration of E08. Patch 0042 adds opt-in X16 for physical robot initialization. Historical 41-patch tree: a82cae149b4f4f8abfb618b4a766d225b9d3fd75.",
+  "patches": [
+    {
+      "file": "0001-mp-fixes-add-runtime-fix-switches.patch",
+      "sha256": "65c522f7d6eba39e4625cfc316c6d067aca0137d44d62aff3594b0a8b87c06c3",
+      "fix_ids": []
+    },
+    {
+      "file": "0002-A01-bottle19-contact-raise-001_bottle-v19-contact-po.patch",
+      "sha256": "d5b36d1d4cf271bcc85baba4ca652531dc47f9a8e8ab4a32acd1f7bd27cf9877",
+      "fix_ids": [
+        "A01-bottle19-contact"
+      ]
+    },
+    {
+      "file": "0003-A02-phone4-contact-move-077_phone-v4-contact-points-.patch",
+      "sha256": "a42aa74bb9615782b6091bd5bdef3888bdddd637561171df40c8e714c9642da0",
+      "fix_ids": [
+        "A02-phone4-contact"
+      ]
+    },
+    {
+      "file": "0004-A03-basket1-contact-raise-110_basket-v1-contact-poin.patch",
+      "sha256": "6abde6979b553fb60780e57ac5ed51bbddf8cafca388b6fe8ab7f27fe9f837db",
+      "fix_ids": [
+        "A03-basket1-contact"
+      ]
+    },
+    {
+      "file": "0005-U01-up-4babee9-grasp-none-backport-4babee9-grasp-non.patch",
+      "sha256": "7350fbac166c1f3284539e6c56623900374f9c21cf3662ad721da69bac70d3c1",
+      "fix_ids": [
+        "U01-up-4babee9-grasp-none"
+      ]
+    },
+    {
+      "file": "0006-U02-up-157059c-hanging-mug-retreat-backport-157059c-.patch",
+      "sha256": "70f8b2a27dfc56a98792b63a3ab50ef536595e12f7482c91fa613596fedede84",
+      "fix_ids": [
+        "U02-up-157059c-hanging-mug-retreat"
+      ]
+    },
+    {
+      "file": "0007-U03-up-dd4d62b-cabinet-reach-backport-dd4d62b-put_ob.patch",
+      "sha256": "06650779d645a34f52e365b102edc920433322305079ca66a124d63b438cea90",
+      "fix_ids": [
+        "U03-up-dd4d62b-cabinet-reach"
+      ]
+    },
+    {
+      "file": "0008-U04-up-0381302-microwave-arc-backport-0381302-open_m.patch",
+      "sha256": "9d98ccbaef3a74e600079b3e138ca0f7e0bce1c220ccb6ed856851cec35fc8e3",
+      "fix_ids": [
+        "U04-up-0381302-microwave-arc"
+      ]
+    },
+    {
+      "file": "0009-U05-up-7a0fef8-stamp-preplace-backport-7a0fef8-stamp.patch",
+      "sha256": "39cc334bea08c79b78fcd16e5e9b9e1ee1ecaf1072e2978e20ee4166e6b1d85c",
+      "fix_ids": [
+        "U05-up-7a0fef8-stamp-preplace"
+      ]
+    },
+    {
+      "file": "0010-U06-up-991ac96-a2b-woodenblock-backport-991ac96-a2b-.patch",
+      "sha256": "522761ee8edf5af40866ea4907fe09248499be12bf90aa04fc59eb072d0431e9",
+      "fix_ids": [
+        "U06-up-991ac96-a2b-woodenblock"
+      ]
+    },
+    {
+      "file": "0011-U07-up-b7de34c-antiparallel-backport-b7de34c-opposit.patch",
+      "sha256": "19b479d2049f81b2850d7d0d0847a4ddd883eab70f89d58fa1e81d3e755cf578",
+      "fix_ids": [
+        "U07-up-b7de34c-antiparallel"
+      ]
+    },
+    {
+      "file": "0012-U09-up-b7de34c-hanging-mug-instr-backport-b7de34c-ha.patch",
+      "sha256": "d85adf79f6c8e0fb88c1208abc55363113b59ecea43c42d89b8261258e7b737a",
+      "fix_ids": [
+        "U09-up-b7de34c-hanging-mug-instr"
+      ]
+    },
+    {
+      "file": "0013-P01-planner-attempt-bound-bound-cuRobo-planning-by-a.patch",
+      "sha256": "e45ec77a494f92a558522e4f0ccb950a6474034c85b3e826929bc206a1d786d3",
+      "fix_ids": [
+        "P01-planner-attempt-bound"
+      ]
+    },
+    {
+      "file": "0014-P02-curobo-reduction-fix-import-cuRobo-from-the-patc.patch",
+      "sha256": "cecf4a7e5fec75c42201462c81b576f28aca7a6362614cb9913d4041968a2a79",
+      "fix_ids": [
+        "P02-curobo-reduction-fix"
+      ]
+    },
+    {
+      "file": "0015-S01-pr537-settle-damping-angular-damping-while-objec.patch",
+      "sha256": "16ca84de80ca2f998d2855fea474a159eac6b93313884a2f5de631e7cba40d17",
+      "fix_ids": [
+        "S01-pr537-settle-damping"
+      ]
+    },
+    {
+      "file": "0016-U10-pr534-gripper-friction-finger-friction-1.0-task-.patch",
+      "sha256": "ea691eaa865cb4ad6ef9c5d0888c541f728de4539bdac60467c132f89a7261c2",
+      "fix_ids": [
+        "U10-pr534-gripper-friction"
+      ]
+    },
+    {
+      "file": "0017-S03-dump-bin-ball-inertia-ball-inertia-from-mass-tas.patch",
+      "sha256": "ca45b82074642cb03efa47cbf3ca7ed0b56592b29f32cb29e8624b7fd04b310a",
+      "fix_ids": [
+        "S03-dump-bin-ball-inertia"
+      ]
+    },
+    {
+      "file": "0018-E01-scan-object-box-offset-box-target-5-cm-out-task-.patch",
+      "sha256": "a8d12804ceb6c8021216567403e9940ab20607c9e1c1b194d7d5f4adf924ccdb",
+      "fix_ids": [
+        "E01-scan-object-box-offset"
+      ]
+    },
+    {
+      "file": "0019-E03-dump-bin-regrasp-point-other-contact-point-for-t.patch",
+      "sha256": "2986f23334fb17fcd7528172613272e258211490dbe26da31c49ed8dcb01b653",
+      "fix_ids": [
+        "E03-dump-bin-regrasp-point"
+      ]
+    },
+    {
+      "file": "0020-A05-kitchenpot1-contact-tilt-tilt-the-handle-contact.patch",
+      "sha256": "e1641cafbebcb7fe0257ec32460312c1e8b01bef2da0b7419a2c16cf1ba76812",
+      "fix_ids": [
+        "A05-kitchenpot1-contact-tilt"
+      ]
+    },
+    {
+      "file": "0021-A06-cup6-grasp-points-grasp-and-functional-points-fo.patch",
+      "sha256": "24e7d038d749f91ae88640b5648ec9932ebec76e94ada938517b5a15e3389149",
+      "fix_ids": [
+        "A06-cup6-grasp-points"
+      ]
+    },
+    {
+      "file": "0022-E05-place-shoe-shoe2-grasp-one-contact-point-per-arm.patch",
+      "sha256": "03c705b02c35c297c38a0b3b110436da676ce770ce80ea8bc028f9743af0b8be",
+      "fix_ids": [
+        "E05-place-shoe-shoe2-grasp"
+      ]
+    },
+    {
+      "file": "0023-A07-cup7-scale-load-021_cup-variant-7-at-the-scale-o.patch",
+      "sha256": "37635f4a28dd84255074a5601b56ad34be9a7d5519a4813a64f7edff93af8e66",
+      "fix_ids": [
+        "A07-cup7-scale"
+      ]
+    },
+    {
+      "file": "0024-E06-place-shoe-shoe4-grasp-one-contact-point-per-arm.patch",
+      "sha256": "5ad39c891ea8cd3242acf7533f4d75719b44e10c2a35867a93862b66a548337f",
+      "fix_ids": [
+        "E06-place-shoe-shoe4-grasp"
+      ]
+    },
+    {
+      "file": "0025-E07-open-microwave-no-slip-first-grasp-from-5-cm-8-m.patch",
+      "sha256": "8dae9b4d4c64e85a159ffc32c7a625fa222bb6a8e6e35420f0ec2607c65fe732",
+      "fix_ids": [
+        "E07-open-microwave-no-slip"
+      ]
+    },
+    {
+      "file": "0026-E08-open-microwave-aligned-approach-enter-E07-s-firs.patch",
+      "sha256": "49780073ceecdef9967133c818d4580a34214fe2536c19b1d89e752761d1b8c5",
+      "fix_ids": [
+        "E08-open-microwave-aligned-approach"
+      ]
+    },
+    {
+      "file": "0027-X01-plus-noise-RoboTwin-2.0-Plus-sensor-noise-on-eve.patch",
+      "sha256": "963e1652e94d26b3a59ca9f4d35d3ab2af38b5af3f245c11c407e654baabcd1d",
+      "fix_ids": [
+        "X01-plus-noise"
+      ]
+    },
+    {
+      "file": "0028-X02-plus-light-RoboTwin-2.0-Plus-lighting-perturbati.patch",
+      "sha256": "315c0813c95f4da078e3a768bbcadb4c8f7a72650d9ea7a9f747dcd6ad4d645e",
+      "fix_ids": [
+        "X02-plus-light"
+      ]
+    },
+    {
+      "file": "0029-X03-plus-camera-RoboTwin-2.0-Plus-head-camera-viewpo.patch",
+      "sha256": "44ea236717b6a8f924af6e7e08c3892f3dc62f7d8731874999587300b2bae8d6",
+      "fix_ids": [
+        "X03-plus-camera"
+      ]
+    },
+    {
+      "file": "0030-X04-plus-robot-init-RoboTwin-2.0-Plus-initial-joint-.patch",
+      "sha256": "9dbccd7d029a631fd9dff4ecb10bc9862b632e35026850d40ffda86215ee4a24",
+      "fix_ids": [
+        "X04-plus-robot-init"
+      ]
+    },
+    {
+      "file": "0031-X05-plus-background-RoboTwin-2.0-Plus-background-per.patch",
+      "sha256": "3e25ca9c2cd2c196901fc5c7a685b361af7d89709a2b430efb34cf9439120754",
+      "fix_ids": [
+        "X05-plus-background"
+      ]
+    },
+    {
+      "file": "0032-X06-plus-layout-RoboTwin-2.0-Plus-object-layout-pert.patch",
+      "sha256": "4f5d81d774d62112c4479e3734e34664ba54461aa2e9ac903279398519c1a41f",
+      "fix_ids": [
+        "X06-plus-layout"
+      ]
+    },
+    {
+      "file": "0033-X07-plus-language-RoboTwin-2.0-Plus-instruction-pool.patch",
+      "sha256": "1d290930401091de16c8fe836f6b862f307294ae91f26c432da604b79dbb22c8",
+      "fix_ids": [
+        "X07-plus-language"
+      ]
+    },
+    {
+      "file": "0034-X08-plus-noise-fix-severity-2-or-3-and-a-directional.patch",
+      "sha256": "24e1884b9be4cf305cb8fbaa7f454af7a4aa8b5ef78a8d3e7a5c756b70b07e8f",
+      "fix_ids": [
+        "X08-plus-noise-fix"
+      ]
+    },
+    {
+      "file": "0035-X09-plus-layout-yaw-fix-turn-X06-s-target-objects-ab.patch",
+      "sha256": "4f9debfb632332ceb422fcbdf0fa58422294c4573bc1c92ada22f5e80a32c0d2",
+      "fix_ids": [
+        "X09-plus-layout-yaw-fix"
+      ]
+    },
+    {
+      "file": "0036-X10-plus-light-direction-fix-the-L2-light-travels-do.patch",
+      "sha256": "4c72ab2fae33c4fdfab2cbe6ac7b7f9cfbd5a5bfbdc62ee8c0b60d675cd281f2",
+      "fix_ids": [
+        "X10-plus-light-direction-fix"
+      ]
+    },
+    {
+      "file": "0037-X11-plus-light-specular-fix-apply-L3-to-the-built-sc.patch",
+      "sha256": "f399bc386d330044b72bba005e225822bda557734acea7139cae12a4b2e5f0d4",
+      "fix_ids": [
+        "X11-plus-light-specular-fix"
+      ]
+    },
+    {
+      "file": "0038-X12-plus-robot-gripper-fix-start-at-the-drawn-grippe.patch",
+      "sha256": "49d9e3660e0b0e2985450133558080e0802514b59b90ed07891fd221a1dec32e",
+      "fix_ids": [
+        "X12-plus-robot-gripper-fix"
+      ]
+    },
+    {
+      "file": "0039-X13-plus-background-ground-fix-colour-the-existing-g.patch",
+      "sha256": "e8a7bd4f96bb99bb963612c7319e4b2517ac6d8671d7491f2212b9ff12b4004b",
+      "fix_ids": [
+        "X13-plus-background-ground-fix"
+      ]
+    },
+    {
+      "file": "0040-X14-plus-language-templated-templated-instructions-f.patch",
+      "sha256": "a32c00ce57e87592e75d84b97616d5991dd48f884e77c9922e74a52ffd0d1ceb",
+      "fix_ids": [
+        "X14-plus-language-templated"
+      ]
+    },
+    {
+      "file": "0041-X15-plus-background-wall-tint-fix-let-the-wall-colou.patch",
+      "sha256": "4c7897a55232579e8815e40c1234980a1d53489f884a4e00f8d90b184715271c",
+      "fix_ids": [
+        "X15-plus-background-wall-tint-fix"
+      ]
+    },
+    {
+      "file": "0042-X16-plus-robot-physical-validate-dual-arm-starts-and.patch",
+      "sha256": "bd30c16d4c31dc0e5771666b30ff8413ea7197c02ac12dab38d7ea6c6326be56",
+      "fix_ids": [
+        "X16-plus-robot-physical"
+      ]
+    }
+  ],
+  "series_sha256": "9f13906ed6562c0475a67c180989b807d18d113b7c1444e7c7d36409dd113cfd",
+  "applied_tree": "e5607fc35615aa9bc5ccc02df0e52445025303e6",
+  "new_files": [
+    "description/task_instruction/hanging_mug.mp_u09.json",
+    "description/task_instruction_plus/adjust_bottle.json",
+    "description/task_instruction_plus/beat_block_hammer.json",
+    "description/task_instruction_plus/blocks_ranking_rgb.json",
+    "description/task_instruction_plus/blocks_ranking_size.json",
+    "description/task_instruction_plus/click_alarmclock.json",
+    "description/task_instruction_plus/click_bell.json",
+    "description/task_instruction_plus/dump_bin_bigbin.json",
+    "description/task_instruction_plus/grab_roller.json",
+    "description/task_instruction_plus/handover_block.json",
+    "description/task_instruction_plus/handover_mic.json",
+    "description/task_instruction_plus/hanging_mug.json",
+    "description/task_instruction_plus/lift_pot.json",
+    "description/task_instruction_plus/move_can_pot.json",
+    "description/task_instruction_plus/move_pillbottle_pad.json",
+    "description/task_instruction_plus/move_playingcard_away.json",
+    "description/task_instruction_plus/move_stapler_pad.json",
+    "description/task_instruction_plus/open_laptop.json",
+    "description/task_instruction_plus/open_microwave.json",
+    "description/task_instruction_plus/pick_diverse_bottles.json",
+    "description/task_instruction_plus/pick_dual_bottles.json",
+    "description/task_instruction_plus/place_a2b_left.json",
+    "description/task_instruction_plus/place_a2b_right.json",
+    "description/task_instruction_plus/place_bread_basket.json",
+    "description/task_instruction_plus/place_bread_skillet.json",
+    "description/task_instruction_plus/place_burger_fries.json",
+    "description/task_instruction_plus/place_can_basket.json",
+    "description/task_instruction_plus/place_cans_plasticbox.json",
+    "description/task_instruction_plus/place_container_plate.json",
+    "description/task_instruction_plus/place_dual_shoes.json",
+    "description/task_instruction_plus/place_empty_cup.json",
+    "description/task_instruction_plus/place_fan.json",
+    "description/task_instruction_plus/place_mouse_pad.json",
+    "description/task_instruction_plus/place_object_basket.json",
+    "description/task_instruction_plus/place_object_scale.json",
+    "description/task_instruction_plus/place_object_stand.json",
+    "description/task_instruction_plus/place_phone_stand.json",
+    "description/task_instruction_plus/place_shoe.json",
+    "description/task_instruction_plus/press_stapler.json",
+    "description/task_instruction_plus/put_bottles_dustbin.json",
+    "description/task_instruction_plus/put_object_cabinet.json",
+    "description/task_instruction_plus/rotate_qrcode.json",
+    "description/task_instruction_plus/scan_object.json",
+    "description/task_instruction_plus/shake_bottle.json",
+    "description/task_instruction_plus/shake_bottle_horizontally.json",
+    "description/task_instruction_plus/stack_blocks_three.json",
+    "description/task_instruction_plus/stack_blocks_two.json",
+    "description/task_instruction_plus/stack_bowls_three.json",
+    "description/task_instruction_plus/stack_bowls_two.json",
+    "description/task_instruction_plus/stamp_seal.json",
+    "description/task_instruction_plus/turn_switch.json",
+    "description/task_instruction_plus_templated/_pool.json",
+    "description/task_instruction_plus_templated/adjust_bottle.json",
+    "description/task_instruction_plus_templated/beat_block_hammer.json",
+    "description/task_instruction_plus_templated/blocks_ranking_rgb.json",
+    "description/task_instruction_plus_templated/blocks_ranking_size.json",
+    "description/task_instruction_plus_templated/click_alarmclock.json",
+    "description/task_instruction_plus_templated/click_bell.json",
+    "description/task_instruction_plus_templated/dump_bin_bigbin.json",
+    "description/task_instruction_plus_templated/grab_roller.json",
+    "description/task_instruction_plus_templated/handover_block.json",
+    "description/task_instruction_plus_templated/handover_mic.json",
+    "description/task_instruction_plus_templated/hanging_mug.json",
+    "description/task_instruction_plus_templated/lift_pot.json",
+    "description/task_instruction_plus_templated/move_can_pot.json",
+    "description/task_instruction_plus_templated/move_pillbottle_pad.json",
+    "description/task_instruction_plus_templated/move_playingcard_away.json",
+    "description/task_instruction_plus_templated/move_stapler_pad.json",
+    "description/task_instruction_plus_templated/open_laptop.json",
+    "description/task_instruction_plus_templated/open_microwave.json",
+    "description/task_instruction_plus_templated/pick_diverse_bottles.json",
+    "description/task_instruction_plus_templated/pick_dual_bottles.json",
+    "description/task_instruction_plus_templated/place_a2b_left.json",
+    "description/task_instruction_plus_templated/place_a2b_right.json",
+    "description/task_instruction_plus_templated/place_bread_basket.json",
+    "description/task_instruction_plus_templated/place_bread_skillet.json",
+    "description/task_instruction_plus_templated/place_burger_fries.json",
+    "description/task_instruction_plus_templated/place_can_basket.json",
+    "description/task_instruction_plus_templated/place_cans_plasticbox.json",
+    "description/task_instruction_plus_templated/place_container_plate.json",
+    "description/task_instruction_plus_templated/place_dual_shoes.json",
+    "description/task_instruction_plus_templated/place_empty_cup.json",
+    "description/task_instruction_plus_templated/place_fan.json",
+    "description/task_instruction_plus_templated/place_mouse_pad.json",
+    "description/task_instruction_plus_templated/place_object_basket.json",
+    "description/task_instruction_plus_templated/place_object_scale.json",
+    "description/task_instruction_plus_templated/place_object_stand.json",
+    "description/task_instruction_plus_templated/place_phone_stand.json",
+    "description/task_instruction_plus_templated/place_shoe.json",
+    "description/task_instruction_plus_templated/press_stapler.json",
+    "description/task_instruction_plus_templated/put_bottles_dustbin.json",
+    "description/task_instruction_plus_templated/put_object_cabinet.json",
+    "description/task_instruction_plus_templated/rotate_qrcode.json",
+    "description/task_instruction_plus_templated/scan_object.json",
+    "description/task_instruction_plus_templated/shake_bottle.json",
+    "description/task_instruction_plus_templated/shake_bottle_horizontally.json",
+    "description/task_instruction_plus_templated/stack_blocks_three.json",
+    "description/task_instruction_plus_templated/stack_blocks_two.json",
+    "description/task_instruction_plus_templated/stack_bowls_three.json",
+    "description/task_instruction_plus_templated/stack_bowls_two.json",
+    "description/task_instruction_plus_templated/stamp_seal.json",
+    "description/task_instruction_plus_templated/turn_switch.json",
+    "envs/_mp_fixes.py",
+    "envs/_mp_plus.py",
+    "envs/_mp_robot_init.py"
+  ],
+  "fixes_sha256": "dcda5399f83a7234fc9e9b97477afc22ba017ce87e42a5dffbdc607270c4d7d5",
+  "git_identity": {
+    "GIT_AUTHOR_NAME": "model-profiling",
+    "GIT_AUTHOR_EMAIL": "model-profiling@noreply.invalid",
+    "GIT_COMMITTER_NAME": "model-profiling",
+    "GIT_COMMITTER_EMAIL": "model-profiling@noreply.invalid",
+    "GIT_AUTHOR_DATE": "2026-12-08T00:00:00+00:00",
+    "GIT_COMMITTER_DATE": "2026-12-08T00:00:00+00:00"
+  },
+  "x14_language_pool": {
+    "directory": "description/task_instruction_plus_templated",
+    "pool_file": "_pool.json",
+    "version": "selfbuilt-610d43f-raw",
+    "task_files": 50,
+    "listing_sha256": "fa72fb096a984e277b60f8d5231171e890e45fcb5b3ceefdfd5992dc2ef3e5d8",
+    "listing_rule": "SHA-256 of the sha256sum-style lines '<sha256>  <task>.json\\n' of the 50 task files sorted by name; per-file digests in _pool.json",
+    "source": "MrZoyo/FastWAM branch feature/robotwin-plus @ 610d43f (original text)"
+  },
+  "notice_sha256": "69c9ce7e85c1832508f2d5e9c1ae9756312b1887c49f617b04e6e2d2faa22cb4"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "corrected-v6-plus-robotfix-v1",
+  "description": "corrected-v6 plus X04-plus-robot-init and its modifier X12-plus-robot-gripper-fix: initial robot state as plus-robot (same draws), but a drawn gripper extreme is the target of the opening step, so the episode starts at 0.05 or 0.95 (from the self-built Plus). Physical change of the robot's initial state. The X switches are RoboTwin 2.0-Plus perturbations (patches 0026-0039 of patch set v1, values fixed in envs/_mp_plus.py, drawn from streams derived from task and seed, so the global np.random stream and the base scene of a seed are those of corrected-v6 except where the description says otherwise). Use with task config demo_clean. Needs the patched cuRobo overlay named by MP_CUROBO_OVERLAY, as corrected-v6. Example profile for the X layer, not a corrected profile; not yet run on the cluster (fixes.v1.json).",
+  "fixes": {
+    "A01-bottle19-contact": true,
+    "A02-phone4-contact": true,
+    "A03-basket1-contact": false,
+    "A05-kitchenpot1-contact-tilt": true,
+    "A06-cup6-grasp-points": true,
+    "A07-cup7-scale": true,
+    "E01-scan-object-box-offset": true,
+    "E03-dump-bin-regrasp-point": true,
+    "E05-place-shoe-shoe2-grasp": true,
+    "E06-place-shoe-shoe4-grasp": true,
+    "P01-planner-attempt-bound": true,
+    "P02-curobo-reduction-fix": true,
+    "S01-pr537-settle-damping": true,
+    "S03-dump-bin-ball-inertia": true,
+    "U01-up-4babee9-grasp-none": true,
+    "U02-up-157059c-hanging-mug-retreat": true,
+    "U03-up-dd4d62b-cabinet-reach": true,
+    "U04-up-0381302-microwave-arc": true,
+    "U05-up-7a0fef8-stamp-preplace": true,
+    "U06-up-991ac96-a2b-woodenblock": true,
+    "U07-up-b7de34c-antiparallel": false,
+    "U09-up-b7de34c-hanging-mug-instr": true,
+    "U10-pr534-gripper-friction": true,
+    "X04-plus-robot-init": true,
+    "X12-plus-robot-gripper-fix": true
+  }
+}

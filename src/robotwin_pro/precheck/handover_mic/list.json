@@ -1,0 +1,1202 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grasp the smooth plastic microphone handle, transfer it, then let go of it smoothly.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grab the compact size microphone and smoothly give it to the other arm.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Hold the microphone with slider switch with one hand and transfer it",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Reach for the microphone with black tip and white body and move it to the other hand.",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grab the teal microphone and transfer it to another hand",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick up the mesh-patterned microphone head and transfer it to the opposite side.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Lift the microphone with white rounded head and deliver it to the other side.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Use the right arm to hold the teal microphone, then give it to the left arm.",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Take the long microphone with smooth teal grip and pass it to another hand",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick the teal microphone and transfer it to the other arm.",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grasp the gray stem microphone with foam top and pass it across.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Use one hand to grab the gray stem microphone with foam top and pass it.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grasp the microphone with black tip and white body, transfer it, then let go of it smoothly.",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grab the microphone with round foam head and transfer it to another hand",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grasp the white microphone handle black accents and switch it to another hand.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Hold the sound microphone with teal body with the left arm and give it to the right arm.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grasp the textured white microphone head, then give it to the other arm.",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grab the microphone with black tip and white body and smoothly give it to the other arm.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grasp the dark blue microphone and pass it across.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Pick the dark blue microphone and transfer it to the other arm.",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick the microphone with rounded mesh head from the surface and switch hands.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Hold the smooth plastic microphone handle and shift it to the other arm.",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Hold the compact size microphone with the right arm and give it to the left arm.",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Take the small audio microphone, shift it, and release it to the other side.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Hold the teal microphone and deliver it to another side.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Lift the compact teal and white microphone and hand it over to the other side.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Lift the microphone for recording sound using the right arm and pass it to the left arm.",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Lift the rounded white tip microphone and hand it to someone else.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick the dark blue microphone from the surface and switch hands.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick up the microphone for voice recording, pass it to the other arm, and release.",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Hold the microphone with white rounded head with one hand and transfer it",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Use one hand to grab the gray stem microphone with foam top and pass it.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Reach for the microphone covered with foam tip and move it to the other hand.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Pick up the white and teal sound microphone, pass it to the other arm, and release.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Take the white bottom microphone with textured tip and pass it to another hand",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Pick up the microphone with round foam head and hand it to the other side.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Lift the metal head microphone, then pass it across without delay.",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Hold the microphone for voice recording firmly and pass it to the other arm.",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Secure the round head microphone using one arm and transfer it.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Lift the smooth plastic microphone handle using the right arm and pass it to the left arm.",
+      "seed": 100055,
+      "shard_index": 5,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Take the microphone with rounded mesh head, shift it, and release it to the other side.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Lift the microphone covered with foam tip and deliver it to the other side.",
+      "seed": 100057,
+      "shard_index": 5,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base0",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Grasp the white bottom microphone with textured tip, then give it to the other arm.",
+      "seed": 100058,
+      "shard_index": 5,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Hold the smooth plastic microphone handle with one hand and transfer it",
+      "seed": 100059,
+      "shard_index": 5,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Pick up the audio microphone with soft covering, pass it to the other arm, and release.",
+      "seed": 100061,
+      "shard_index": 6,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base4",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Take the round head microphone using the left arm and transfer it to the right arm.",
+      "seed": 100062,
+      "shard_index": 6,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Use one hand to grab the microphone for voice recording and pass it.",
+      "seed": 100063,
+      "shard_index": 6,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Grasp the microphone with rounded mesh head and switch it to another hand.",
+      "seed": 100064,
+      "shard_index": 6,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "right",
+        "{b}": "left"
+      },
+      "instruction": "Take the microphone with cylindrical handle using the right arm and transfer it to the left arm.",
+      "seed": 100066,
+      "shard_index": 6,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "018_microphone/base5",
+        "{a}": "left",
+        "{b}": "right"
+      },
+      "instruction": "Lift the microphone for voice recording, then pass it across without delay.",
+      "seed": 100067,
+      "shard_index": 6,
+      "shard_pos": 7
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "task": "handover_mic",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100002,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100004,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100019,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100023,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100024,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100025,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100026,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100027,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100028,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100029,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100030,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100033,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100037,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100049,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100055,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100057,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100058,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100059,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100060,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100061,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100062,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100063,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100064,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100065,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100066,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100067,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

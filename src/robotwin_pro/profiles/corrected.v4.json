@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "corrected-v4",
+  "description": "Fourth revision of the corrected profile: corrected-v3 plus P02, which imports cuRobo from the patched build whose L-BFGS block sums no longer include stale shared memory. Needs the patched cuRobo overlay named by MP_CUROBO_OVERLAY. A03 and U07 stay off as in v3. The verification status of every fix is in fixes.v1.json.",
+  "fixes": {
+    "A01-bottle19-contact": true,
+    "A02-phone4-contact": true,
+    "A03-basket1-contact": false,
+    "P01-planner-attempt-bound": true,
+    "P02-curobo-reduction-fix": true,
+    "U01-up-4babee9-grasp-none": true,
+    "U02-up-157059c-hanging-mug-retreat": true,
+    "U03-up-dd4d62b-cabinet-reach": true,
+    "U04-up-0381302-microwave-arc": true,
+    "U05-up-7a0fef8-stamp-preplace": true,
+    "U06-up-991ac96-a2b-woodenblock": true,
+    "U07-up-b7de34c-antiparallel": false,
+    "U09-up-b7de34c-hanging-mug-instr": true
+  }
+}

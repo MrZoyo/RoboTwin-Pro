@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A01-bottle19-contact: raise 001_bottle v19 contact points to
+ 0.15 m
+
+All eight contact points of 001_bottle variant 19 sit on a section about
+94 mm wide, wider than the fully open gripper (upstream issue #482).
+When the switch is on, each contact matrix gets local y translation
+0.15 / scale[1], i.e. a contact height of 0.15 m.
+
+The three loaders in envs/utils/create_actor.py that read
+model_data{N}.json (create_obj, create_glb, create_actor) now pass the
+loaded data through _mp_fixes.apply_asset_overrides() when any asset fix
+is on. The asset files are not changed. Later asset fixes only add a
+table entry.
+
+Fix-Id: A01-bottle19-contact
+---
+ envs/_mp_fixes.py          | 2 ++
+ envs/utils/create_actor.py | 7 +++++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 159823fb44c4f017d7e083703b7eaf87e427c5e5..b312bffdc889c306e1af1039680b3c983daba281 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -41,6 +41,7 @@ SCHEMA = 1
+ 
+ # Fix ID -> one-line description. Each patch registers its own ID here.
+ KNOWN: dict[str, str] = {
++    "A01-bottle19-contact": "001_bottle variant 19: contact points moved to 0.15 m height (upstream #482).",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+@@ -52,6 +53,7 @@ KNOWN: dict[str, str] = {
+ #   "when_local_axis_up" (optional): "+x", "-x", "+y", "-y", "+z" or "-z"; the override
+ #       applies only when that local axis of the placed actor has world z > 0.5
+ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
++    ("001_bottle", 19): {"fix": "A01-bottle19-contact", "contact_point_height_m": 0.15},
+ }
+ 
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.
+diff --git a/envs/utils/create_actor.py b/envs/utils/create_actor.py
+index 67c8c6624413aad881eb9d5e9637ae12f9147972..38c20e3c7c7ca3445dc9db4d20cbfa6bbaf7d4c8 100644
+--- a/envs/utils/create_actor.py
++++ b/envs/utils/create_actor.py
+@@ -7,6 +7,7 @@ import json
+ import os, re
+ 
+ from .actor_utils import Actor, ArticulationActor
++from .. import _mp_fixes
+ 
+ 
+ class UnStableError(Exception):
+@@ -416,6 +417,8 @@ def create_obj(
+         scale = model_data["scale"]
+     except:
+         model_data = None
++    if _mp_fixes.on_any(*_mp_fixes.ASSET_FIX_IDS):
++        model_data = _mp_fixes.apply_asset_overrides(modelname, model_id, model_data, pose)
+ 
+     builder = scene.create_actor_builder()
+     if is_static:
+@@ -462,6 +465,8 @@ def create_glb(
+         scale = model_data["scale"]
+     except:
+         model_data = None
++    if _mp_fixes.on_any(*_mp_fixes.ASSET_FIX_IDS):
++        model_data = _mp_fixes.apply_asset_overrides(modelname, model_id, model_data, pose)
+ 
+     builder = scene.create_actor_builder()
+     if is_static:
+@@ -537,6 +542,8 @@ def create_actor(
+         scale = model_data["scale"]
+     except:
+         model_data = None
++    if _mp_fixes.on_any(*_mp_fixes.ASSET_FIX_IDS):
++        model_data = _mp_fixes.apply_asset_overrides(modelname, model_id, model_data, pose)
+ 
+     builder = scene.create_actor_builder()
+     if is_static:

@@ -1,0 +1,529 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X01-plus-noise: RoboTwin 2.0-Plus sensor noise on every
+ camera
+
+Port of the sensor-noise perturbation (N1-N5) of RoboTwin 2.0-Plus,
+with the values of its task_config/demo_vision_noise.yml (probability
+1.0, five types). With the switch on, get_obs corrupts the RGB image of
+every camera in every frame: one noise type per episode (motion,
+gaussian, zoom, fog, glass), severity 2 (Plus draws
+np.random.randint(2, 3)). The image formulas are those of Plus
+(envs/_base_task.py, the block after get_rgb() in get_obs); the
+"motion" kernel is the outer product of a 1-D Gaussian, so it is
+isotropic and its rotation angle has no effect, as upstream. X08 is the
+modifier that changes this.
+
+Randomness differs from Plus on purpose. Plus takes the noise type from
+now_ep_num % 5 and draws the severity, the (unused) zoom factor and the
+per-frame values from the global np.random stream, so the base scene of
+a seed depends on whether noise is on. Here the type is seed % 5 (same
+list), the severity and zoom factor come from streams derived from
+(switch, stream, task, seed), and the per-frame draws (apply
+probability, motion angle, glass displacement maps) from one
+RandomState per episode; the global np.random stream is not touched.
+
+Adds envs/_mp_plus.py, shared by every X switch: derive_seed(), the
+swapped() context manager that reseeds and restores the global
+np.random state around a ported block, the per-episode context created
+in _init_task_env_, the parameter table PARAMS and the record (record(),
+MP_PLUS_RECORD JSON lines at the end of the setup and at close_env, one
+MP_PLUS line on stdout per episode). _mp_fixes.PLUS_IDS lists the X
+switches. _init_task_env_, its end and close_env call _mp_plus only if
+one of them is on; these three tests name the X IDs as string literals
+(patch-fidelity folds envs/_base_task.py with U01 on and cannot resolve
+a starred argument then), and every X patch adds its ID to them. cv2
+is imported lazily by the noise code only.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X01-plus-noise
+---
+ envs/_base_task.py |  14 ++
+ envs/_mp_fixes.py  |  14 ++
+ envs/_mp_plus.py   | 384 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 412 insertions(+)
+ create mode 100644 envs/_mp_plus.py
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index c1a269402affc4ab5d9ecb1240bd5f8599508944..6dca9d6da11285f87f84f7c0c42df95abd544c62 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -84,6 +84,10 @@ class Base_Task(gym.Env):
+         self.crazy_random_light_rate = random_setting.get("crazy_random_light_rate", 0)
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
++        if _mp_fixes.on_any("X01-plus-noise"):
++            from . import _mp_plus
++            _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
++                                   profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+ 
+         self.file_path = []
+         self.plan_success = True
+@@ -159,6 +163,10 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
++        if _mp_fixes.on_any("X01-plus-noise"):
++            from . import _mp_plus
++            _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
++                                 for actor in self.scene.get_all_actors()])
+ 
+     def check_stable(self):
+         actors_list, actors_pose_list = [], []
+@@ -469,6 +477,9 @@ class Base_Task(gym.Env):
+         # rgb
+         if self.data_type.get("rgb", False):
+             rgb = self.cameras.get_rgb()
++            if _mp_fixes.on("X01-plus-noise"):
++                from . import _mp_plus
++                _mp_plus.corrupt_rgb(rgb)
+             for camera_name in rgb.keys():
+                 pkl_dic["observation"][camera_name].update(rgb[camera_name])
+ 
+@@ -669,6 +680,9 @@ class Base_Task(gym.Env):
+         self.eval_video_ffmpeg = ffmpeg
+ 
+     def close_env(self, clear_cache=False):
++        if _mp_fixes.on_any("X01-plus-noise"):
++            from . import _mp_plus
++            _mp_plus.finish("close_env")
+         if clear_cache:
+             # for actor in self.scene.get_all_actors():
+             #     self.scene.remove_actor(actor)
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 9a83d36d3fb7fcd1e8063382bd2aeaaf7b2273f3..a6259d882949ef87e204802bdbfa0c5acd7eb166 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -37,6 +37,10 @@ switch off (or no profile), reading the profile raises if cuRobo would be
+ imported from an overlay anyway, so every switch off always means the stock
+ cuRobo. curobo_state() reports which cuRobo the process uses.
+ 
++The X switches (PLUS_IDS) port the RoboTwin 2.0-Plus perturbations. Their
++code and per-episode record are in envs/_mp_plus.py, which patched code
++imports only inside a switch.
++
+ This module uses only the standard library and numpy, and imports nothing
+ from the rest of RoboTwin.
+ """
+@@ -84,6 +88,7 @@ KNOWN: dict[str, str] = {
+     "E06-place-shoe-shoe4-grasp": "place_shoe scripted expert: for 041_shoe variant 4 the shoe gets one contact point per arm (SHOE4_GRASP), because squeezing it at the asset's points tips it about 12 deg in the gripper (one side face leans in by about 17 deg at the grasp height) and the place pose is then out of reach (cuRobo IK_FAIL): left = the asset's point 1 moved 1.65 cm towards the heel; right = the asset's point 0 moved 3.5 cm towards the heel, 0.4 cm lower and 0.36 cm to -x, where the two side faces are parallel (measured on the collision mesh) and the point is midway between them. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 4 and is not changed; not reported upstream).",
+     "E07-open-microwave-no-slip": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc (no effect while U04 is off): the first grasp of the door handle comes from 5 cm (pre_grasp_dis 0.05 instead of 0.08) and aims MICROWAVE_FIRST_GRASP_SHIFT = 8 mm off contact point 0 along its z axis, towards the door hinge. With U04 alone the closed door leaves no room for the outer finger: on 044_microwave 0 it lands on the neighbouring link (link_3) and the hand stops about 2 cm short, so the handle slips out while the door is swung (9 of the 50 evaluation seeds slipped on the first swing and were re-grasped). The swing about the hinge, the slip test and the re-grasps are U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+     "E08-open-microwave-aligned-approach": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc and E07-open-microwave-no-slip (no effect while either is off): E07's first grasp is entered straight along the grasp axis. The hand first moves freely to a point MICROWAVE_APPROACH_FAR (7 cm, else 6 cm) in front of E07's aimed point on the grasp axis, then held on that axis (MICROWAVE_APPROACH_HOLD: orientation and the two directions across the approach) to E07's pre-grasp 5 cm out, then E07's last move and close. The grasp orientation is the first rotation candidate (choose_best_pose's order) whose three moves all plan; on 044_microwave 0 with the door closed that is the nominal orientation where it is reachable, instead of E07's first candidate that plans to the pre-grasp alone. The two held moves are re-planned (at most MICROWAVE_APPROACH_REPLANS plans) while they end with the elbow (left arm joint 3) above MICROWAVE_APPROACH_ELBOW_MAX: on 044_microwave 0 cuRobo otherwise ends about one episode in eight with the elbow folded to 3.1-3.3 rad, the hand stops about 5 mm short and the handle slips. With E07 alone the move to the 5 cm pre-grasp is a free cuRobo path that comes in diagonally from the hinge side and only turns onto the axis 5 cm out (6 cm out the hand is still about 18 mm towards the hinge from where it closes); a policy trained on those demonstrations cut that corner and missed the handle. The grasp point, the swing, the slip test and the re-grasps are E07's and U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
++    "X01-plus-noise": "RoboTwin 2.0-Plus sensor noise (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_vision_noise.yml): get_obs corrupts the RGB of every camera in every frame with one noise type per episode (motion, gaussian, zoom, fog, glass by seed % 5) at severity 2. Parameters and per-frame draws come from streams derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream and the scene are as with the switch off.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -139,6 +144,10 @@ MICROWAVE_APPROACH_FAR = (0.07, 0.06)
+ MICROWAVE_APPROACH_HOLD = [1, 1, 1, 0, 1, 1]
+ MICROWAVE_APPROACH_ELBOW_MAX = 3.0
+ MICROWAVE_APPROACH_REPLANS = 8
++# X layer: the RoboTwin 2.0-Plus perturbation switches (envs/_mp_plus.py), in patch order. The three call sites in
++# envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
++# as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
++PLUS_IDS = ("X01-plus-noise",)
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+@@ -342,6 +351,11 @@ def on_any(*fix_ids: str) -> bool:
+     return any(states)
+ 
+ 
++def plus_switches() -> dict[str, bool]:
++    """X switch -> on/off, for envs/_mp_plus.begin_episode()."""
++    return {fix_id: on(fix_id) for fix_id in PLUS_IDS}
++
++
+ def _package_dir(module=None, spec=None):
+     """Directory of the curobo package from a module or a spec, or None."""
+     if module is not None:
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..176835341f989b4d42066ee210c40413b0065eaa
+--- /dev/null
++++ b/envs/_mp_plus.py
+@@ -0,0 +1,384 @@
++"""RoboTwin 2.0-Plus perturbations (the X switches of the model-profiling patch set).
++
++The X switches port the perturbation layer of RoboTwin 2.0-Plus (PLUS_SOURCE) to
++the public RoboTwin. Patched upstream code imports this module only inside an X
++switch, so with every X switch off none of it runs.
++
++Randomness (deliberately different from RoboTwin 2.0-Plus): Plus draws every
++perturbation parameter from the global np.random stream that RoboTwin seeds per
++episode, so switching a perturbation on shifts that stream and changes the base
++scene (object placement) of the same seed. Here the global stream is consumed
++exactly as with the switches off:
++
++- Episode-level parameters are drawn inside swapped(switch_id, stream): it saves
++  the global np.random state, reseeds np.random from derive_seed(switch_id,
++  stream, task, seed), runs the ported block (which keeps using np.random.* as
++  upstream does) and restores the saved state in a finally clause. Base code
++  that a switch runs only because it turned a base feature on runs inside the
++  same swapped state.
++- Per-frame draws (sensor noise) come from one persistent RandomState per
++  episode, seeded the same way.
++
++So every parameter is a pure function of (task name, seed, switch ID, stream
++name): it does not depend on the episode index, the position in a seed list, the
++process history or on which other X switches are on. derive_seed() is
++
++    int.from_bytes(sha256(f"mp-plus:v1:{switch_id}:{stream}:{task}:{seed}".encode()).digest()[:4], "little")
++
++and it seeds np.random.RandomState (the legacy MT19937 stream, the same on every
++numpy version).
++
++Record: each episode (one call of Base_Task._init_task_env_) has one record:
++task, seed, the X switches on and, per switch, the drawn parameters, applied
++flags and counts. record() returns a deep copy. With MP_PLUS_RECORD set to an
++absolute file path, one JSON line is appended when the episode's setup is done
++(event "setup") and one when the episode ends (event "final": close_env, or
++the start of the next episode if close_env was not called). One compact
++"MP_PLUS {...}" line per episode goes to stdout when the setup is done.
++
++This module uses only the standard library and numpy; cv2 is imported lazily,
++only by the sensor noise, and imports nothing from the rest of RoboTwin.
++"""
++
++from __future__ import annotations
++
++import contextlib
++import copy
++import hashlib
++import json
++import os
++
++import numpy as np
++
++PLUS_SOURCE = {
++    "repository": "https://github.com/Robot-Robustness/RoboTwin2.0-Plus",
++    "commit": "8f077616e5c3c1cb29b88db2323212d51243438a",
++    "note": (
++        "Ported from envs/_base_task.py, envs/camera/camera.py, envs/utils/create_actor.py, "
++        "description/task_instruction_plus/ and the task_config/demo_*.yml values named in PARAMS; "
++        "Plus reads the values from task configs, here they are fixed per switch and the task config stays demo_clean."
++    ),
++}
++SEED_RULE = "mp-plus:v1:{switch_id}:{stream}:{task}:{seed}"
++RECORD_ENV = "MP_PLUS_RECORD"
++SCHEMA = 1
++
++# Switch ID -> the values that RoboTwin 2.0-Plus reads from its task config (PLUS_SOURCE commit).
++PARAMS: dict[str, dict] = {
++    "X01-plus-noise": {
++        "source": "task_config/demo_vision_noise.yml: apply_sensor_noise true, sensor_noise_probability 1.0",
++        "probability": 1.0,
++        "types": ("motion", "gaussian", "zoom", "fog", "glass"),
++        # Plus: np.random.randint(2, 3), i.e. always severity 2 (s = 0.25)
++        "severity_randint": (2, 3),
++    },
++}
++
++_episode = None
++_setup_count = 0
++
++
++def derive_seed(switch_id, stream, task, seed) -> int:
++    """32-bit seed of one parameter stream; a pure function of its four arguments."""
++    text = SEED_RULE.format(switch_id=switch_id, stream=stream, task=task, seed=seed)
++    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:4], "little")
++
++
++def stream_rng(switch_id, stream, task, seed) -> np.random.RandomState:
++    return np.random.RandomState(derive_seed(switch_id, stream, task, seed))
++
++
++def _cv2():
++    try:
++        import cv2
++    except ImportError as error:
++        raise RuntimeError(
++            "X01-plus-noise needs OpenCV (import cv2) in the RoboTwin Python environment; "
++            "envs/camera/camera.py imports cv2 as well, so install opencv-python(-headless) there"
++        ) from error
++    return cv2
++
++
++class Episode:
++    """Context of one episode: task, seed, the X switches and the record."""
++
++    def __init__(self, task, seed, switches, profile=None, **info):
++        global _setup_count
++        _setup_count += 1
++        seed = seed.item() if isinstance(seed, np.generic) else seed
++        self.task = task
++        self.seed = seed
++        self.switches = dict(switches)
++        self.finished = False
++        self.record = {
++            "schema": SCHEMA,
++            "task": task,
++            "seed": seed,
++            "switches_on": sorted(k for k, v in self.switches.items() if v),
++            "seed_rule": SEED_RULE,
++            "plus_source": PLUS_SOURCE["repository"] + "@" + PLUS_SOURCE["commit"],
++            "profile": None if profile is None else {k: profile.get(k) for k in (
++                "profile_path", "profile_sha256", "profile_name")},
++            "pid": os.getpid(),
++            "setup_index": _setup_count,
++            "setup_complete": False,
++            **info,
++        }
++        self.frames_rng = None
++        self.noise = None
++        if self.on("X01-plus-noise"):
++            _cv2()  # fail at setup, not at the first frame
++            self.noise = noise_episode(task, seed)
++            # Per-frame draws (apply probability, motion angle, glass displacement maps): one stream per episode.
++            self.frames_rng = stream_rng("X01-plus-noise", "frames", task, seed)
++            self.record["X01-plus-noise"] = {
++                **self.noise,
++                "frames": 0,
++                "frames_corrupted": 0,
++                "images_corrupted": 0,
++                "cameras": [],
++            }
++
++    def on(self, switch_id):
++        return bool(self.switches.get(switch_id, False))
++
++
++def begin_episode(task, seed, switches, profile=None, **info) -> Episode:
++    """Start the record of a new episode (Base_Task._init_task_env_); ends the previous one if still open."""
++    global _episode
++    finish("next_episode")
++    _episode = Episode(task, seed, switches, profile, **info)
++    return _episode
++
++
++def current() -> Episode:
++    if _episode is None:
++        raise RuntimeError("No RoboTwin 2.0-Plus episode context: Base_Task._init_task_env_ has not run")
++    return _episode
++
++
++@contextlib.contextmanager
++def swapped(switch_id, stream):
++    """Run a block with the global np.random reseeded from derive_seed(); restore the global state afterwards."""
++    episode = current()
++    saved = np.random.get_state()
++    np.random.seed(derive_seed(switch_id, stream, episode.task, episode.seed))
++    try:
++        yield
++    finally:
++        np.random.set_state(saved)
++
++
++def require_base_off(switch_id, key, value):
++    """Refuse a task config that already turns on the base feature a switch replaces (it would draw from np.random)."""
++    if value:
++        raise ValueError(
++            f"{switch_id} replaces domain_randomization.{key} of the task config; "
++            f"run it with {key}: false (demo_clean), got {value!r}"
++        )
++
++
++def note(switch_id, **values):
++    """Add values to the record of a switch in the current episode."""
++    current().record.setdefault(switch_id, {}).update(values)
++
++
++def record() -> dict:
++    """Deep copy of the current episode's record (empty without an episode)."""
++    return {} if _episode is None else copy.deepcopy(_episode.record)
++
++
++def _plain(value):
++    if isinstance(value, np.ndarray):
++        return value.tolist()
++    if isinstance(value, np.generic):
++        return value.item()
++    if isinstance(value, (set, frozenset)):
++        return sorted(value)
++    raise TypeError(f"Not JSON serialisable in the X record: {type(value).__name__}")
++
++
++def _emit(event, **extra):
++    line = json.dumps({"event": event, **extra, **_episode.record}, default=_plain, ensure_ascii=False)
++    path = os.environ.get(RECORD_ENV)
++    if path is None:
++        return line
++    if not path or not os.path.isabs(path):
++        raise ValueError(f"{RECORD_ENV} must be an absolute file path, got {path!r}")
++    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
++    try:
++        os.write(fd, (line + "\n").encode("utf-8"))
++    finally:
++        os.close(fd)
++    return line
++
++
++def _summary(rec):
++    out = {"task": rec["task"], "seed": rec["seed"], "on": [k.split("-", 1)[0] for k in rec["switches_on"]]}
++    for key in rec["switches_on"]:
++        values = rec.get(key, {})
++        out[key.split("-", 1)[0]] = {k: v for k, v in values.items() if not isinstance(v, (list, tuple, dict))}
++    return out
++
++
++def _rng_fingerprint():
++    name, keys, pos, has_gauss, cached = np.random.get_state()
++    digest = hashlib.sha256()
++    digest.update(np.asarray(keys, dtype=np.uint32).tobytes())
++    digest.update(repr((name, int(pos), int(has_gauss), float(cached))).encode())
++    return digest.hexdigest()[:16]
++
++
++def setup_done(scene_actors=None):
++    """End of Base_Task._init_task_env_: write the setup line and print the MP_PLUS line."""
++    episode = current()
++    episode.record["setup_complete"] = True
++    # Fingerprint of the global np.random state at the end of the setup: equal to that of a run with only
++    # X switches on that change nothing drawn from it (e.g. X08 alone) for the same task and seed.
++    episode.record["global_np_random_after_setup"] = _rng_fingerprint()
++    if scene_actors is not None:
++        episode.record["scene_actors_after_setup"] = [
++            [str(name), [float(x) for x in p], [float(x) for x in q]] for name, p, q in scene_actors
++        ]
++    _emit("setup")
++    print("MP_PLUS " + json.dumps(_summary(episode.record), separators=(",", ":"), default=_plain), flush=True)
++
++
++def finish(reason):
++    """End the current episode once: write the final line (with the per-frame counters)."""
++    if _episode is None or _episode.finished:
++        return
++    _episode.finished = True
++    _emit("final", reason=reason)
++
++
++# ---------------------------------------------------------------------------
++# X01: sensor noise N1-N5 on the RGB of every camera in get_obs
++
++
++def noise_episode(task, seed):
++    """Episode-level noise parameters: type (seed % 5), severity, s and the (unused) zoom factor."""
++    cfg = PARAMS["X01-plus-noise"]
++    types = cfg["types"]
++    noise_type = types[int(seed) % len(types)]
++    lo, hi = cfg["severity_randint"]
++    severity = int(stream_rng("X01-plus-noise", "severity", task, seed).randint(lo, hi))
++    s = (severity - 1) / 4.0
++    zoom_factor = None
++    if noise_type == "zoom":
++        # Plus draws this factor per episode but only a commented-out block reads it; kept for the record.
++        zoom_min = 1.00
++        zoom_max = 1.1 + s * (1.56 - 1.11)
++        zoom_factor = float(stream_rng("X01-plus-noise", "zoom", task, seed).uniform(zoom_min, zoom_max))
++    return {"type": noise_type, "severity": severity, "s": s, "zoom_factor": zoom_factor}
++
++
++def motion_kernel(r, sigma, angle):
++    cv2 = _cv2()
++    ksize = 2 * r + 1
++    # Correct way — no dst argument
++    kernel_1d = cv2.getGaussianKernel(ksize, sigma, cv2.CV_32F)
++    kernel = kernel_1d @ kernel_1d.T  # outer product
++
++    # Rotate kernel
++    M = cv2.getRotationMatrix2D(((ksize - 1) / 2, (ksize - 1) / 2), angle, 1.0)
++    kernel = cv2.warpAffine(kernel, M, (ksize, ksize))
++    kernel /= kernel.sum()  # must normalize after rotation
++    return kernel
++
++
++def corrupt_image(img, noise_type, s, rng):
++    """One camera image (H, W, 3) uint8 -> corrupted copy; per-frame draws from `rng` (Plus: np.random)."""
++    cv2 = _cv2()
++    h, w = img.shape[:2]
++
++    # ── 1. Motion Blur (N1) ────────────────────────────────
++    if noise_type == 'motion':
++        r = int(3 + s * (15 - 3))  # r: 3 → 15
++        sigma = 1.0 + s * (8 - 1.0)  # sigma: 1.0 → 8.0
++        angle = rng.uniform(-30, 30)  # slightly narrower angle range
++        kernel = motion_kernel(r, sigma, angle)
++        img = cv2.filter2D(img, -1, kernel)
++
++    # ── 2. Gaussian Blur (N2) ──────────────────────────────
++    elif noise_type == 'gaussian':
++        sigma = 1.0 + s * (10.0 - 1.0)
++        img = cv2.GaussianBlur(img, (0, 0), sigmaX=sigma, sigmaY=sigma)
++
++    # ── 3. Zoom Blur (N3) ──────────────────────────────────
++    elif noise_type == 'zoom':
++        smin = 1.00
++        smax = 1.11 + s * (1.56 - 1.11)
++        step = 0.01 + s * (0.03 - 0.01)
++
++        center = (w / 2, h / 2)
++        accum = np.zeros((h, w, 3), dtype=np.float32)
++        count = 0.0
++
++        scale = smin
++        while scale <= smax + 1e-6:
++            M = cv2.getRotationMatrix2D(center, 0, scale)
++            tmp = cv2.warpAffine(img.astype(np.float32), M, (w, h),
++                                 flags=cv2.INTER_LINEAR,
++                                 borderMode=cv2.BORDER_REFLECT)
++            accum += tmp
++            count += 1
++            scale += step
++
++        if count > 0:
++            img = (accum / count).clip(0, 255).astype(np.uint8)
++
++    # ── 4. Fog (N4) ────────────────────────────────────────
++    elif noise_type == 'fog':
++        alpha = 0.3 + s * (1.5 - 0.3)
++        # beta is not really used in simple model, but kept for reference
++
++        fog_color = np.array([255, 255, 255], dtype=np.float32)  # white fog
++
++        # Very simple homogeneous fog (no depth)
++        depth = np.ones((h, w), dtype=np.float32) * 3  # fake constant depth
++        transmission = np.exp(-alpha * depth)
++        transmission = np.expand_dims(transmission, axis=-1)
++
++        img_float = img.astype(np.float32)
++        img = (img_float * transmission + fog_color * (1 - transmission))
++        img = img.clip(0, 255).astype(np.uint8)
++
++    # ── 5. Glass Blur (N5) ─────────────────────────────────
++    elif noise_type == 'glass':
++        sigma = 0.5 + s * (2.5 - 0.5)
++        delta = int(1 + s * (5 - 1))
++        iters = int(3 - s * (3 - 1))  # 3 → 1
++
++        for _ in range(iters):
++            dx = rng.uniform(-delta, delta, (h, w)).astype(np.float32)
++            dy = rng.uniform(-delta, delta, (h, w)).astype(np.float32)
++
++            map_x = np.tile(np.arange(w, dtype=np.float32), (h, 1)) + dx
++            map_y = np.repeat(np.arange(h, dtype=np.float32)[:, None], w, axis=1) + dy
++
++            img = cv2.remap(img, map_x, map_y,
++                            interpolation=cv2.INTER_LINEAR,
++                            borderMode=cv2.BORDER_REFLECT)
++
++            if sigma > 0.01:
++                img = cv2.GaussianBlur(img, (0, 0), sigmaX=sigma)
++    else:
++        raise ValueError(f"Unknown sensor noise type {noise_type!r}")
++    return img
++
++
++def corrupt_rgb(rgb):
++    """Base_Task.get_obs: corrupt rgb[camera]['rgb'] of every camera in place (Plus: the block after get_rgb())."""
++    episode = current()
++    rec = episode.record["X01-plus-noise"]
++    rec["frames"] += 1
++    if not episode.frames_rng.rand() < PARAMS["X01-plus-noise"]["probability"]:
++        return
++    rec["frames_corrupted"] += 1
++    for camera_name in rgb.keys():
++        img = rgb[camera_name]['rgb'].copy()  # shape (H, W, 3) uint8
++        rgb[camera_name]['rgb'] = corrupt_image(img, episode.noise["type"], episode.noise["s"], episode.frames_rng)
++        rec["images_corrupted"] += 1
++        if camera_name not in rec["cameras"]:
++            rec["cameras"].append(camera_name)

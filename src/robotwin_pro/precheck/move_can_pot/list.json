@@ -1,0 +1,1069 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Pick the brown sauce can with the left arm and relocate it near the medium-sized pot with plastic grips",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "right"
+      },
+      "instruction": "Take the brown cap sauce storage can with the right arm, bring it, and set next to the gray pot with blue circular lid",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Lift the white plastic lid sauce can using the left arm and position it by the rounded pot with curved handles",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "right"
+      },
+      "instruction": "Take the sauce can with glossy finish to the medium kitchenpot with smooth surface using the right arm",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "right"
+      },
+      "instruction": "Lift the medium sauce can and set it beside the kitchenpot with black rectangular panel",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "left"
+      },
+      "instruction": "Bring the red can with gold patterns over and set it near the silver pot with black grips",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to grab the cylindrical sauce can, move it beside the medium kitchenpot with smooth surface",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to lift the red can with gold patterns and place it near the rounded silver pot with handles",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Pick up the brown cap sauce storage can and put it beside the blue kitchenpot with smooth matte sides",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Lift the cylindrical can brown round top and set it next to the rounded silver pot with handles",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base0",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Pick up the white sauce can brown top using the left arm, transfer it beside the gray cylindrical metal kitchenpot",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Move the yellow brown sauce can to be next to the pot with round lid",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "right"
+      },
+      "instruction": "Lift the brown top white sauce can and set it next to the kitchenpot for boiling food",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "right"
+      },
+      "instruction": "Grab the medium sauce can with white lid, move it to the rounded pot with curved handles's side",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "right"
+      },
+      "instruction": "Pick the small metal sauce container and position it next to the round kitchenpot with two side grips",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Pick up the yellow and brown sauce can with the left arm and set by the kitchenpot used for cooking meals",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to grab the small cylindrical sauce can and move it beside the metal cooking pot",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Pick the brown top white sauce can up with the left arm then place near the cooking pot with snug-fitting lid",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "right"
+      },
+      "instruction": "Grab the brown cap sauce storage can and move it close to the kitchenpot with black base",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "right"
+      },
+      "instruction": "Grab the cylindrical sauce can, move it to the smooth teal kitchenpot for stovetop use's side",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to pick the printed label sauce can up and set it beside the kitchenpot with metallic round lid",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "right"
+      },
+      "instruction": "Grab the metal can with plastic lid with the right arm and move it close to the kitchenpot with smooth metallic lid",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to pick the sturdy sauce can with glossy finish, position it near the rounded silver pot with handles",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "right"
+      },
+      "instruction": "Lift the red and orange sauce can and set it beside the gray kitchenpot",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "With the left arm, grab the brown and yellow cylindrical sauce can and move to the cooking pot with snug-fitting lid",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base0",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Lift the brown and yellow cylindrical sauce can and set it next to the round kitchenpot with handles",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to lift the brown and yellow cylindrical sauce can and place it near the black kitchenpot with silver handle bars",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to grab the cylindrical sauce can, move it beside the pot with round lid",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "right"
+      },
+      "instruction": "Pick the sauce can with rounded top cap and position it next to the black kitchenpot",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to lift the cylindrical sauce can and place it near the kitchenpot with sturdy plastic body",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "right"
+      },
+      "instruction": "Using the right arm, lift the sauce can with glossy finish and place it by the metal pot with dark handles",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to take the medium-sized red sauce can to the medium-sized smooth gray cooking pot",
+      "seed": 100036,
+      "shard_index": 3,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to grab the yellow brown sauce can, move it beside the cooking pot with snug-fitting lid",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Lift the brown top sauce can, then place it next to the cooking pot with two handles",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base0",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "left"
+      },
+      "instruction": "Grab the sauce can with flat top with the left arm and position it beside the cylindrical kitchenpot",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to take the brown top sauce can to the blue-lid kitchenpot",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Lift the white label brown lidded can using the left arm and position it by the round blue-lid kitchenpot for stovetop",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to pick the red plastic sauce can up and set it beside the kitchenpot with plastic knob on lid",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base5",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "left"
+      },
+      "instruction": "Take the red sauce can with the left arm, bring it, and set next to the pot with lid and sturdy handles",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base4",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "left"
+      },
+      "instruction": "Set the red can with orange label right next to the medium kitchenpot with smooth surface",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base1",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Grab the medium sauce can, shift it, and place it close to the metal pot with dark handles",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "left"
+      },
+      "instruction": "Lift the cylindrical can brown round top using the left arm and drop it beside the silver kitchenpot with black grips",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm to lift the smooth sauce can and place it near the kitchenpot with black rectangular panel",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base6",
+        "{a}": "left"
+      },
+      "instruction": "Pick the small cylindrical sauce can up and move it next to the metallic pot with plastic handles",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base2",
+        "{a}": "right"
+      },
+      "instruction": "Grab the brown top white sauce can and move it close to the light grey kitchenpot with dark top",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "right"
+      },
+      "instruction": "Pick the round sauce can with yellow pattern with the right arm and relocate it near the smooth teal kitchenpot for stovetop use",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base2",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "left"
+      },
+      "instruction": "Grab the plastic lid sauce can, shift it, and place it close to the rounded pot with curved handles",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base5",
+        "{a}": "right"
+      },
+      "instruction": "Bring the red plastic sauce can over and set it near the round teal cooking pot with matte texture",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base6",
+        "{B}": "105_sauce-can/base0",
+        "{a}": "right"
+      },
+      "instruction": "Using the right arm, lift the brown and yellow cylindrical sauce can and place it by the smooth kitchenpot with black button",
+      "seed": 100055,
+      "shard_index": 5,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "060_kitchenpot/base3",
+        "{B}": "105_sauce-can/base4",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to grab the smooth cylindrical sauce can and transfer it near the blue kitchenpot with smooth matte sides",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "task": "move_can_pot",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100004,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100007,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100026,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100028,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100033,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100036,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100047,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100055,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

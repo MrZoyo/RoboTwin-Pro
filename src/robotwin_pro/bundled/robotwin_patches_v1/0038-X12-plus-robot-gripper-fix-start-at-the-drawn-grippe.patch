@@ -1,0 +1,151 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X12-plus-robot-gripper-fix: start at the drawn gripper
+ extreme
+
+Modifier of X04-plus-robot-init; it has no effect while X04 is off.
+Taken from the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus @
+610d43f), which passes the extreme as the target of the opening step.
+RoboTwin 2.0-Plus sets the grippers to 0.05 or 0.95 right after
+move_to_homestate, and the base code then calls together_open_gripper()
+as usual: 0.05 is opened again, so it perturbs nothing, and 0.95 ends
+near closed while it is reported open (the cluster probe of the X layer
+saw 37 expert failures in the 49 seeds with 0.95).
+
+With X12 on, X04 draws exactly as before (gripper_extreme, then one
+extreme per hand from the same stream) but does not call set_gripper;
+the together_open_gripper() call of _init_task_env_ gets each hand's
+drawn extreme as its target (left_pos, right_pos), and a hand without
+an extreme gets the default 1. The X12 record has both targets and,
+right after the call, the gripper values and the normalised gripper
+drive targets. X12 is added to the three X tests of
+envs/_base_task.py.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py L252-255 and L269
+Fix-Id: X12-plus-robot-gripper-fix
+---
+ envs/_base_task.py | 31 ++++++++++++++++++++++++-------
+ envs/_mp_fixes.py  |  4 +++-
+ envs/_mp_plus.py   |  9 +++++++++
+ 3 files changed, 36 insertions(+), 8 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index e42cec3d2f8479d0ec10d6185b51042802c6dc53..ef30bd568834b5b90745cbac97e5aa47c052a0ab 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -86,7 +86,8 @@ class Base_Task(gym.Env):
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
++                            "X12-plus-robot-gripper-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -164,9 +165,12 @@ class Base_Task(gym.Env):
+                 if gripper_extreme:
+                     left_g = np.random.choice([0.05, 0.95])
+                     right_g = np.random.choice([0.05, 0.95]) if apply_to_both else left_g
+-                    self.robot.set_gripper(left_g, "left")
+-                    if apply_to_both:
+-                        self.robot.set_gripper(right_g, "right")
++                    # X12-plus-robot-gripper-fix: the extremes become the targets of together_open_gripper() below
++                    # instead (set here, that call opens the grippers again); same draws.
++                    if not _mp_fixes.on("X12-plus-robot-gripper-fix"):
++                        self.robot.set_gripper(left_g, "left")
++                        if apply_to_both:
++                            self.robot.set_gripper(right_g, "right")
+             _mp_plus.note("X04-plus-robot-init", left_home=left_home.tolist(), right_home=right_home.tolist(),
+                           left_noisy=left_noisy.tolist(), right_noisy=right_noisy.tolist(),
+                           gripper_extreme=gripper_extreme, left_gripper_set=None if left_g is None else float(left_g),
+@@ -174,7 +178,18 @@ class Base_Task(gym.Env):
+ 
+         render_freq = self.render_freq
+         self.render_freq = 0
+-        self.together_open_gripper(save_freq=None)
++        if _mp_fixes.on("X12-plus-robot-gripper-fix") and _mp_fixes.on("X04-plus-robot-init"):
++            from . import _mp_plus
++            # X12: each hand opens to the extreme X04 drew for it (left_g, right_g), or to the default 1 without one.
++            left_target = 1 if left_g is None else float(left_g)
++            right_target = 1 if right_g is None else float(right_g)
++            self.together_open_gripper(save_freq=None, left_pos=left_target, right_pos=right_target)
++            _mp_plus.note("X12-plus-robot-gripper-fix", left_target=left_target, right_target=right_target,
++                          after={"left_gripper": float(self.robot.get_left_gripper_val()),
++                                 "right_gripper": float(self.robot.get_right_gripper_val()),
++                                 "drive_target_normalized": [float(v) for v in self.robot.get_normal_real_gripper_val()]})
++        else:
++            self.together_open_gripper(save_freq=None)
+         self.render_freq = render_freq
+ 
+         self.robot.set_origin_endpose()
+@@ -292,7 +307,8 @@ class Base_Task(gym.Env):
+             _mp_plus.specular_after_setup(self.scene.get_entities())
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
++                            "X12-plus-robot-gripper-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -989,7 +1005,8 @@ class Base_Task(gym.Env):
+     def close_env(self, clear_cache=False):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
++                            "X12-plus-robot-gripper-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index a0d41d6d7d5f3a4109c2eefebea2577f638d3d3f..0ef0dc05211a4621972629ad5b7e320e0dd6143d 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -99,6 +99,7 @@ KNOWN: dict[str, str] = {
+     "X09-plus-layout-yaw-fix": "Modifier of X06-plus-layout (no effect while X06 is off), our own fix, not reported upstream: the O2 turn of each actor is composed about the world z axis (new_q = qmult(dq, q)) instead of the actor's local z axis (Plus: qmult(q, dq)), which for objects modelled y-up (e.g. the stamp of stamp_seal, q = [0.5, 0.5, 0.5, 0.5]) is a tilt about a horizontal axis. Same stream, draws and actors as X06, so positions and distractors are those of X06 alone; only the orientations differ.",
+     "X10-plus-light-direction-fix": "Modifier of X02-plus-light (no effect while X02 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, rt_plus_perturb.sample_light_direction): the L2 direction of the directional light is (sin t cos p, sin t sin p, -cos t), travelling downwards like RoboTwin's default [0, 0.5, -1], instead of Plus's +cos t. Same draws (theta, phi) from the X02 stream; nothing else changes.",
+     "X11-plus-light-specular-fix": "Modifier of X02-plus-light (no effect while X02 is off), new: the L3 specular change of Plus runs in setup_scene before any actor exists and so changes no material. With X11 on the same L3 values (drawn by X02 as before) are applied when the scene is built (end of _init_task_env_: table, wall, ground, robot links, task objects, distractors), with Plus's per-material logic (set_specular, then set_shininess, AttributeError counted) on the distinct render materials of every entity's render body (SAPIEN 3: RenderBodyComponent.render_shapes, each shape's parts). The original specular values are restored when the episode ends (close_env or the next episode), since meshes loaded from files can share their materials across scenes (renderer cache).",
++    "X12-plus-robot-gripper-fix": "Modifier of X04-plus-robot-init (no effect while X04 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f): Plus sets the grippers to the drawn extreme 0.05 or 0.95 and then the base code's together_open_gripper() opens them again (0.05 is undone; 0.95 is left near closed while it is reported open). With X12 on X04 draws the same values but does not call set_gripper; each hand's drawn extreme is the target of that together_open_gripper() call instead (a hand without an extreme gets the default 1), so the episode starts at that opening. Physical change, as X04.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -159,7 +160,8 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix")
++            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
++            "X12-plus-robot-gripper-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index f2a1a7f2f702a30eb149467d1b73058226afaabd..62650d6048ee368990500130c72d7fe2bf6853de 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -148,6 +148,13 @@ PARAMS: dict[str, dict] = {
+         "per_material": "Plus: set_specular(specular_strength), then set_shininess(shininess); AttributeError counted",
+         "restore": "each changed material gets its original specular back when the episode ends",
+     },
++    "X12-plus-robot-gripper-fix": {
++        "source": "self-built Plus, MrZoyo/FastWAM feature/robotwin-plus@610d43f (envs/_base_task.py: the gripper "
++                  "extreme is the target of together_open_gripper)",
++        "requires": "X04-plus-robot-init",
++        "gripper": "X04's draws per hand unchanged; no set_gripper; together_open_gripper(left_pos, right_pos) with "
++                   "the drawn extreme of each hand, 1 (the default) for a hand without one",
++    },
+ }
+ 
+ _episode = None
+@@ -210,6 +217,8 @@ class Episode:
+             self.record["X10-plus-light-direction-fix"] = {"active": self.on("X02-plus-light")}
+         if self.on("X11-plus-light-specular-fix"):
+             self.record["X11-plus-light-specular-fix"] = {"active": self.on("X02-plus-light")}
++        if self.on("X12-plus-robot-gripper-fix"):
++            self.record["X12-plus-robot-gripper-fix"] = {"active": self.on("X04-plus-robot-init")}
+         # X11: (render material, its specular before the episode changed it), restored by finish()
+         self.restore_specular = []
+         if self.on("X01-plus-noise"):

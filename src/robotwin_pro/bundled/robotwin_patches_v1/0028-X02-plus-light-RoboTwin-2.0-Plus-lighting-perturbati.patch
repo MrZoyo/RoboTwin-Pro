@@ -1,0 +1,244 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X02-plus-light: RoboTwin 2.0-Plus lighting perturbation
+
+Port of the lighting perturbation of RoboTwin 2.0-Plus (the
+apply_lighting_ablation branch of setup_scene, task_config/demo_light.yml).
+With the switch on, per episode: L1, every directional and point light
+gets a colour uniform in [0, 3.5] per channel; L4, shadows on with
+probability 0.5; L2, only when L4 is on, the directional light gets a
+random direction (theta in [8, 82] deg, or in [68, 82] deg with
+probability 0.35, phi in [0, 2 pi)); L3 with probability 0.5 the
+specular block. The draws are in the upstream order, from the global
+np.random stream reseeded by _mp_plus.swapped() and restored afterwards,
+so the stream that RoboTwin draws the scene from is unchanged.
+
+Differences from Plus: the ambient light is the base code's (Plus fixes
+it to [0.5, 0.5, 0.5], the base default); with the switch off the base
+code runs, whereas Plus with the ablation off hard-codes shadows on and
+ignores random_light. The switch refuses random_light true, whose base
+draws it would replace. Plus's prints go to the record instead.
+
+The L3 block is ported unchanged although it runs in setup_scene,
+before the table, the robot and the objects exist, and uses
+actor.get_materials() if the actor has it; the record counts the actors
+it saw and the materials it changed so that its effect is observable.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X02-plus-light
+---
+ envs/_base_task.py | 137 +++++++++++++++++++++++++++++++++++++--------
+ envs/_mp_fixes.py  |   3 +-
+ envs/_mp_plus.py   |   8 +++
+ 3 files changed, 123 insertions(+), 25 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 6dca9d6da11285f87f84f7c0c42df95abd544c62..fc812b41e9d8e66a0727c5894586947653c99eb0 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -84,7 +84,7 @@ class Base_Task(gym.Env):
+         self.crazy_random_light_rate = random_setting.get("crazy_random_light_rate", 0)
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+-        if _mp_fixes.on_any("X01-plus-noise"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -163,7 +163,7 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
+-        if _mp_fixes.on_any("X01-plus-noise"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -252,27 +252,116 @@ class Base_Task(gym.Env):
+         )
+         # give some white ambient light of moderate intensity
+         self.scene.set_ambient_light(kwargs.get("ambient_light", [0.5, 0.5, 0.5]))
+-        # default enable shadow unless specified otherwise
+-        shadow = kwargs.get("shadow", True)
+-        # default spotlight angle and intensity
+-        direction_lights = kwargs.get("direction_lights", [[[0, 0.5, -1], [0.5, 0.5, 0.5]]])
+-        self.direction_light_lst = []
+-        for direction_light in direction_lights:
+-            if self.random_light:
+-                direction_light[1] = [
+-                    np.random.rand(),
+-                    np.random.rand(),
+-                    np.random.rand(),
+-                ]
+-            self.direction_light_lst.append(
+-                self.scene.add_directional_light(direction_light[0], direction_light[1], shadow=shadow))
+-        # default point lights position and intensity
+-        point_lights = kwargs.get("point_lights", [[[1, 0, 1.8], [1, 1, 1]], [[-1, 0, 1.8], [1, 1, 1]]])
+-        self.point_light_lst = []
+-        for point_light in point_lights:
+-            if self.random_light:
+-                point_light[1] = [np.random.rand(), np.random.rand(), np.random.rand()]
+-            self.point_light_lst.append(self.scene.add_point_light(point_light[0], point_light[1], shadow=shadow))
++        if _mp_fixes.on("X02-plus-light"):
++            from . import _mp_plus
++            _mp_plus.require_base_off("X02-plus-light", "random_light", self.random_light)
++            lights = {"directional": [], "point": []}
++            with _mp_plus.swapped("X02-plus-light", "light"):
++                # ── Decide lighting independently per episode ────────────────────────────
++                apply_l1 = True                     # always ON, strong tint
++                apply_l3 = np.random.rand() < 0.5   # 50% chance specular variation
++                apply_l4 = np.random.rand() < 0.5   # 50% chance shadows ON
++                apply_l2 = apply_l4                 # L2 direction only if shadows are ON
++
++                # ── Directional lights ───────────────────────────────────────────────────
++                direction_lights = kwargs.get("direction_lights", [[[0, 0.5, -1], [0.5, 0.5, 0.5]]])
++                self.direction_light_lst = []
++
++                for dl in direction_lights:
++                    direction = dl[0]
++                    color = dl[1]
++                    side_lighting = False
++
++                    # Always apply strong L1 tint
++                    if apply_l1:
++                        color = [np.random.uniform(0.0, 3.5) for _ in range(3)]  # even stronger range
++
++                    # L2: random direction only if shadows are ON
++                    if apply_l2:
++                        theta = np.random.uniform(np.deg2rad(8), np.deg2rad(82))
++                        if np.random.rand() < 0.35:
++                            theta = np.random.uniform(np.deg2rad(68), np.deg2rad(82))
++                            side_lighting = True  # Plus: "dramatic side lighting mode"
++                        phi = np.random.uniform(0, 2 * np.pi)
++                        direction = [
++                            np.sin(theta) * np.cos(phi),
++                            np.sin(theta) * np.sin(phi),
++                            np.cos(theta)
++                        ]
++
++                    light = self.scene.add_directional_light(
++                        direction=direction,
++                        color=color,
++                        shadow=apply_l4  # shadows only if L4 is ON
++                    )
++                    self.direction_light_lst.append(light)
++                    lights["directional"].append({"direction": [float(x) for x in direction], "color": [float(x) for x in color],
++                                                  "side_lighting": side_lighting})
++
++                # ── Point lights ─────────────────────────────────────────────────────────
++                point_lights = kwargs.get("point_lights", [[[1, 0, 1.8], [1, 1, 1]], [[-1, 0, 1.8], [1, 1, 1]]])
++                self.point_light_lst = []
++
++                for pl in point_lights:
++                    pos = pl[0]
++                    color = pl[1]
++
++                    if apply_l1:
++                        color = [np.random.uniform(0.0, 3.5) for _ in range(3)]
++
++                    light = self.scene.add_point_light(pos, color, shadow=apply_l4)
++                    self.point_light_lst.append(light)
++                    lights["point"].append({"position": [float(x) for x in pos], "color": [float(x) for x in color]})
++
++                # ── L3: Specular variation ───────────────────────────────────────────────
++                # Ported as upstream; it runs in setup_scene, before the table, robot and objects exist. The counts
++                # in the record show what it reached.
++                l3 = None
++                if apply_l3:
++                    specular_strength = np.random.uniform(0.3, 6.0)
++                    shininess = np.random.uniform(10, 250)
++                    l3 = {"specular_strength": float(specular_strength), "shininess": float(shininess), "actors": [],
++                          "actors_with_get_materials": 0, "materials_specular_set": 0, "materials_shininess_set": 0,
++                          "materials_attribute_error": 0}
++
++                    for actor in self.scene.get_all_actors():
++                        l3["actors"].append(actor.get_name())
++                        l3["actors_with_get_materials"] += int(hasattr(actor, 'get_materials'))
++                        mats = actor.get_materials() if hasattr(actor, 'get_materials') else []
++                        for mat in mats:
++                            if mat is not None:
++                                try:
++                                    mat.set_specular(specular_strength)
++                                    l3["materials_specular_set"] += 1
++                                    mat.set_shininess(shininess)
++                                    l3["materials_shininess_set"] += 1
++                                except AttributeError:
++                                    l3["materials_attribute_error"] += 1
++            _mp_plus.note("X02-plus-light", l1_diffuse_tint=apply_l1, l2_direction=apply_l2, l3_specular=bool(apply_l3),
++                          l4_shadows=bool(apply_l4), lights=lights, l3=l3,
++                          l3_materials_touched=0 if l3 is None else l3["materials_specular_set"])
++        else:
++            # default enable shadow unless specified otherwise
++            shadow = kwargs.get("shadow", True)
++            # default spotlight angle and intensity
++            direction_lights = kwargs.get("direction_lights", [[[0, 0.5, -1], [0.5, 0.5, 0.5]]])
++            self.direction_light_lst = []
++            for direction_light in direction_lights:
++                if self.random_light:
++                    direction_light[1] = [
++                        np.random.rand(),
++                        np.random.rand(),
++                        np.random.rand(),
++                    ]
++                self.direction_light_lst.append(
++                    self.scene.add_directional_light(direction_light[0], direction_light[1], shadow=shadow))
++            # default point lights position and intensity
++            point_lights = kwargs.get("point_lights", [[[1, 0, 1.8], [1, 1, 1]], [[-1, 0, 1.8], [1, 1, 1]]])
++            self.point_light_lst = []
++            for point_light in point_lights:
++                if self.random_light:
++                    point_light[1] = [np.random.rand(), np.random.rand(), np.random.rand()]
++                self.point_light_lst.append(self.scene.add_point_light(point_light[0], point_light[1], shadow=shadow))
+ 
+         # initialize viewer with camera position and orientation
+         if self.render_freq:
+@@ -680,7 +769,7 @@ class Base_Task(gym.Env):
+         self.eval_video_ffmpeg = ffmpeg
+ 
+     def close_env(self, clear_cache=False):
+-        if _mp_fixes.on_any("X01-plus-noise"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index a6259d882949ef87e204802bdbfa0c5acd7eb166..503d9afdba9ba9e195d9a13c4f40b8df280ba777 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -89,6 +89,7 @@ KNOWN: dict[str, str] = {
+     "E07-open-microwave-no-slip": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc (no effect while U04 is off): the first grasp of the door handle comes from 5 cm (pre_grasp_dis 0.05 instead of 0.08) and aims MICROWAVE_FIRST_GRASP_SHIFT = 8 mm off contact point 0 along its z axis, towards the door hinge. With U04 alone the closed door leaves no room for the outer finger: on 044_microwave 0 it lands on the neighbouring link (link_3) and the hand stops about 2 cm short, so the handle slips out while the door is swung (9 of the 50 evaluation seeds slipped on the first swing and were re-grasped). The swing about the hinge, the slip test and the re-grasps are U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+     "E08-open-microwave-aligned-approach": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc and E07-open-microwave-no-slip (no effect while either is off): E07's first grasp is entered straight along the grasp axis. The hand first moves freely to a point MICROWAVE_APPROACH_FAR (7 cm, else 6 cm) in front of E07's aimed point on the grasp axis, then held on that axis (MICROWAVE_APPROACH_HOLD: orientation and the two directions across the approach) to E07's pre-grasp 5 cm out, then E07's last move and close. The grasp orientation is the first rotation candidate (choose_best_pose's order) whose three moves all plan; on 044_microwave 0 with the door closed that is the nominal orientation where it is reachable, instead of E07's first candidate that plans to the pre-grasp alone. The two held moves are re-planned (at most MICROWAVE_APPROACH_REPLANS plans) while they end with the elbow (left arm joint 3) above MICROWAVE_APPROACH_ELBOW_MAX: on 044_microwave 0 cuRobo otherwise ends about one episode in eight with the elbow folded to 3.1-3.3 rad, the hand stops about 5 mm short and the handle slips. With E07 alone the move to the 5 cm pre-grasp is a free cuRobo path that comes in diagonally from the hinge side and only turns onto the axis 5 cm out (6 cm out the hand is still about 18 mm towards the hinge from where it closes); a policy trained on those demonstrations cut that corner and missed the handle. The grasp point, the swing, the slip test and the re-grasps are E07's and U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+     "X01-plus-noise": "RoboTwin 2.0-Plus sensor noise (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_vision_noise.yml): get_obs corrupts the RGB of every camera in every frame with one noise type per episode (motion, gaussian, zoom, fog, glass by seed % 5) at severity 2. Parameters and per-frame draws come from streams derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream and the scene are as with the switch off.",
++    "X02-plus-light": "RoboTwin 2.0-Plus lighting (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_light.yml, the apply_lighting_ablation branch of setup_scene): every directional and point light gets a colour uniform in [0, 3.5] per channel (L1); with 50 % shadows are on (L4) and then the directional light gets a random direction (L2); with 50 % the L3 specular block runs. Ambient light is the base code's. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_light false.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -147,7 +148,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # X layer: the RoboTwin 2.0-Plus perturbation switches (envs/_mp_plus.py), in patch order. The three call sites in
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+-PLUS_IDS = ("X01-plus-noise",)
++PLUS_IDS = ("X01-plus-noise", "X02-plus-light")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 176835341f989b4d42066ee210c40413b0065eaa..1115873656e775eefcad3285bceee5760c1780fc 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -72,6 +72,14 @@ PARAMS: dict[str, dict] = {
+         # Plus: np.random.randint(2, 3), i.e. always severity 2 (s = 0.25)
+         "severity_randint": (2, 3),
+     },
++    "X02-plus-light": {
++        "source": "task_config/demo_light.yml: apply_lighting_ablation true, random_light false",
++        # The values are literals in the ported block of Base_Task.setup_scene, as in Plus.
++        "l1_color_uniform": (0.0, 3.5),
++        "l3_probability": 0.5,
++        "l4_probability": 0.5,
++        "l2": "only when L4 (shadows) is on",
++    },
+ }
+ 
+ _episode = None

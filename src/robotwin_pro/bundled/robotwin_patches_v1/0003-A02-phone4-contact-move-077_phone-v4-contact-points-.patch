@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A02-phone4-contact: move 077_phone v4 contact points onto the
+ top face
+
+The contact points of 077_phone variant 4 lie about 1 mm below the phone
+bottom and the approach direction points into the table (upstream issue
+486) wherever the phone is placed with its local +y axis up, which is how
+put_object_cabinet and place_a2b_left/right place every object. When the
+switch is on and the placed phone's local +y axis has world z > 0.5, each
+contact matrix gets local y translation 0.0179 / scale[1] (0.0179 m) and
+its local rotation is right-multiplied by a 180 degree rotation about X
+(static xyz Euler angles [180, 0, 0]).
+
+place_phone_stand places variant 4 upside down (quaternion
+[0.5, -0.5, 0.5, -0.5]); there the original contact points already grasp
+from above, so the override is skipped and the skip is logged.
+
+Fix-Id: A02-phone4-contact
+---
+ envs/_mp_fixes.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index b312bffdc889c306e1af1039680b3c983daba281..21025984c6dddbe5edf66b31ce56775aaa16b265 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -42,6 +42,7 @@ SCHEMA = 1
+ # Fix ID -> one-line description. Each patch registers its own ID here.
+ KNOWN: dict[str, str] = {
+     "A01-bottle19-contact": "001_bottle variant 19: contact points moved to 0.15 m height (upstream #482).",
++    "A02-phone4-contact": "077_phone variant 4: contact points moved to 0.0179 m and flipped 180 deg about local X, only when placed local +y up (upstream #486).",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+@@ -54,6 +55,12 @@ KNOWN: dict[str, str] = {
+ #       applies only when that local axis of the placed actor has world z > 0.5
+ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
+     ("001_bottle", 19): {"fix": "A01-bottle19-contact", "contact_point_height_m": 0.15},
++    ("077_phone", 4): {
++        "fix": "A02-phone4-contact",
++        "when_local_axis_up": "+y",
++        "contact_point_height_m": 0.0179,
++        "post_rotation_rpy_deg": [180, 0, 0],
++    },
+ }
+ 
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.

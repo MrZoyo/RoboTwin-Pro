@@ -1,0 +1,167 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X03-plus-camera: RoboTwin 2.0-Plus head camera viewpoint
+
+Port of the camera viewpoint perturbation of RoboTwin 2.0-Plus
+(create_camera in envs/camera/camera.py) with the values of its
+task_config/demo_camera.yml, head camera only. With the switch on,
+after the base position jitter: C1 (probability 1.0) moves the camera
+along the line to the point (0, 0, table_z_bias + 0.74 / 2) so that its
+distance to it is scaled by a factor uniform in [0.85, 1.0]; C3
+(probability 1.0) turns the camera frame by yaw (about world y), pitch
+(about world x) and roll (about world z), each uniform in [0, 5] deg
+with a random sign, as upstream. C2 is disabled in demo_camera.yml; its
+test then draws nothing, so it is left out of the port.
+
+The block's draws are in the upstream order, from the global np.random
+stream reseeded by _mp_plus.swapped() and restored afterwards; the base
+jitter draws (np.random.randn(3), np.random.uniform) before it are
+unchanged, so every later draw of the scene is as with the switch off.
+The record has the original and the final camera position and rotation.
+Plus's prints go to the record instead.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X03-plus-camera
+---
+ envs/_base_task.py    |  6 +++---
+ envs/_mp_fixes.py     |  3 ++-
+ envs/_mp_plus.py      |  6 ++++++
+ envs/camera/camera.py | 48 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 59 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index fc812b41e9d8e66a0727c5894586947653c99eb0..fa5d0308171865d078188a8dd10f8d6e673324c9 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -84,7 +84,7 @@ class Base_Task(gym.Env):
+         self.crazy_random_light_rate = random_setting.get("crazy_random_light_rate", 0)
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -163,7 +163,7 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -769,7 +769,7 @@ class Base_Task(gym.Env):
+         self.eval_video_ffmpeg = ffmpeg
+ 
+     def close_env(self, clear_cache=False):
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 503d9afdba9ba9e195d9a13c4f40b8df280ba777..75925b9fa1c47532d91fa9e381c6b595243f0e7d 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -90,6 +90,7 @@ KNOWN: dict[str, str] = {
+     "E08-open-microwave-aligned-approach": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc and E07-open-microwave-no-slip (no effect while either is off): E07's first grasp is entered straight along the grasp axis. The hand first moves freely to a point MICROWAVE_APPROACH_FAR (7 cm, else 6 cm) in front of E07's aimed point on the grasp axis, then held on that axis (MICROWAVE_APPROACH_HOLD: orientation and the two directions across the approach) to E07's pre-grasp 5 cm out, then E07's last move and close. The grasp orientation is the first rotation candidate (choose_best_pose's order) whose three moves all plan; on 044_microwave 0 with the door closed that is the nominal orientation where it is reachable, instead of E07's first candidate that plans to the pre-grasp alone. The two held moves are re-planned (at most MICROWAVE_APPROACH_REPLANS plans) while they end with the elbow (left arm joint 3) above MICROWAVE_APPROACH_ELBOW_MAX: on 044_microwave 0 cuRobo otherwise ends about one episode in eight with the elbow folded to 3.1-3.3 rad, the hand stops about 5 mm short and the handle slips. With E07 alone the move to the 5 cm pre-grasp is a free cuRobo path that comes in diagonally from the hinge side and only turns onto the axis 5 cm out (6 cm out the hand is still about 18 mm towards the hinge from where it closes); a policy trained on those demonstrations cut that corner and missed the handle. The grasp point, the swing, the slip test and the re-grasps are E07's and U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+     "X01-plus-noise": "RoboTwin 2.0-Plus sensor noise (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_vision_noise.yml): get_obs corrupts the RGB of every camera in every frame with one noise type per episode (motion, gaussian, zoom, fog, glass by seed % 5) at severity 2. Parameters and per-frame draws come from streams derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream and the scene are as with the switch off.",
+     "X02-plus-light": "RoboTwin 2.0-Plus lighting (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_light.yml, the apply_lighting_ablation branch of setup_scene): every directional and point light gets a colour uniform in [0, 3.5] per channel (L1); with 50 % shadows are on (L4) and then the directional light gets a random direction (L2); with 50 % the L3 specular block runs. Ambient light is the base code's. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_light false.",
++    "X03-plus-camera": "RoboTwin 2.0-Plus camera viewpoint (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_camera.yml), head camera only: C1 scales its distance to the point (0, 0, table_z_bias + 0.37) by a factor uniform in [0.85, 1.0]; C3 turns it by yaw, pitch and roll each uniform in [0, 5] deg with a random sign; C2 is disabled as in Plus and not ported. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py after the base jitter draws, so the global np.random stream and the scene are as with the switch off.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -148,7 +149,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # X layer: the RoboTwin 2.0-Plus perturbation switches (envs/_mp_plus.py), in patch order. The three call sites in
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+-PLUS_IDS = ("X01-plus-noise", "X02-plus-light")
++PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 1115873656e775eefcad3285bceee5760c1780fc..06ddc40d6f91466fce2c5a8481b948d8ed3b1039 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -80,6 +80,12 @@ PARAMS: dict[str, dict] = {
+         "l4_probability": 0.5,
+         "l2": "only when L4 (shadows) is on",
+     },
++    "X03-plus-camera": {
++        "source": "task_config/demo_camera.yml: apply_camera_ablation true, camera.c1/c3 enabled, c2 disabled",
++        # Head camera only. C2 (azimuth/elevation cone) is disabled in Plus and left out of the port.
++        "c1": {"enabled": True, "prob": 1.0, "min_scale": 0.85, "max_scale": 1.0},
++        "c3": {"enabled": True, "prob": 1.0, "max_angle_deg": 5, "min_angle_deg": 0},
++    },
+ }
+ 
+ _episode = None
+diff --git a/envs/camera/camera.py b/envs/camera/camera.py
+index 46d960d54a96b1370803e192a5c198a4dde80d66..727f8cc2ced8a2fee0178e616b1f14675471942d 100644
+--- a/envs/camera/camera.py
++++ b/envs/camera/camera.py
+@@ -11,6 +11,7 @@ import yaml
+ import trimesh
+ import math
+ from .._GLOBAL_CONFIGS import CONFIGS_PATH
++from .. import _mp_fixes
+ import os
+ from sapien.sensor import StereoDepthSensor, StereoDepthSensorConfig
+ 
+@@ -101,6 +102,53 @@ class Camera:
+             cam_forward = np.array(camera_info["forward"]) / np.linalg.norm(np.array(camera_info["forward"]))
+             cam_left = np.array(camera_info["left"]) / np.linalg.norm(np.array(camera_info["left"]))
+             up = np.cross(cam_forward, cam_left)
++            if _mp_fixes.on("X03-plus-camera") and camera_info["name"] == "head_camera":
++                from .. import _mp_plus
++                cfg = _mp_plus.PARAMS["X03-plus-camera"]
++                before = {"position": cam_pos.tolist(), "rotation": np.stack([cam_forward, cam_left, up], axis=1).tolist()}
++                scale = yaw = pitch = roll = None
++                with _mp_plus.swapped("X03-plus-camera", "camera"):
++                    scene_center = np.array([0.0, 0.0, self.table_z_bias + 0.74 / 2])
++                    orig_p = cam_pos.copy()
++                    orig_dist = np.linalg.norm(orig_p - scene_center) + 1e-8
++                    orig_dir = (orig_p - scene_center) / orig_dist
++
++                    # C2 is disabled in Plus demo_camera.yml; its test draws nothing then, so it is left out.
++                    do_c1 = cfg.get("c1", {}).get("enabled", False) and np.random.rand() < cfg.get("c1", {}).get("prob", 0.0)
++                    do_c3 = cfg.get("c3", {}).get("enabled", False) and np.random.rand() < cfg.get("c3", {}).get("prob", 0.0)
++
++                    if do_c1:
++                        scale = np.random.uniform(cfg["c1"]["min_scale"], cfg["c1"]["max_scale"])
++                        new_dist = orig_dist * scale
++                        cam_pos = scene_center + orig_dir * new_dist
++
++                    if do_c3:
++                        max_ang = cfg["c3"]["max_angle_deg"]
++                        min_ang = cfg["c3"].get("min_angle_deg", 0.0)
++
++                        def sample():
++                            a = np.random.uniform(min_ang, max_ang)
++                            return a if np.random.rand() < 0.5 else -a
++
++                        yaw = sample()
++                        pitch = sample()
++                        roll = sample()
++
++                        rot_yaw = t3d.axangles.axangle2mat([0, 1, 0], np.deg2rad(yaw))
++                        rot_pitch = t3d.axangles.axangle2mat([1, 0, 0], np.deg2rad(pitch))
++                        rot_roll = t3d.axangles.axangle2mat([0, 0, 1], np.deg2rad(roll))
++
++                        orig_rot = np.stack([cam_forward, cam_left, up], axis=1)
++                        new_rot = rot_yaw @ rot_pitch @ rot_roll @ orig_rot
++
++                        cam_forward = new_rot[:, 0] / (np.linalg.norm(new_rot[:, 0]) + 1e-8)
++                        cam_left = new_rot[:, 1] / (np.linalg.norm(new_rot[:, 1]) + 1e-8)
++                        up = new_rot[:, 2] / (np.linalg.norm(new_rot[:, 2]) + 1e-8)
++                _mp_plus.note("X03-plus-camera", camera=camera_info["name"], c1=bool(do_c1), c2=False, c3=bool(do_c3),
++                              distance_scale=scale, yaw_deg=yaw, pitch_deg=pitch, roll_deg=roll,
++                              scene_center=scene_center.tolist(), before=before,
++                              after={"position": np.asarray(cam_pos).tolist(),
++                                     "rotation": np.stack([cam_forward, cam_left, up], axis=1).tolist()})
+             mat44 = np.eye(4)
+             mat44[:3, :3] = np.stack([cam_forward, cam_left, up], axis=1)
+             mat44[:3, 3] = cam_pos

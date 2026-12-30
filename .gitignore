@@ -1,0 +1,17 @@
+.venv*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.DS_Store
+.env
+runs/
+outputs/
+checkpoints/
+assets/
+results/
+*.whl
+*.tar.gz

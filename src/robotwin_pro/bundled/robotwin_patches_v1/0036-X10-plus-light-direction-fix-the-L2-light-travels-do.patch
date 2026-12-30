@@ -1,0 +1,130 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X10-plus-light-direction-fix: the L2 light travels downwards
+
+Modifier of X02-plus-light; it has no effect while X02 is off. Taken
+from the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus @
+610d43f, rt_plus_perturb.sample_light_direction), which RoboTwin
+2.0-Plus got the other way round. The L2 block of Plus builds the
+directional light's direction as (sin t cos p, sin t sin p, cos t), so
+its z component is positive; RoboTwin's own directional light is
+[0, 0.5, -1], i.e. the direction the light travels, downwards. With X10
+on the z component is -cos(theta). Whether SAPIEN takes the direction
+as the travel direction is read from RoboTwin's default, not rendered.
+
+Same stream (X02/light) and the same draws (theta, the side-lighting
+redraw, phi) as X02 alone: only the sign of z differs. The X02 record
+keeps every light's direction; the X10 record says whether X02 is on
+and whether L2 was applied. X10 is added to the three X tests of
+envs/_base_task.py, so X10 alone switches only the record on.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py L452
+Fix-Id: X10-plus-light-direction-fix
+---
+ envs/_base_task.py | 12 ++++++++----
+ envs/_mp_fixes.py  |  3 ++-
+ envs/_mp_plus.py   |  8 ++++++++
+ 3 files changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index d3ca784bef5c3efa551e617ccc1823c589231656..d44b17692d36006f6ea94517fcb045ae2c383538 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -86,7 +86,7 @@ class Base_Task(gym.Env):
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -287,7 +287,7 @@ class Base_Task(gym.Env):
+         self.stage_success_tag = False
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -407,10 +407,12 @@ class Base_Task(gym.Env):
+                             theta = np.random.uniform(np.deg2rad(68), np.deg2rad(82))
+                             side_lighting = True  # Plus: "dramatic side lighting mode"
+                         phi = np.random.uniform(0, 2 * np.pi)
++                        # X10-plus-light-direction-fix: z = -cos(theta), the light travels downwards like the base
++                        # direction [0, 0.5, -1] (Plus: z = cos(theta), upwards); same theta and phi.
+                         direction = [
+                             np.sin(theta) * np.cos(phi),
+                             np.sin(theta) * np.sin(phi),
+-                            np.cos(theta)
++                            -np.cos(theta) if _mp_fixes.on("X10-plus-light-direction-fix") else np.cos(theta)
+                         ]
+ 
+                     light = self.scene.add_directional_light(
+@@ -464,6 +466,8 @@ class Base_Task(gym.Env):
+             _mp_plus.note("X02-plus-light", l1_diffuse_tint=apply_l1, l2_direction=apply_l2, l3_specular=bool(apply_l3),
+                           l4_shadows=bool(apply_l4), lights=lights, l3=l3,
+                           l3_materials_touched=0 if l3 is None else l3["materials_specular_set"])
++            if _mp_fixes.on("X10-plus-light-direction-fix"):
++                _mp_plus.note("X10-plus-light-direction-fix", l2_direction=bool(apply_l2), direction_z="-cos(theta)")
+         else:
+             # default enable shadow unless specified otherwise
+             shadow = kwargs.get("shadow", True)
+@@ -980,7 +984,7 @@ class Base_Task(gym.Env):
+     def close_env(self, clear_cache=False):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index afd24e6c5142bc0cbc8f19cdb040c9e5fea1886d..2bfc2d93e5154a5f635508798a82e584128270ff 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -97,6 +97,7 @@ KNOWN: dict[str, str] = {
+     "X07-plus-language": "RoboTwin 2.0-Plus language (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_language_plus.yml, mode language_plus): Base_Task.set_instruction replaces the instruction it is given by one drawn from the task's pool r1_distraction + r2_commonsense + r3_reasoning in description/task_instruction_plus/<task>.json (byte copies of Plus). The draw comes from a stream derived from (task, seed) in envs/_mp_plus.py; a missing file or an empty pool raises.",
+     "X08-plus-noise-fix": "Modifier of X01-plus-noise (no effect while X01 is off), after MrZoyo/RoboTwin2.0-Plus@e05a854: the noise severity is 2 or 3 (uniform) instead of always 2, and the motion-blur kernel is directional (one row of the 1-D Gaussian, rotated) instead of Plus's isotropic outer product. The severity comes from a stream derived from (task, seed) in envs/_mp_plus.py; nothing else of e05a854 is ported.",
+     "X09-plus-layout-yaw-fix": "Modifier of X06-plus-layout (no effect while X06 is off), our own fix, not reported upstream: the O2 turn of each actor is composed about the world z axis (new_q = qmult(dq, q)) instead of the actor's local z axis (Plus: qmult(q, dq)), which for objects modelled y-up (e.g. the stamp of stamp_seal, q = [0.5, 0.5, 0.5, 0.5]) is a tilt about a horizontal axis. Same stream, draws and actors as X06, so positions and distractors are those of X06 alone; only the orientations differ.",
++    "X10-plus-light-direction-fix": "Modifier of X02-plus-light (no effect while X02 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, rt_plus_perturb.sample_light_direction): the L2 direction of the directional light is (sin t cos p, sin t sin p, -cos t), travelling downwards like RoboTwin's default [0, 0.5, -1], instead of Plus's +cos t. Same draws (theta, phi) from the X02 stream; nothing else changes.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -157,7 +158,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-            "X09-plus-layout-yaw-fix")
++            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 4a2fca39b855f9bc5b7b4f1853f1adeebe854ead..adc55289da2c0edf137d6b01f76e56d73a685eba 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -133,6 +133,12 @@ PARAMS: dict[str, dict] = {
+         "requires": "X06-plus-layout",
+         "rotation": "new_q = qmult(dq, q): the O2 turn about the world z axis (Plus: qmult(q, dq), local z)",
+     },
++    "X10-plus-light-direction-fix": {
++        "source": "self-built Plus, MrZoyo/FastWAM feature/robotwin-plus@610d43f "
++                  "(third_party/RoboTwin/envs/utils/rt_plus_perturb.py sample_light_direction)",
++        "requires": "X02-plus-light",
++        "direction": "L2: (sin t cos p, sin t sin p, -cos t), downwards like the base [0, 0.5, -1] (Plus: +cos t)",
++    },
+ }
+ 
+ _episode = None
+@@ -191,6 +197,8 @@ class Episode:
+             self.record["X08-plus-noise-fix"] = {"active": self.on("X01-plus-noise")}
+         if self.on("X09-plus-layout-yaw-fix"):
+             self.record["X09-plus-layout-yaw-fix"] = {"active": self.on("X06-plus-layout")}
++        if self.on("X10-plus-light-direction-fix"):
++            self.record["X10-plus-light-direction-fix"] = {"active": self.on("X02-plus-light")}
+         if self.on("X01-plus-noise"):
+             _cv2()  # fail at setup, not at the first frame
+             self.noise = noise_episode(task, seed, self.on("X08-plus-noise-fix"))

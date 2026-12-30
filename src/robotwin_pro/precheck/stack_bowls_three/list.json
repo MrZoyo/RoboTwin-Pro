@@ -1,0 +1,1308 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the blue bowl with slightly rounded base, starting with the largest bowl at the bottom.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Grab the rounded bowl with light blue color, stack from largest at the base to the smallest.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack all three the glazed bowl with curved sides directly on top of each other.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack all three the medium-sized bowl for holding food directly on top of each other.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the ceramic bowl without arms in a vertical sequence.",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Use the arm to stack the rounded bowl with light blue color one by one.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place the first the curved bowl light blue shade down, then stack the remaining two.",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Pick up each the glazed bowl with curved sides and set them one over another.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Grab the first the curved bowl light blue shade, position the second, then add the third.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place the first the dark inside bowl light blue outside down, then stack the next two above it.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack all the bowl with brown outer rim sequentially while handling one at a time.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Sequentially stack the curved bowl light blue shade using arms to align them.",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Align and stack the dark inside bowl light blue outside step by step using arms.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Align the second the curved bowl light blue shade atop the first, then add the third above.",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place one the blue bowl down and carefully stack the others above it.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Form a tower with bowls the bowl with brown outer rim, placing smallest last.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Pick each the medium-sized bowl for holding food and stack them in order one on top of another.",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Start with the bottom the rounded bowl with light blue color and finish stacking.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place the first the glazed bowl with curved sides down, then stack the remaining two.",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Use the arm to stack the bowl with shiny texture one by one.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the rounded bowl with light blue color by arranging them sequentially.",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Organize bowls the bowl with brown outer rim by stacking them in size order.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Use the arm to stack the medium-sized bowl for holding food one by one.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Carefully stack the small bowl with brown edge piece by piece.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the bowl with shiny texture from the base up to the top.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Sequentially stack the dark inside bowl light blue outside using arms to align them.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Take the bottom the rounded bowl with light blue color and sequentially pile the other two above.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Take the ceramic bowl with earthy brown trim, stack them from bottom to top.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Align bowls the ceramic bowl with earthy brown trim in descending size, forming a stack.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the blue bowl with slightly rounded base by arranging them sequentially.",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack all the curved bowl light blue shade sequentially while handling one at a time.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the blue bowl with slightly rounded base without arms in a vertical sequence.",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Use arms to stack each the ceramic bowl with earthy brown trim carefully.",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Organize bowls the blue bowl with slightly rounded base by stacking them in size order.",
+      "seed": 100057,
+      "shard_index": 5,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the curved bowl light blue shade, starting with the largest bowl at the bottom.",
+      "seed": 100060,
+      "shard_index": 6,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the medium-sized bowl for holding food by arranging them sequentially.",
+      "seed": 100062,
+      "shard_index": 6,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Stack the rounded bowl with light blue color by arranging them sequentially.",
+      "seed": 100063,
+      "shard_index": 6,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Hold the bowl with shiny texture, place them one after another.",
+      "seed": 100065,
+      "shard_index": 6,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Start with one the blue bowl, and stack the other two on top.",
+      "seed": 100067,
+      "shard_index": 6,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Position the first the blue bowl with slightly rounded base, and sequentially add the two above it.",
+      "seed": 100068,
+      "shard_index": 6,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Arrange the ceramic bowl with earthy brown trim with the largest bowl at the base.",
+      "seed": 100069,
+      "shard_index": 6,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Take the medium-sized bowl for holding food, stack them from bottom to top.",
+      "seed": 100071,
+      "shard_index": 7,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Arrange the medium-sized bowl for holding food one on top of another.",
+      "seed": 100073,
+      "shard_index": 7,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place the first the bowl with brown outer rim down, then stack the remaining two.",
+      "seed": 100074,
+      "shard_index": 7,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Pick up each the curved bowl light blue shade and set them one over another.",
+      "seed": 100075,
+      "shard_index": 7,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Lift each the medium-sized bowl for holding food and stack them together neatly.",
+      "seed": 100077,
+      "shard_index": 7,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Place each the bowl with shiny texture on top of the previous one.",
+      "seed": 100078,
+      "shard_index": 7,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Grab a the bowl with shiny texture, set it down, and stack the rest on it.",
+      "seed": 100081,
+      "shard_index": 8,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Arrange the blue bowl one on top of another.",
+      "seed": 100082,
+      "shard_index": 8,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "002_bowl/base3"
+      },
+      "instruction": "Start with one the dark inside bowl light blue outside, and stack the other two on top.",
+      "seed": 100084,
+      "shard_index": 8,
+      "shard_pos": 4
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "task": "stack_bowls_three",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100003,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100005,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100007,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100009,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100010,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100012,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100013,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100014,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100018,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100019,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100021,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100030,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100032,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100033,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100040,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100041,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100043,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100045,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100046,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100050,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100052,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100053,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100055,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100057,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100058,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 8,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100059,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100060,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100061,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100062,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100063,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100064,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 4,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100065,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100066,
+      "selected": false,
+      "shard_index": 6,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100067,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100068,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100069,
+      "selected": true,
+      "shard_index": 6,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": true,
+      "seed": 100070,
+      "selected": false,
+      "shard_index": 7,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100071,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100072,
+      "selected": false,
+      "shard_index": 7,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100073,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100074,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100075,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100076,
+      "selected": false,
+      "shard_index": 7,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100077,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100078,
+      "selected": true,
+      "shard_index": 7,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100079,
+      "selected": false,
+      "shard_index": 7,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100080,
+      "selected": false,
+      "shard_index": 8,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100081,
+      "selected": true,
+      "shard_index": 8,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100082,
+      "selected": true,
+      "shard_index": 8,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100083,
+      "selected": false,
+      "shard_index": 8,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100084,
+      "selected": true,
+      "shard_index": 8,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

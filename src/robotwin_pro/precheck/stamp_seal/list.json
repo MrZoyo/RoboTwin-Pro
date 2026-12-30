@@ -1,0 +1,1069 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Brown",
+        "{a}": "right"
+      },
+      "instruction": "Pick the brown seal for marking and press down on Brown",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Navy",
+        "{a}": "right"
+      },
+      "instruction": "Take the seal for marking and stamp it on Navy.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Magenta",
+        "{a}": "right"
+      },
+      "instruction": "Grab the smooth rectangular seal to press onto Magenta",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Navy",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm for the seal made of polished stone and stamp Navy",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Coral",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm for the reddish seal with light markings and stamp Coral",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Beige",
+        "{a}": "right"
+      },
+      "instruction": "the right arm holds the light beige ridged handle seal, presses Beige",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Beige",
+        "{a}": "left"
+      },
+      "instruction": "Pick the rectangular seal and press on Beige",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Coral",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to lift the red cylindrical seal, then stamp Coral.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Teal",
+        "{a}": "right"
+      },
+      "instruction": "Press the rectangular seal with decorative carvings onto Teal",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Coral",
+        "{a}": "right"
+      },
+      "instruction": "Grab the compact stone seal and press onto Coral",
+      "seed": 100010,
+      "shard_index": 1,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Turquoise",
+        "{a}": "right"
+      },
+      "instruction": "Use the yellow seal with ridged grip to mark Turquoise",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Blue",
+        "{a}": "right"
+      },
+      "instruction": "Pick the red seal for stamping and apply it onto Blue.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Silver",
+        "{a}": "right"
+      },
+      "instruction": "Take the engraved top seal and stamp Silver",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Blue",
+        "{a}": "right"
+      },
+      "instruction": "the right arm uses the seal for marking to stamp Blue",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Indigo",
+        "{a}": "right"
+      },
+      "instruction": "the right arm grabs the seal with sloped sides, stamps Indigo",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Silver",
+        "{a}": "left"
+      },
+      "instruction": "Use the rectangular seal to mark Silver",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Pink",
+        "{a}": "right"
+      },
+      "instruction": "Stamp Pink after grabbing the seal for imprinting.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Magenta",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to press the brown seal on Magenta",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Navy",
+        "{a}": "left"
+      },
+      "instruction": "With the left arm, take the compact stone seal and mark Navy.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Press the brown rectangular seal with slanted edges onto Blue",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Purple",
+        "{a}": "left"
+      },
+      "instruction": "Pick the yellow stamping tool and apply it onto Purple.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Tan",
+        "{a}": "right"
+      },
+      "instruction": "Press the handheld seal with yellow bottom firmly onto Tan",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Cyan",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to pick the rectangular seal for Cyan",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Orange",
+        "{a}": "left"
+      },
+      "instruction": "Stamp Orange after grabbing the seal with white engraving.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Gray",
+        "{a}": "left"
+      },
+      "instruction": "Bring the seal showing carved detailed textures to Gray and stamp",
+      "seed": 100027,
+      "shard_index": 2,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Gray",
+        "{a}": "left"
+      },
+      "instruction": "Position the brown seal over Gray and stamp",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Olive",
+        "{a}": "left"
+      },
+      "instruction": "Take the seal with sloped sides and stamp Olive",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Purple",
+        "{a}": "right"
+      },
+      "instruction": "Take the red seal for stamping and stamp Purple",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Use the seal with embossed patterns to mark Blue",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Red",
+        "{a}": "right"
+      },
+      "instruction": "Use the seal with raised rounded edges to mark Red",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Beige",
+        "{a}": "left"
+      },
+      "instruction": "Press the seal with smooth yellow bottom onto Beige",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Tan",
+        "{a}": "left"
+      },
+      "instruction": "Use the yellow stamping tool to stamp Tan",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Purple",
+        "{a}": "right"
+      },
+      "instruction": "the right arm holds the yellow stamping tool, presses Purple",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Blue",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to pick the stamp with black rectangular base for Blue",
+      "seed": 100036,
+      "shard_index": 3,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Black",
+        "{a}": "right"
+      },
+      "instruction": "Grab the compact seal with matte base with the right arm, press it onto Black.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Lime",
+        "{a}": "left"
+      },
+      "instruction": "Take the seal with vertical textured grip and stamp it on Lime.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Lime",
+        "{a}": "left"
+      },
+      "instruction": "the left arm grabs the seal with smooth yellow bottom, stamps Lime",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base0",
+        "{B}": "Black",
+        "{a}": "left"
+      },
+      "instruction": "Grab the stamp with red top to press onto Black",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Purple",
+        "{a}": "left"
+      },
+      "instruction": "Grab the seal for stamping and press onto Purple",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Tan",
+        "{a}": "right"
+      },
+      "instruction": "Take the seal with smooth engraved top and stamp it on Tan.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Lime",
+        "{a}": "left"
+      },
+      "instruction": "Use the rectangular seal to stamp Lime",
+      "seed": 100045,
+      "shard_index": 4,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Purple",
+        "{a}": "left"
+      },
+      "instruction": "Grab the seal made of polished stone and press on Purple.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Turquoise",
+        "{a}": "right"
+      },
+      "instruction": "Use the right arm for the smooth rectangular seal and stamp Turquoise",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base6",
+        "{B}": "Navy",
+        "{a}": "right"
+      },
+      "instruction": "Pick the light beige ridged handle seal and stamp it on Navy",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Gray",
+        "{a}": "right"
+      },
+      "instruction": "With the right arm, secure the seal with carved light letters and mark Gray.",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Pink",
+        "{a}": "left"
+      },
+      "instruction": "Use the left arm to press the brown rectangular seal with slanted edges on Pink",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base3",
+        "{B}": "Coral",
+        "{a}": "right"
+      },
+      "instruction": "Pick the rectangular seal and stamp it on Coral",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Silver",
+        "{a}": "right"
+      },
+      "instruction": "Take the carved seal with leaf patterns and stamp Silver",
+      "seed": 100053,
+      "shard_index": 5,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base2",
+        "{B}": "Turquoise",
+        "{a}": "right"
+      },
+      "instruction": "Press the seal made of polished stone onto Turquoise",
+      "seed": 100054,
+      "shard_index": 5,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "100_seal/base4",
+        "{B}": "Purple",
+        "{a}": "left"
+      },
+      "instruction": "Position the seal with embossed patterns over Purple and stamp",
+      "seed": 100056,
+      "shard_index": 5,
+      "shard_pos": 6
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "task": "stamp_seal",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100002,
+      "selected": false,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100010,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100023,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100025,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100027,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100036,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100039,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100040,
+      "selected": false,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100045,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100051,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100053,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100054,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100055,
+      "selected": false,
+      "shard_index": 5,
+      "shard_pos": 5,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100056,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

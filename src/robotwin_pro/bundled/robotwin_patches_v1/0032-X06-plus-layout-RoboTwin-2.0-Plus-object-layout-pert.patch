@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X06-plus-layout: RoboTwin 2.0-Plus object layout perturbation
+
+Port of the object perturbation of RoboTwin 2.0-Plus
+(_apply_target_pose_perturbation and the cluttered-table branch of
+_init_task_env_) with the values of its task_config/demo_objects_plus.yml.
+With the switch on, right after load_actors():
+- O2: every actor of scene.get_all_actors() except "table", "wall",
+  "ground", unnamed ones and names starting with "link" or "base" is
+  moved by x, y ~ N(0, 0.02) m (z kept) and rotated by an angle uniform
+  in [-15, 15] deg, right-multiplied onto its orientation, i.e. about its
+  own local z axis, as upstream
+- O1: the cluttered table is built with get_cluttered_table() with
+  clean_background_rate 0.02 (set for this call only) and a distractor
+  count uniform in {3, ..., 15}
+in the upstream order. The draws, including those of
+get_cluttered_table() and rand_create_cluttered_actor() that the switch
+turns on, come from the global np.random stream reseeded by
+_mp_plus.swapped() and restored afterwards. The switch refuses
+cluttered_table true, whose base draws it would replace.
+
+Physical change: task objects move and distractors are added; seeds
+whose perturbed scene fails check_stable are rejected as unstable. The
+record has the perturbed actors (names, offsets, poses before), the
+requested and the placed distractor count, the distractors and whether
+the clean-table draw skipped the clutter.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X06-plus-layout
+---
+ envs/_base_task.py | 70 ++++++++++++++++++++++++++++++++++++++++++++--
+ envs/_mp_fixes.py  |  3 +-
+ envs/_mp_plus.py   |  9 ++++++
+ 3 files changed, 78 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 5398af5bae81f60bad4e6866229060a1bf8f9e97..7beb011c2e2b0a4f8d82c25cba4d4ad00c6a9a89 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -85,7 +85,7 @@ class Base_Task(gym.Env):
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background"):
++                            "X05-plus-background", "X06-plus-layout"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -187,6 +187,70 @@ class Base_Task(gym.Env):
+                                               "right_arm_real": self.robot.get_right_arm_real_jointState()[:-1]})
+         self.load_actors()
+ 
++        if _mp_fixes.on("X06-plus-layout"):
++            from . import _mp_plus
++            _mp_plus.require_base_off("X06-plus-layout", "cluttered_table", self.cluttered_table)
++            obj_cfg = _mp_plus.PARAMS["X06-plus-layout"]
++            perturbed = []
++            with _mp_plus.swapped("X06-plus-layout", "layout"):
++                # ── RoboTwin 2.0-Plus O2: target object pose perturbation ────────────────
++                #    After load_actors(), perturb the initial poses of task-relevant
++                #    objects (everything except table/wall/ground/robot links).
++                #    (Plus: _apply_target_pose_perturbation, inlined.)
++                skip_names = {"table", "wall", "ground", ""}
++                pos_std = obj_cfg["target_position_std"]
++                rot_max = np.deg2rad(obj_cfg["target_rotation_max_deg"])
++
++                for actor in self.scene.get_all_actors():
++                    name = actor.get_name()
++                    # Skip scene furniture, unnamed actors, and robot links
++                    if name in skip_names:
++                        continue
++                    if name.startswith("link") or name.startswith("base"):
++                        continue
++
++                    pose = actor.get_pose()
++                    p = np.array(pose.p)
++                    q = np.array(pose.q)
++
++                    # Position perturbation: Gaussian noise in x,y; keep z unchanged
++                    # to avoid objects floating or clipping through table
++                    dx = np.random.normal(0, pos_std)
++                    dy = np.random.normal(0, pos_std)
++                    new_p = [p[0] + dx, p[1] + dy, p[2]]
++
++                    # Orientation perturbation: small random rotation around z-axis
++                    # (yaw only — avoids tipping objects over)
++                    dtheta = np.random.uniform(-rot_max, rot_max)
++                    dq = t3d.euler.euler2quat(0, 0, dtheta)
++                    new_q = t3d.quaternions.qmult(q, dq)
++
++                    actor.set_pose(sapien.Pose(p=new_p, q=new_q))
++                    perturbed.append({"name": name, "dx": float(dx), "dy": float(dy), "dtheta_deg": float(np.rad2deg(dtheta)),
++                                      "p_before": p.tolist(), "q_before": q.tolist()})
++
++                # ── RoboTwin 2.0-Plus O1: difficulty-scaled distractor count ──────────
++                #    (Plus: cluttered_table true with clean_background_rate 0.02)
++                n_distractors = np.random.randint(
++                    obj_cfg["distractor_min"],
++                    obj_cfg["distractor_max"] + 1
++                )
++                # get_cluttered_table() first draws np.random.rand() < clean_background_rate and returns without
++                # clutter if so; peek at that draw (the state is restored, so the stream is unchanged).
++                peek = np.random.get_state()
++                clean_table = bool(np.random.rand() < obj_cfg["clean_background_rate"])
++                np.random.set_state(peek)
++                base_rate = self.clean_background_rate
++                self.clean_background_rate = obj_cfg["clean_background_rate"]
++                try:
++                    self.get_cluttered_table(cluttered_numbers=n_distractors)
++                finally:
++                    self.clean_background_rate = base_rate
++            _mp_plus.note("X06-plus-layout", perturbed_count=len(perturbed), perturbed_names=[a["name"] for a in perturbed],
++                          perturbed=perturbed, distractors_requested=int(n_distractors), clean_table=clean_table,
++                          distractors_placed=len(self.record_cluttered_objects),
++                          distractors=[dict(item) for item in self.record_cluttered_objects])
++
+         if self.cluttered_table:
+             self.get_cluttered_table()
+ 
+@@ -215,7 +279,7 @@ class Base_Task(gym.Env):
+ 
+         self.stage_success_tag = False
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background"):
++                            "X05-plus-background", "X06-plus-layout"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -904,7 +968,7 @@ class Base_Task(gym.Env):
+ 
+     def close_env(self, clear_cache=False):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background"):
++                            "X05-plus-background", "X06-plus-layout"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 477776116fea84720541b46adcd6f627648be3a9..fbc1416d47db5327b2fc46b724bd07d691420a38 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -93,6 +93,7 @@ KNOWN: dict[str, str] = {
+     "X03-plus-camera": "RoboTwin 2.0-Plus camera viewpoint (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_camera.yml), head camera only: C1 scales its distance to the point (0, 0, table_z_bias + 0.37) by a factor uniform in [0.85, 1.0]; C3 turns it by yaw, pitch and roll each uniform in [0, 5] deg with a random sign; C2 is disabled as in Plus and not ported. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py after the base jitter draws, so the global np.random stream and the scene are as with the switch off.",
+     "X04-plus-robot-init": "RoboTwin 2.0-Plus initial robot state (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_robot_state.yml): after move_to_homestate the arm joint targets of both arms get Gaussian noise (std 0.1 rad, clipped to +-0.225 rad around home), and with probability 0.25 both grippers are set to 0.05 or 0.95. Physical change: the robot's initial state differs from the base run; the draws come from a stream derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream is unchanged.",
+     "X05-plus-background": "RoboTwin 2.0-Plus background (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_background_plus.yml): the base background texture swap with clean_background_rate 0.02 (unseen textures in eval mode), B1 wall colour tint uniform [0.4, 1.8] per channel (seen only where the wall has no texture), B2 tabletop metallic [0, 0.8], roughness [0.05, 0.95] and colour tint [0.4, 1.8] (create_table gets the surface_params argument while the switch is on), and a static floor box named ground with a colour uniform [0.3, 1.0]. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_background false.",
++    "X06-plus-layout": "RoboTwin 2.0-Plus object layout (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_objects_plus.yml): after load_actors every named actor except table, wall, ground and names starting with link or base is moved by Gaussian x, y noise (std 0.02 m) and turned by a uniform angle in [-15, 15] deg about its local z axis (O2); then the cluttered table is built with clean_background_rate 0.02 and a distractor count uniform in [3, 15] (O1). Physical change: task objects move and distractors are added; the draws come from a stream derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream is unchanged. Needs cluttered_table false.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -152,7 +153,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-            "X05-plus-background")
++            "X05-plus-background", "X06-plus-layout")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index bea7857781672758ea10117d91340871ac33c462..58c7fd25aa00376f007788945d87980d8287ada6 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -105,6 +105,15 @@ PARAMS: dict[str, dict] = {
+         "floor_texture": True,
+         # The floor colour range is a literal in Plus (not tint_range): uniform [0.3, 1.0] per channel.
+     },
++    "X06-plus-layout": {
++        "source": "task_config/demo_objects_plus.yml: cluttered_table true, clean_background_rate 0.02, "
++                  "object_plus enabled, target_pose_perturbation enabled",
++        "clean_background_rate": 0.02,
++        "distractor_min": 3,
++        "distractor_max": 15,
++        "target_position_std": 0.02,
++        "target_rotation_max_deg": 15,
++    },
+ }
+ 
+ _episode = None

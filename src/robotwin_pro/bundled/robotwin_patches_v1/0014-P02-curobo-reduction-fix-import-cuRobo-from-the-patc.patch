@@ -1,0 +1,301 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] P02-curobo-reduction-fix: import cuRobo from the patched
+ overlay
+
+cuRobo v0.7.8 sums over a thread block in two levels in the L-BFGS step
+kernel (reduce_v0, reduce_v1) and the line search kernel (reduce). The second
+level adds lanes up to the next power of two of ceil(v_dim / 32); when that
+count is not a power of two it also adds shared memory that no warp wrote in
+this launch. The L-BFGS step then depends on earlier launches, and the same
+planning request returns a slightly different trajectory each time. The
+aloha-agilex arms plan 6 joints x 28 waypoints, v_dim 168, which is affected.
+
+The fix is a patch to those two kernel files (model-profiling bundle
+curobo_patches_v1, tree 36e575a8 on NVlabs/curobo d64c4b00), built as a
+separate copy. With the switch on, envs/robot/planner.py calls
+_mp_fixes.use_patched_curobo() before its cuRobo import. That reads the
+overlay directory from MP_CUROBO_OVERLAY, checks base_commit and applied_tree
+in its MP_OVERLAY.json, puts <overlay>/src first on sys.path and raises if
+curobo does not resolve inside it. With the switch off, envs/robot/planner.py
+is unchanged; reading the profile raises if curobo would be imported from an
+overlay, so every switch off still means the stock cuRobo. curobo_state()
+reports the cuRobo package, overlay and marker for logs. Not reported
+upstream.
+
+Fix-Id: P02-curobo-reduction-fix
+---
+ envs/_mp_fixes.py     | 192 +++++++++++++++++++++++++++++++++++++++++-
+ envs/robot/planner.py |   2 +
+ 2 files changed, 190 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index df113bdb5e9a2cbe5f2d0e1d9e75d147c2aedef6..eec9e6d9f8b22c9401b17cb490c25848a17d5737 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -22,6 +22,15 @@ switch is off. The file is read once and cached:
+ A missing file, invalid JSON, a wrong schema, an unregistered ID or a value
+ that is not a boolean raises an error instead of being ignored.
+ 
++Fix P02-curobo-reduction-fix selects a patched cuRobo build (an "overlay"
++directory named by MP_CUROBO_OVERLAY, with MP_OVERLAY.json and src/curobo/).
++With the switch on, envs/robot/planner.py calls use_patched_curobo() before
++it imports cuRobo; that checks the overlay's marker and puts its src/ first on
++sys.path, and raises if cuRobo cannot be imported from the overlay. With the
++switch off (or no profile), reading the profile raises if cuRobo would be
++imported from an overlay anyway, so every switch off always means the stock
++cuRobo. curobo_state() reports which cuRobo the process uses.
++
+ This module uses only the standard library and numpy, and imports nothing
+ from the rest of RoboTwin.
+ """
+@@ -30,9 +39,12 @@ from __future__ import annotations
+ 
+ import copy
+ import hashlib
++import importlib
++import importlib.util
+ import json
+ import math
+ import os
++import sys
+ 
+ import numpy as np
+ 
+@@ -53,8 +65,16 @@ KNOWN: dict[str, str] = {
+     "U07-up-b7de34c-antiparallel": "Backport the b7de34c transforms.py part: opposite-direction alignment rotates 180 degrees instead of not at all.",
+     "U09-up-b7de34c-hanging-mug-instr": "Backport the b7de34c hanging_mug.json fix: read the corrected template copy that names the right arm for hanging.",
+     "P01-planner-attempt-bound": "cuRobo planning is bounded by max_attempts only; the default 10 s wall-clock timeout no longer cuts it short (not reported upstream).",
++    "P02-curobo-reduction-fix": "cuRobo is imported from the patched overlay named by MP_CUROBO_OVERLAY, whose L-BFGS block sums no longer read stale shared memory (not reported upstream).",
+ }
+ 
++# Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
++CUROBO_FIX_ID = "P02-curobo-reduction-fix"
++CUROBO_OVERLAY_ENV = "MP_CUROBO_OVERLAY"
++CUROBO_OVERLAY_MARKER = "MP_OVERLAY.json"
++CUROBO_BASE_COMMIT = "d64c4b005459db10c5dd867d8b30a87d5bda9bdb"
++CUROBO_PATCHED_TREE = "36e575a874d5ac0d12e030b36c10ed1e2b0cde30"
++
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+ #   "fix": the fix ID that switches this entry on
+ #   "contact_point_height_m": every contact matrix gets local y translation
+@@ -81,16 +101,24 @@ _PROFILE_KEYS = {"schema", "name", "fixes", "description"}
+ _AXES = {"+x": (1, 0), "-x": (-1, 0), "+y": (1, 1), "-y": (-1, 1), "+z": (1, 2), "-z": (-1, 2)}
+ _profile = None
+ _asset_log = []
++_curobo_selected = None
+ 
+ 
+ def _load_profile():
+     global _profile
+     if _profile is not None:
+         return _profile
++    profile = _read_profile()
++    if not profile["fixes"].get(CUROBO_FIX_ID, False):
++        _refuse_curobo_overlay()
++    _profile = profile
++    return _profile
++
++
++def _read_profile():
+     path = os.environ.get(ENV_VAR)
+     if path is None:
+-        _profile = {"path": None, "sha256": None, "name": None, "fixes": {}}
+-        return _profile
++        return {"path": None, "sha256": None, "name": None, "fixes": {}}
+     if not path or not os.path.isabs(path):
+         raise ValueError(f"{ENV_VAR} must be an absolute path to a fix profile, got {path!r}")
+     with open(path, "rb") as stream:
+@@ -116,13 +144,12 @@ def _load_profile():
+             raise KeyError(f"Fix profile {path} names unregistered fix {fix_id!r}")
+         if type(value) is not bool:
+             raise ValueError(f"Fix profile {path}: {fix_id} must be true or false, got {value!r}")
+-    _profile = {
++    return {
+         "path": path,
+         "sha256": hashlib.sha256(raw).hexdigest(),
+         "name": data["name"],
+         "fixes": dict(fixes),
+     }
+-    return _profile
+ 
+ 
+ def on(fix_id: str) -> bool:
+@@ -138,6 +165,163 @@ def on_any(*fix_ids: str) -> bool:
+     return any(states)
+ 
+ 
++def _package_dir(module=None, spec=None):
++    """Directory of the curobo package from a module or a spec, or None."""
++    if module is not None:
++        path = getattr(module, "__file__", None)
++        if path:
++            return os.path.dirname(os.path.abspath(path))
++        locations = list(getattr(module, "__path__", None) or [])
++        return os.path.abspath(locations[0]) if locations else None
++    if spec is None:
++        return None
++    if spec.origin and spec.has_location:
++        return os.path.dirname(os.path.abspath(spec.origin))
++    locations = list(spec.submodule_search_locations or [])
++    return os.path.abspath(locations[0]) if locations else None
++
++
++def _locate_curobo():
++    """Directory of the curobo package this process uses or would import, without importing it."""
++    module = sys.modules.get("curobo")
++    if module is not None:
++        return _package_dir(module=module)
++    try:
++        spec = importlib.util.find_spec("curobo")
++    except (ImportError, ValueError):
++        return None
++    return _package_dir(spec=spec)
++
++
++def _overlay_marker_of(package):
++    """<overlay>/MP_OVERLAY.json if the package dir is <overlay>/src/curobo, else None."""
++    for candidate in dict.fromkeys((package, os.path.realpath(package))):
++        marker = os.path.join(os.path.dirname(os.path.dirname(candidate)), CUROBO_OVERLAY_MARKER)
++        if os.path.exists(marker):
++            return marker
++    return None
++
++
++def _inside(path, directory):
++    path, directory = os.path.realpath(path), os.path.realpath(directory)
++    return os.path.commonpath([path, directory]) == directory
++
++
++def _refuse_curobo_overlay():
++    """With P02 off, cuRobo must not come from a patched overlay."""
++    package = _locate_curobo()
++    marker = None if package is None else _overlay_marker_of(package)
++    if marker is not None:
++        raise RuntimeError(
++            f"cuRobo resolves to the patched overlay {package} (marker {marker}), but fix "
++            f"{CUROBO_FIX_ID} is off in the fix profile ({ENV_VAR}={os.environ.get(ENV_VAR)!r}). "
++            f"Expected the stock cuRobo: remove the overlay from PYTHONPATH/sys.path, "
++            f"or switch {CUROBO_FIX_ID} on."
++        )
++
++
++def use_patched_curobo() -> dict:
++    """Make `import curobo` load the patched overlay named by MP_CUROBO_OVERLAY (fix P02).
++
++    Call before anything imports cuRobo. Checks the overlay marker, puts <overlay>/src
++    first on sys.path and checks that curobo then resolves inside it. Idempotent.
++    Raises RuntimeError if any of this fails.
++    """
++    global _curobo_selected
++    overlay = os.environ.get(CUROBO_OVERLAY_ENV)
++    if not overlay or not os.path.isabs(overlay):
++        raise RuntimeError(
++            f"Fix {CUROBO_FIX_ID} is on: {CUROBO_OVERLAY_ENV} must be the absolute path of a "
++            f"patched cuRobo overlay directory, got {overlay!r}"
++        )
++    if not os.path.isdir(overlay):
++        raise RuntimeError(
++            f"{CUROBO_OVERLAY_ENV}={overlay}: expected an existing patched cuRobo overlay directory"
++        )
++    marker_path = os.path.join(overlay, CUROBO_OVERLAY_MARKER)
++    try:
++        with open(marker_path, "rb") as stream:
++            raw = stream.read()
++    except OSError as error:
++        raise RuntimeError(
++            f"{CUROBO_OVERLAY_ENV}={overlay}: cannot read the overlay marker {marker_path}: {error}"
++        ) from error
++    try:
++        marker = json.loads(raw.decode("utf-8"))
++    except ValueError as error:
++        raise RuntimeError(
++            f"{CUROBO_OVERLAY_ENV}={overlay}: {marker_path} is not valid JSON: {error}"
++        ) from error
++    if not isinstance(marker, dict):
++        raise RuntimeError(f"{CUROBO_OVERLAY_ENV}={overlay}: {marker_path} must be a JSON object")
++    for key, expected in (("base_commit", CUROBO_BASE_COMMIT), ("applied_tree", CUROBO_PATCHED_TREE)):
++        if marker.get(key) != expected:
++            raise RuntimeError(
++                f"{CUROBO_OVERLAY_ENV}={overlay}: {marker_path} has {key} {marker.get(key)!r}, "
++                f"expected {expected}"
++            )
++    src = os.path.join(overlay, "src")
++    if not os.path.isfile(os.path.join(src, "curobo", "__init__.py")):
++        raise RuntimeError(
++            f"{CUROBO_OVERLAY_ENV}={overlay}: expected the patched package at {src}/curobo/__init__.py"
++        )
++    module = sys.modules.get("curobo")
++    if module is not None:
++        package = _package_dir(module=module)
++        if package is None or not _inside(package, src):
++            raise RuntimeError(
++                f"{CUROBO_OVERLAY_ENV}={overlay}: cuRobo is already imported from {package}, "
++                f"expected it inside {src}; fix {CUROBO_FIX_ID} must select the overlay "
++                f"before anything imports curobo"
++            )
++    else:
++        sys.path[:] = [p for p in sys.path if not p or os.path.normpath(p) != os.path.normpath(src)]
++        sys.path.insert(0, src)
++        importlib.invalidate_caches()
++        package = _package_dir(spec=importlib.util.find_spec("curobo"))
++        if package is None or not _inside(package, src):
++            raise RuntimeError(
++                f"{CUROBO_OVERLAY_ENV}={overlay}: with {src} first on sys.path, curobo resolves to "
++                f"{package}, expected a package inside {src}"
++            )
++    _curobo_selected = {
++        "overlay": overlay,
++        "package": os.path.realpath(package),
++        "applied_tree": marker["applied_tree"],
++        "marker_sha256": hashlib.sha256(raw).hexdigest(),
++    }
++    return dict(_curobo_selected)
++
++
++def curobo_state() -> dict:
++    """Which cuRobo this process uses or would import, for logs. Does not import cuRobo."""
++    package = _locate_curobo()
++    state = {
++        "p02": on(CUROBO_FIX_ID),
++        "package": None if package is None else os.path.realpath(package),
++        "overlay": None,
++        "applied_tree": None,
++        "marker_sha256": None,
++    }
++    if _curobo_selected is not None:
++        state.update({k: _curobo_selected[k] for k in ("overlay", "applied_tree", "marker_sha256")})
++        return state
++    marker = None if package is None else _overlay_marker_of(package)
++    if marker is not None:
++        with open(marker, "rb") as stream:
++            raw = stream.read()
++        try:
++            data = json.loads(raw.decode("utf-8"))
++        except ValueError:
++            data = None
++        state.update({
++            "overlay": os.path.dirname(marker),
++            "applied_tree": data.get("applied_tree") if isinstance(data, dict) else None,
++            "marker_sha256": hashlib.sha256(raw).hexdigest(),
++        })
++    return state
++
++
+ def _scale_y(scale):
+     if isinstance(scale, (int, float)) and not isinstance(scale, bool):
+         value = float(scale)
+diff --git a/envs/robot/planner.py b/envs/robot/planner.py
+index 81053da723e128988733f44d28b91f12e66aa344..01f16b4ea05541c590c9472e58a58b5fbdee2301 100644
+--- a/envs/robot/planner.py
++++ b/envs/robot/planner.py
+@@ -11,6 +11,8 @@ import envs._GLOBAL_CONFIGS as CONFIGS
+ from .. import _mp_fixes
+ 
+ 
++if _mp_fixes.on("P02-curobo-reduction-fix"):
++    _mp_fixes.use_patched_curobo()
+ try:
+     # ********************** CuroboPlanner (optional) **********************
+     from curobo.types.math import Pose as CuroboPose

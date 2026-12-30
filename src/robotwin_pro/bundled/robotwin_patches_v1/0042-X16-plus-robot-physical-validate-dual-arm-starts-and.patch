@@ -1,0 +1,320 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X16-plus-robot-physical: validate dual-arm starts and finger
+ travel
+
+Keep X04 draws, bound shoulder travel and correct folded elbow contact.
+Map X12 to usable finger travel and preserve targets through task setup.
+Let the rolling bottle land at home. Verify real and commanded positions
+before allowing a policy call. Keep the original stability test.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py
+Fix-Id: X16-plus-robot-physical
+---
+ envs/_base_task.py        |  37 +++++++++--
+ envs/_mp_fixes.py         |   3 +-
+ envs/_mp_plus.py          |   9 +++
+ envs/_mp_robot_init.py    | 129 ++++++++++++++++++++++++++++++++++++++
+ envs/pick_dual_bottles.py |   8 ++-
+ 5 files changed, 180 insertions(+), 6 deletions(-)
+ create mode 100644 envs/_mp_robot_init.py
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index e2d92a5128a966bb95781b57b1b2eb43859779ed..33a744f43dc5f81ef75f8562b5b170de08532d8b 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -92,7 +92,8 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix",
++                            "X16-plus-robot-physical"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -135,6 +136,16 @@ class Base_Task(gym.Env):
+         self.load_robot(**kwags)
+         self.load_camera(**kwags)
+         self.robot.move_to_homestate()
++        if (_mp_fixes.on("X16-plus-robot-physical") and _mp_fixes.on("X04-plus-robot-init")
++                and _mp_fixes.on("X12-plus-robot-gripper-fix") and self.task_name == "adjust_bottle"):
++            # The round bottle rolls during its initial settling interval. Let it
++            # land at the canonical home pose before changing the robot drives.
++            render_freq = self.render_freq
++            self.render_freq = 0
++            self.together_open_gripper(save_freq=None)
++            self.render_freq = render_freq
++            self.robot.set_origin_endpose()
++            self.load_actors()
+         if _mp_fixes.on("X04-plus-robot-init"):
+             from . import _mp_plus
+             robot_cfg = _mp_plus.PARAMS["X04-plus-robot-init"]
+@@ -188,7 +199,14 @@ class Base_Task(gym.Env):
+             # X12: each hand opens to the extreme X04 drew for it (left_g, right_g), or to the default 1 without one.
+             left_target = 1 if left_g is None else float(left_g)
+             right_target = 1 if right_g is None else float(right_g)
++            if _mp_fixes.on("X16-plus-robot-physical"):
++                from . import _mp_robot_init
++                requested = [left_target, right_target]
++                left_target, right_target = _mp_robot_init.commands(self.robot, requested)
+             self.together_open_gripper(save_freq=None, left_pos=left_target, right_pos=right_target)
++            if _mp_fixes.on("X16-plus-robot-physical"):
++                physical = _mp_robot_init.prepare(self, requested, [left_target, right_target])
++                _mp_plus.note(_mp_robot_init.SWITCH, **physical)
+             _mp_plus.note("X12-plus-robot-gripper-fix", left_target=left_target, right_target=right_target,
+                           after={"left_gripper": float(self.robot.get_left_gripper_val()),
+                                  "right_gripper": float(self.robot.get_right_gripper_val()),
+@@ -206,7 +224,9 @@ class Base_Task(gym.Env):
+                                               "right_gripper": self.robot.get_right_gripper_val(),
+                                               "left_arm_real": self.robot.get_left_arm_real_jointState()[:-1],
+                                               "right_arm_real": self.robot.get_right_arm_real_jointState()[:-1]})
+-        self.load_actors()
++        if not (_mp_fixes.on("X16-plus-robot-physical") and _mp_fixes.on("X04-plus-robot-init")
++                and _mp_fixes.on("X12-plus-robot-gripper-fix") and self.task_name == "adjust_bottle"):
++            self.load_actors()
+ 
+         if _mp_fixes.on("X06-plus-layout"):
+             from . import _mp_plus
+@@ -282,6 +302,13 @@ class Base_Task(gym.Env):
+             self.get_cluttered_table()
+ 
+         is_stable, unstable_list = self.check_stable()
++        if (_mp_fixes.on("X16-plus-robot-physical") and _mp_fixes.on("X04-plus-robot-init")
++                and _mp_fixes.on("X12-plus-robot-gripper-fix")):
++            settled = _mp_robot_init.snapshot(self.robot, self.scene)
++            _mp_plus.note(_mp_robot_init.SWITCH, settled=settled)
++            _mp_robot_init.check(settled, physical["applied"], requested)
++            if settled["target"] != physical["ready"]["target"]:
++                raise RuntimeError("Robot targets changed during object setup")
+         if not is_stable:
+             raise UnStableError(
+                 f'Objects is unstable in seed({kwags.get("seed", 0)}), unstable objects: {", ".join(unstable_list)}')
+@@ -314,7 +341,8 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix",
++                            "X16-plus-robot-physical"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -1025,7 +1053,8 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix",
++                            "X16-plus-robot-physical"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 27a5c44078d10aa05f060c3a48634d0e6e117903..536b92403e4e3ef6881dce72601bf7ca27851ccc 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -103,6 +103,7 @@ KNOWN: dict[str, str] = {
+     "X13-plus-background-ground-fix": "Modifier of X05-plus-background (no effect while X05 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, which gives scene.add_ground a coloured render_material): Plus adds a second static box named ground whose top face is at z = 0, coplanar with the ground plane of setup_scene. With X13 on no box is added; the scene's own ground (the entity named ground that scene.add_ground built) gets the floor colour X05 draws, as its render material's base colour (the same draw and stream as the box colour of X05 alone).",
+     "X14-plus-language-templated": "Language perturbation with templates, after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f; replaces X07-plus-language, both on raises): Base_Task.set_instruction replaces the instruction it is given by one of the task's 50 templated instructions (the plus list of description/task_instruction_plus_templated/<task>.json, a replaceable data pool described by its _pool.json; bundled: version selfbuilt-610d43f-raw, byte copies of the self-built files), which keep RoboTwin's placeholders. The templates whose placeholders match the episode's scene info are kept by RoboTwin's filter_instructions rule (re-implemented without its shuffle, file order kept), one is chosen and filled with RoboTwin's replace_placeholders (description/utils/generate_episode_instructions.py, given a derived rng); the scene info is self.info['info'] when set_instruction runs, else the one play_once left from the previous episode of the same task and seed (the expert check), else empty for tasks whose RoboTwin templates have no placeholders. Without scene info, or when no template can be filled, the instruction is kept. Draws come from streams derived from (task, seed) in envs/_mp_plus.py.",
+     "X15-plus-background-wall-tint-fix": "Modifier of X05-plus-background (no effect while X05 is off), our own: Plus passes the B1 wall colour (each channel times uniform [0.4, 1.8], not clipped) to create_box, which ignores the colour when the wall has a texture (create_entity_box builds the textured material with base colour 1), so in the about 98 % of episodes with a wall texture the tint is invisible. With X15 on and a wall texture, the wall colour X05 drew becomes the base colour of the wall's textured render material, which multiplies the texture (as create_table does with the B2 colour_tint); without a wall texture nothing changes (the colour is already visible). No draw of its own.",
++    "X16-plus-robot-physical": "Modifier of X04 and X12 for ALOHA-AgileX. Check physical joint and finger positions, correct folded elbow contact before loading objects, and retain gripper targets through task setup.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -165,7 +166,7 @@ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-rob
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix", "X14-plus-language-templated",
+-            "X15-plus-background-wall-tint-fix")
++            "X15-plus-background-wall-tint-fix", "X16-plus-robot-physical")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 1910f20f0633cc7b53ca5af643308f91b3a88fd7..cfb1465cfe3d030b9e24698186765b90b7f8cfec 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -172,6 +172,12 @@ PARAMS: dict[str, dict] = {
+         "wall": "with a wall texture, the base colour of the wall's textured render material is X05's wall colour "
+                 "(not clipped), multiplying the texture; without one, unchanged",
+     },
++    "X16-plus-robot-physical": {
++        "source": "this project (physical admission of the X04 and X12 initial state)",
++        "requires": ("X04-plus-robot-init", "X12-plus-robot-gripper-fix"),
++        "arm_tolerance_rad": 0.01,
++        "finger_tolerance_m": 0.001,
++    },
+     "X14-plus-language-templated": {
+         "source": "self-built Plus, MrZoyo/FastWAM feature/robotwin-plus@610d43f: description/task_instruction_plus/"
+                   "<task>.json (key plus) and description/utils/generate_episode_instructions.py (use_plus)",
+@@ -260,6 +266,9 @@ class Episode:
+             self.record["X13-plus-background-ground-fix"] = {"active": self.on("X05-plus-background")}
+         if self.on("X15-plus-background-wall-tint-fix"):
+             self.record["X15-plus-background-wall-tint-fix"] = {"active": self.on("X05-plus-background")}
++        if self.on("X16-plus-robot-physical"):
++            active = all(self.on(key) for key in PARAMS["X16-plus-robot-physical"]["requires"])
++            self.record["X16-plus-robot-physical"] = {"active": active}
+         # X14: the scene info carried from the previous episode of the same task and seed, if any
+         self.carried_scene_info = None
+         # X11: (render material, its specular before the episode changed it), restored by finish()
+diff --git a/envs/_mp_robot_init.py b/envs/_mp_robot_init.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..30a5102b3009d6c67083b1e90efb2e90e86dbd8e
+--- /dev/null
++++ b/envs/_mp_robot_init.py
+@@ -0,0 +1,129 @@
++"""X16. Check the ALOHA-AgileX start before admitting an episode to the policy."""
++
++import numpy as np
++
++
++SIDES = ("left", "right")
++PREFIX = {"left": "fl", "right": "fr"}
++SWITCH = "X16-plus-robot-physical"
++
++
++def opening(requested, scale, limits):
++    """0..1 describes usable finger travel, not the controller's preload range."""
++    lo, hi = scale
++    lower = max(lo, *(a for a, _ in limits))
++    upper = min(hi, *(b for _, b in limits))
++    if (np.shape(limits) != (2, 2) or not np.isfinite(limits).all() or
++            not np.isfinite(scale).all() or lower >= upper or not 0 <= requested <= 1):
++        raise ValueError("Invalid gripper travel")
++    return float((lower + requested * (upper - lower) - lo) / (hi - lo))
++
++
++def _fingers(robot, side):
++    joints = getattr(robot, side + "_gripper")
++    if len(joints) != 2 or any((mult, offset) != (1., 0.) for _, mult, offset in joints):
++        raise ValueError("Expected two parallel fingers with identical commands")
++    return [joint for joint, _, _ in joints]
++
++
++def commands(robot, requested):
++    if not robot.is_dual_arm or len(requested) != 2:
++        raise ValueError("X16 requires the dual-arm ALOHA-AgileX configuration")
++    result = []
++    for side, fraction in zip(SIDES, requested):
++        names = [PREFIX[side] + "_joint" + str(i) for i in range(1, 7)]
++        if (list(getattr(robot, side + "_arm_joints_name")) != names or
++                list(getattr(robot, side + "_gripper_scale")) != [-0.01, 0.045]):
++            raise ValueError("Unexpected ALOHA-AgileX joint layout or scale")
++        fingers = _fingers(robot, side)
++        limits = [np.asarray(j.get_limits()).reshape(2) for j in fingers]
++        result.append(opening(fraction, getattr(robot, side + "_gripper_scale"), limits))
++    # init_joints caches command zero, which would drive the first interpolation
++    # sample past the physical stop. Start from the actual reset drive instead.
++    robot.left_gripper_val, robot.right_gripper_val = robot.get_normal_real_gripper_val()
++    return result
++
++
++def snapshot(robot, scene):
++    contacts, near = [], []
++    for contact in scene.get_contacts():
++        pair = sorted(body.entity.name for body in contact.bodies)
++        if not any(name.startswith(("fl_link", "fr_link")) for name in pair):
++            continue
++        impulses = [float(np.linalg.norm(p.impulse)) for p in contact.points]
++        gaps = [float(p.separation) for p in contact.points]
++        if not np.isfinite(impulses + gaps).all():
++            raise ValueError("Nonfinite contact impulse or separation")
++        # PhysX reports nearby surfaces too. Reserve half a millimetre at
++        # the known folded stops so a pair cannot engage during settling.
++        if min(gaps, default=1.) <= 0.0005:
++            near.append(pair)
++        if max(impulses, default=0.) > 1e-6:
++            contacts.append(pair)
++    target, real, fingers, drives = [], [], [], []
++    for side in SIDES:
++        entity = getattr(robot, side + "_entity")
++        active, q = entity.get_active_joints(), entity.get_qpos()
++        joints = _fingers(robot, side)
++        values = [float(q[active.index(j)]) for j in joints]
++        fingers.extend(values)
++        drives.extend(float(j.get_drive_target()[0]) for j in joints)
++        lo, hi = getattr(robot, side + "_gripper_scale")
++        target.extend(getattr(robot, "get_" + side + "_arm_jointState")())
++        real.extend(getattr(robot, "get_" + side + "_arm_real_jointState")()[:-1])
++        real.append((sum(values) / 2 - lo) / (hi - lo))
++    if len(target) != 14 or len(real) != 14 or not np.isfinite(target + real + fingers + drives).all():
++        raise ValueError("Invalid dual-arm state")
++    return dict(target=target, real=real, fingers=fingers, drives=drives, contacts=sorted(contacts), near=sorted(near))
++
++
++def corrections(raw):
++    """In this folded embodiment, negative joint 3 can drive link 4/5 into link 2."""
++    return [side for side, prefix in PREFIX.items()
++            if any([prefix + "_link2", prefix + "_link" + i] in raw["contacts"] + raw["near"] for i in ("4", "5"))]
++
++
++def shoulders(raw):
++    # On a folded ALOHA-AgileX the pedestal can touch link 2 late,
++    # after the first snapshot. Apply a one-sided joint 2 guard as well.
++    return [side for side, q in zip(SIDES, raw["target"][1::7]) if q < -0.19]
++
++
++
++def prepare(env, requested, applied):
++    """Perform one deterministic correction before the task stability check. Never redraw."""
++    # Wait until even the full-open fingers have reached their drive targets.
++    for _ in range(500):
++        env.scene.step()
++    raw = snapshot(env.robot, env.scene)
++    changed, base = corrections(raw), shoulders(raw)
++    for side in SIDES:
++        if side not in changed and side not in base:
++            continue
++        q = raw["target"][0:6] if side == "left" else raw["target"][7:13]
++        if side in base:
++            # At the negative end of the X04 range, link 2 can meet the pedestal.
++            q[1] = max(q[1], -0.19)
++        if side in changed:
++            # Reflect the folded elbow, retaining amplitude except at the stop.
++            q[2] = max(abs(q[2]), 0.05)
++        env.robot.set_arm_joints(q, [0.] * 6, side)
++    ready = raw
++    if changed or base:
++        for _ in range(500):
++            env.scene.step()
++        ready = snapshot(env.robot, env.scene)
++    check(ready, applied, requested)
++    return dict(raw=raw, ready=ready, corrected=changed, shoulders=base, requested=requested, applied=applied)
++
++
++def check(state, applied, requested):
++    """Fail closed on a protocol mismatch. Do not count bad starts as policy failures."""
++    q = np.reshape(state["target"], (2, 7))
++    real = np.reshape(state["real"], (2, 7))
++    expected = np.repeat(np.array(requested) * 0.045, 2)
++    if (state["contacts"] or np.max(np.abs(q[:, :6] - real[:, :6])) > 0.01 or
++            not np.allclose(q[:, 6], applied, atol=1e-6, rtol=0) or
++            not np.allclose(state["drives"], expected, atol=1e-6, rtol=0) or
++            not np.allclose(state["fingers"], expected, atol=0.001, rtol=0)):
++        raise RuntimeError(f"Invalid X16 start: {state}")
+diff --git a/envs/pick_dual_bottles.py b/envs/pick_dual_bottles.py
+index f1b7428b61ee2387dd41d85bbaffaffc5d820d9a..b17bbf5e4b3564c32ea842f0ab61a94f490074f6 100644
+--- a/envs/pick_dual_bottles.py
++++ b/envs/pick_dual_bottles.py
+@@ -1,4 +1,5 @@
+ from ._base_task import Base_Task
++from . import _mp_fixes
+ from .utils import *
+ import sapien
+ from copy import deepcopy
+@@ -37,7 +38,12 @@ class pick_dual_bottles(Base_Task):
+         render_freq = self.render_freq
+         self.render_freq = 0
+         for _ in range(4):
+-            self.together_open_gripper(save_freq=None)
++            if (_mp_fixes.on("X16-plus-robot-physical") and _mp_fixes.on("X04-plus-robot-init")
++                    and _mp_fixes.on("X12-plus-robot-gripper-fix")):
++                self.together_open_gripper(save_freq=None, left_pos=self.robot.get_left_gripper_val(),
++                                           right_pos=self.robot.get_right_gripper_val())
++            else:
++                self.together_open_gripper(save_freq=None)
+         self.render_freq = render_freq
+ 
+         self.add_prohibit_area(self.bottle1, padding=0.1)

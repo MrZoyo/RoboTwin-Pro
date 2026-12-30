@@ -1,0 +1,76 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] E01-scan-object-box-offset: box target 5 cm out, task-scoped
+
+The scan_object scripted expert places the box with one hand at a fixed
+target near the table centre (x -0.03 or +0.03) and then brings the
+scanner to it with the other hand. For many seeds the scanner arm then
+folds so far that its own links collide (link4/link6, link3/link5,
+base_link/link2); the planner reports success and the arm stops short of
+the planned pose. With the switch on, load_actors moves both box targets
+5 cm towards the box hand's own side (x -0.08 or +0.08). Acts only in
+the task listed in _mp_fixes.TASK_SCOPE: scan_object.
+
+Expert-script change. No random draw, actor or initial pose changes, and
+only play_once reads these targets (check_success does not), so the
+scene, the success check and policy rollouts in evaluation are
+unchanged. The expert's actions change, so the seeds that pass the
+expert check (which picks the evaluated seeds and the collected seeds)
+and the collected data change. Other tasks are unchanged. Not reported
+upstream.
+
+Fix-Id: E01-scan-object-box-offset
+---
+ envs/_mp_fixes.py   | 3 +++
+ envs/scan_object.py | 5 +++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index ba325562491af8523726b31fb4ff15d9ed135625..d0f44666d9782ceb09f413fe4b8c7806d933689e 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -75,6 +75,7 @@ KNOWN: dict[str, str] = {
+     "S01-pr537-settle-damping": "Port of RoboTwin PR #537 (closed without merge, head f4581ab6): angular damping 5.0 on every dynamic body while objects settle and are checked in check_stable, then restored. Physics change; acts only in the TASK_SCOPE tasks dump_bin_bigbin, shake_bottle, shake_bottle_horizontally and pick_diverse_bottles.",
+     "U10-pr534-gripper-friction": "Port of RoboTwin PR #534 (closed without merge, head 845ae6d1): the collision shapes of the gripper finger links get a material with static and dynamic friction 1.0 (restitution 0). Physics change; acts only in the TASK_SCOPE task place_bread_skillet.",
+     "S03-dump-bin-ball-inertia": "dump_bin_bigbin garbage balls get the inertia of a solid 8 mm sphere of their 0.1 g mass (2.56e-9 instead of 1.0e-6 kg m^2). Physics change: the settled scene, expert runs and policy rollouts in evaluation change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
++    "E01-scan-object-box-offset": "scan_object scripted expert: the box hand's target is 5 cm further towards its own side (x -0.08 / +0.08 instead of -0.03 / +0.03). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task scan_object (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -82,10 +83,12 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "S01-pr537-settle-damping": ("dump_bin_bigbin", "shake_bottle", "shake_bottle_horizontally", "pick_diverse_bottles"),
+     "U10-pr534-gripper-friction": ("place_bread_skillet",),
+     "S03-dump-bin-ball-inertia": ("dump_bin_bigbin",),
++    "E01-scan-object-box-offset": ("scan_object",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+ GARBAGE_BALL_RADIUS = 0.008  # S03: radius of the dump_bin_bigbin garbage balls (create_sphere in load_actors)
++SCAN_BOX_TARGET_SHIFT = 0.05  # E01: metres, scan_object box target towards the box hand's own side
+ 
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"
+diff --git a/envs/scan_object.py b/envs/scan_object.py
+index 005d6aa519abf41dbb1ec5f2f1392275121704ca..95cac1b2e1fd61f18ab94c814288df28f7bb0d8c 100644
+--- a/envs/scan_object.py
++++ b/envs/scan_object.py
+@@ -1,6 +1,7 @@
+ from ._base_task import Base_Task
+ from .utils import *
+ from ._GLOBAL_CONFIGS import *
++from . import _mp_fixes
+ 
+ 
+ class scan_object(Base_Task):
+@@ -53,6 +54,10 @@ class scan_object(Base_Task):
+         self.prohibited_area.append(target_posi)
+         self.left_object_target_pose = [-0.03, -0.02, 0.95, 0.707, 0, -0.707, 0]
+         self.right_object_target_pose = [0.03, -0.02, 0.95, 0.707, 0, 0.707, 0]
++        if _mp_fixes.on("E01-scan-object-box-offset") and _mp_fixes.in_scope("E01-scan-object-box-offset", self.task_name):
++            # The box hand stops further towards its own side, so that the scanner arm does not fold into itself.
++            self.left_object_target_pose[0] -= _mp_fixes.SCAN_BOX_TARGET_SHIFT
++            self.right_object_target_pose[0] += _mp_fixes.SCAN_BOX_TARGET_SHIFT
+ 
+     def play_once(self):
+         scanner_arm_tag = ArmTag("left" if self.scanner.get_pose().p[0] < 0 else "right")

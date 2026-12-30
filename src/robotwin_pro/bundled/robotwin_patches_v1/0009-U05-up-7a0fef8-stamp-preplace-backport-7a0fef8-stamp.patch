@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U05-up-7a0fef8-stamp-preplace: backport 7a0fef8 stamp_seal
+ pre-place
+
+Backport of upstream 7a0fef8 behind a switch. stamp_seal places the seal
+with pre_dis 0.03 instead of 0.1, so the pre-place pose is reachable for
+targets far from the robot.
+
+With the switch on, envs/stamp_seal.py folds to the upstream 7a0fef8
+version.
+
+Upstream: 7a0fef8ba674d6e01dd2bc0a2a2bedb2b8736e64
+Fix-Id: U05-up-7a0fef8-stamp-preplace
+---
+ envs/_mp_fixes.py  | 1 +
+ envs/stamp_seal.py | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 95d6af334049f16350738cec9ebd51ad0643bbe8..f1577cf517b23a63a5a49a4fa017981424512eb5 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -48,6 +48,7 @@ KNOWN: dict[str, str] = {
+     "U02-up-157059c-hanging-mug-retreat": "Backport 157059c: hanging_mug backs the mug 3 cm off the hook, then lifts 10 cm.",
+     "U03-up-dd4d62b-cabinet-reach": "Backport dd4d62b: put_object_cabinet pulls the drawer 5 times and places with pre_dis 0.10, dis 0.07.",
+     "U04-up-0381302-microwave-arc": "Backport 0381302: open_microwave swings the gripper about the door hinge and re-grasps at most twice.",
++    "U05-up-7a0fef8-stamp-preplace": "Backport 7a0fef8: stamp_seal places the seal with pre_dis 0.03 instead of 0.1.",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+diff --git a/envs/stamp_seal.py b/envs/stamp_seal.py
+index 4dc7ae6ad2ee9fe98293b4f019e3c3be46db0c51..20aace0690b478ffc8f6ab17e5b960c077adc7e3 100644
+--- a/envs/stamp_seal.py
++++ b/envs/stamp_seal.py
+@@ -3,6 +3,7 @@ from .utils import *
+ import sapien
+ import math
+ from ._GLOBAL_CONFIGS import *
++from . import _mp_fixes
+ from copy import deepcopy
+ import time
+ import numpy as np
+@@ -116,7 +117,7 @@ class stamp_seal(Base_Task):
+                 self.seal,
+                 arm_tag=arm_tag,
+                 target_pose=self.target.get_pose(),
+-                pre_dis=0.1,
++                pre_dis=0.03 if _mp_fixes.on("U05-up-7a0fef8-stamp-preplace") else 0.1,
+                 constrain="auto",
+             ))
+ 

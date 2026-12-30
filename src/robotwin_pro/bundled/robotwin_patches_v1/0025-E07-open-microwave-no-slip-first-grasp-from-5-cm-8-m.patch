@@ -1,0 +1,164 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] E07-open-microwave-no-slip: first grasp from 5 cm, 8 mm
+ towards the hinge
+
+In open_microwave, with U04-up-0381302-microwave-arc on, the scripted
+expert opens the gripper to 0.4, grasps the door handle at contact
+point 0 from a pre-grasp distance of 0.08 and swings the hand about
+the door hinge in 0.15 rad steps, re-grasping at most twice when the
+door stops following. With corrected.v6 it succeeds on 49 of the 50
+evaluation seeds of the open_microwave list of v3list50, but on 9 of
+them the handle slips out of the fingers during the first swing and
+12 need a re-grasp; on seeds 0-99, 97 of 100 succeed, 19 slip on the
+first swing and 22 re-grasp. Demonstrations collected this way carry
+these slips and re-grasps.
+
+Measured (2026-12-14, NVIDIA, scripted expert, 24-patch tree
+3cc1c691 with corrected.v6, a per-step recorder of each grasp action):
+- with the door closed the first grasp misses on 044_microwave
+  variant 0: the chosen grasp orientation is turned by about 34
+  degrees from the nominal one, the approach ends 22-24 mm short of
+  its target and the outer finger lands on link_3 (the part next to
+  the door's free edge), not on the door; on variant 1 the approach
+  ends about 15 mm short (finger on link_1, wrist camera on the door)
+- the handle is then held by one finger; on the first swing the door
+  lags the hand (about 0.08 rad for a 0.15 rad step) and the handle
+  slides out along the finger faces (the fingers close along the
+  door's radius, the pull is tangential); variant 0 has 8 of the 9
+  slips on the evaluation seeds and 18 of 19 on seeds 0-99
+- every re-grasp, made with the door 0.1-1.0 rad open, uses the
+  nominal orientation, puts both fingers on the door, and the door
+  then follows the hand at 0.14-0.15 rad per step without slipping
+Read from the code, not tested on its own: choose_best_pose keeps the
+first rotation candidate that plans, and with the door closed the
+nominal orientation does not plan. Not established: why the pre-grasp
+distance matters as well (8 mm towards the hinge from 0.08: 48 of 50,
+2 slips, 4 re-grasps; 0.05 without the shift: 50 of 50 with 3 slips).
+
+Fix. With U04 and this switch on, and only in the TASK_SCOPE task
+open_microwave, the first grasp is grasp_actor on contact point 0
+moved by MICROWAVE_FIRST_GRASP_SHIFT = 8 mm along the point's own z
+axis (the finger closing axis) towards the hinge, from a pre-grasp
+distance of MICROWAVE_FIRST_GRASP_PRE = 0.05. The new method
+e07_first_grasp hands grasp_actor a proxy of the microwave whose
+contact point 0 is moved; everything else is the microwave's. The
+swing, the slip test and the re-grasps are U04's, unchanged. The
+method is defined only when both switches are on and the call site
+is inside U04's branch, so with U04 off this switch has no effect.
+
+The shift was picked on the 50 evaluation seeds from about twenty
+in-memory variants (the swing step, following the door angle, a
+deeper grasp, a wider gripper, other pre-grasp distances, shifts of
+5, 8, 10 and 15 mm towards the hinge and 8 mm away from it); 5, 8 and
+10 mm gave the same 50 of 50 without slips or re-grasps there. Seeds
+0-199 were not used in picking it.
+
+Measured on the cluster on 2026-12-14 (NVIDIA, scripted expert, eval
+setup, render off), this switch off (corrected.v6) against on
+(corrected.v6 plus E07), seed by seed; success / first-swing slip /
+re-grasp:
+- the 50 evaluation seeds of v3list50 (used in picking): 49 -> 50,
+  9 -> 0, 12 -> 0
+- seeds 0-99: 97 -> 100, 19 -> 1, 22 -> 1
+- seeds 100-199 (in memory on the 24-patch tree): 97 -> 99, 21 -> 2,
+  26 -> 2; seed 100 is the only seed worse (success -> failure)
+The first two sets ran on a candidate tree of the 24 patches plus
+this change (mwfix-20261214-pca356caf, tree ca356caf); with the
+switch off it gave every seed the same as the 24-patch tree in the
+compared items. The remaining slips (seeds 67, 100 and 131) are all
+on variant 0 with the door at about 0.24-0.31 rad; not investigated.
+In control steps the expert's actions are about 5-7 percent shorter.
+
+Expert-script change. The scene and check_success are unchanged, so
+policy rollouts in evaluation are unchanged. The expert's actions
+change, so the seed list and the demonstrations of open_microwave
+must be made again with the switch on. Other tasks are unchanged. Not
+reported upstream.
+
+Fix-Id: E07-open-microwave-no-slip
+---
+ envs/_mp_fixes.py      |  6 ++++++
+ envs/open_microwave.py | 31 ++++++++++++++++++++++++++++++-
+ 2 files changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 3874d45f56770d66900ddc4fd67cf30267de1439..694d8d5006953bff8456435680ecb1b172e3bdb6 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -82,6 +82,7 @@ KNOWN: dict[str, str] = {
+     "E05-place-shoe-shoe2-grasp": "place_shoe scripted expert: for 041_shoe variant 2 the shoe gets one contact point per arm (SHOE2_GRASP: left = the asset's point 1, right = the asset's point 0, both moved 1.65 cm towards the heel, where both side faces are near-parallel), because squeezing it at the asset's points often tips it 11-16 deg in the gripper (one side face leans in by about 15 deg) and the place pose is then out of reach (cuRobo IK_FAIL). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 2 and is not changed; not reported upstream).",
+     "A07-cup7-scale": "021_cup variant 7 is loaded at scale 0.04 instead of 0.08 (the scale of variant 6, whose mesh is nearly the same size), i.e. 5.4 cm wide and 6.4 cm high instead of 10.8 by 12.7 cm (visual mesh bounds), with the grasp, functional and target points of A06's layout for that size. Scene change: this mug's size changes wherever variant 7 is drawn (only place_container_plate draws it), so expert runs and policy rollouts in evaluation change for those seeds; the success check is unchanged (not reported upstream).",
+     "E06-place-shoe-shoe4-grasp": "place_shoe scripted expert: for 041_shoe variant 4 the shoe gets one contact point per arm (SHOE4_GRASP), because squeezing it at the asset's points tips it about 12 deg in the gripper (one side face leans in by about 17 deg at the grasp height) and the place pose is then out of reach (cuRobo IK_FAIL): left = the asset's point 1 moved 1.65 cm towards the heel; right = the asset's point 0 moved 3.5 cm towards the heel, 0.4 cm lower and 0.36 cm to -x, where the two side faces are parallel (measured on the collision mesh) and the point is midway between them. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 4 and is not changed; not reported upstream).",
++    "E07-open-microwave-no-slip": "open_microwave scripted expert, only together with U04-up-0381302-microwave-arc (no effect while U04 is off): the first grasp of the door handle comes from 5 cm (pre_grasp_dis 0.05 instead of 0.08) and aims MICROWAVE_FIRST_GRASP_SHIFT = 8 mm off contact point 0 along its z axis, towards the door hinge. With U04 alone the closed door leaves no room for the outer finger: on 044_microwave 0 it lands on the neighbouring link (link_3) and the hand stops about 2 cm short, so the handle slips out while the door is swung (9 of the 50 evaluation seeds slipped on the first swing and were re-grasped). The swing about the hinge, the slip test and the re-grasps are U04's. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task open_microwave (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -94,6 +95,7 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "A05-kitchenpot1-contact-tilt": ("lift_pot",),
+     "E05-place-shoe-shoe2-grasp": ("place_shoe",),
+     "E06-place-shoe-shoe4-grasp": ("place_shoe",),
++    "E07-open-microwave-no-slip": ("open_microwave",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+@@ -121,6 +123,10 @@ def shoe2_grasp_config(config, arm):
+ # E06: arm -> (index of the asset's contact point of 041_shoe 4 to keep, new local x, y, z of its translation; None keeps
+ # the asset's value); unscaled model units (scale 0.11)
+ SHOE4_GRASP = {"left": (1, None, None, -0.15), "right": (0, -0.033, 0.425, -0.315)}
++# E07: open_microwave first grasp: pre-grasp distance (m) and the offset of the aimed point from contact point 0 (m, in
++# contact point 0's frame; its z axis is the finger closing axis, pointing from the hinge side to the door's free edge)
++MICROWAVE_FIRST_GRASP_PRE = 0.05
++MICROWAVE_FIRST_GRASP_SHIFT = (0.0, 0.0, -0.008)
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/open_microwave.py b/envs/open_microwave.py
+index 37d96a2a86bde4f2c68406f9a45abc2101ff1f79..12c81a573747236f122c43949939969f6c001381 100644
+--- a/envs/open_microwave.py
++++ b/envs/open_microwave.py
+@@ -40,13 +40,42 @@ class open_microwave(Base_Task):
+             q = t3d.quaternions.mat2quat(rot @ t3d.quaternions.quat2mat(ee_pose[3:]))
+             return p.tolist() + q.tolist()
+ 
++    if _mp_fixes.on("U04-up-0381302-microwave-arc") and _mp_fixes.on("E07-open-microwave-no-slip"):
++
++        def e07_first_grasp(self, arm_tag):
++            """grasp_actor on contact point 0 moved by MICROWAVE_FIRST_GRASP_SHIFT (its own frame), from MICROWAVE_FIRST_GRASP_PRE."""
++            microwave, shift = self.microwave, np.asarray(_mp_fixes.MICROWAVE_FIRST_GRASP_SHIFT, dtype=np.float64)
++
++            class ShiftedContact:
++                """The microwave as grasp_actor sees it, with contact point 0 moved; everything else is the microwave's."""
++
++                def __getattr__(self, name):
++                    return getattr(microwave, name)
++
++                def get_contact_point(self, idx, ret="list"):
++                    if idx != 0:
++                        return microwave.get_contact_point(idx, ret)
++                    M = np.array(microwave.get_contact_point(0, "matrix"), dtype=np.float64)
++                    M[:3, 3] = M[:3, 3] + M[:3, :3] @ shift
++                    if ret == "matrix":
++                        return M
++                    pq = M[:3, 3].tolist() + t3d.quaternions.mat2quat(M[:3, :3]).tolist()
++                    return pq if ret == "list" else sapien.Pose(pq[:3], pq[3:])
++
++            return self.grasp_actor(ShiftedContact(), arm_tag=arm_tag, pre_grasp_dis=_mp_fixes.MICROWAVE_FIRST_GRASP_PRE,
++                                    contact_point_id=0)
++
+     def play_once(self):
+         arm_tag = ArmTag("left")
+ 
+         if _mp_fixes.on("U04-up-0381302-microwave-arc"):
+             # Grasp the door handle with pre-grasp displacement; a fully open gripper hits the door and the body
+             self.move(self.open_gripper(arm_tag=arm_tag, pos=0.4))
+-            self.move(self.grasp_actor(self.microwave, arm_tag=arm_tag, pre_grasp_dis=0.08, contact_point_id=0))
++            if _mp_fixes.on("E07-open-microwave-no-slip") and _mp_fixes.in_scope("E07-open-microwave-no-slip", self.task_name):
++                # From 5 cm, 8 mm towards the hinge: the outer finger then clears the link next to the closed door
++                self.move(self.e07_first_grasp(arm_tag))
++            else:
++                self.move(self.grasp_actor(self.microwave, arm_tag=arm_tag, pre_grasp_dis=0.08, contact_point_id=0))
+ 
+             # Swing the gripper about the hinge so the door follows it
+             regrasps = 0

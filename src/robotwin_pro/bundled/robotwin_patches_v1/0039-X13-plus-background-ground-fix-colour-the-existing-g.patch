@@ -1,0 +1,176 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X13-plus-background-ground-fix: colour the existing ground
+
+Modifier of X05-plus-background; it has no effect while X05 is off.
+Taken from the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus @
+610d43f), which builds the ground of setup_scene with a coloured
+render material. RoboTwin 2.0-Plus instead adds a second static box
+named ground, half height 0.01 at z = -0.01, so its top face lies at
+z = 0 in the plane of the ground that setup_scene already added; two
+coplanar surfaces can flicker against each other.
+
+With X13 on, X05 draws the floor colour exactly as before (same stream,
+same place in the order of draws) but adds no box: the entity named
+ground that scene.add_ground built gets that colour as the base colour
+of its render material. In the SAPIEN 3.0.0b1 sources add_ground gives
+the plane a new white RenderMaterial, so this equals building it with
+render_material=RenderMaterial(base_color=(*colour, 1)) as the
+self-built Plus does; that the renderer picks up the change after the
+build is to be confirmed in the simulator. Without the box the scene
+has the same entities as the base scene. The X13 record has the colour
+before and after and the number of render shapes; X05's record keeps
+floor_color. X13 is added to the three X tests of envs/_base_task.py.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py L580-587
+Fix-Id: X13-plus-background-ground-fix
+---
+ envs/_base_task.py | 27 ++++++++++++++++-----------
+ envs/_mp_fixes.py  |  3 ++-
+ envs/_mp_plus.py   | 38 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 56 insertions(+), 12 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index ef30bd568834b5b90745cbac97e5aa47c052a0ab..48a1bc1088b69bf7add97a773cefcb443e02762f 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -87,7 +87,7 @@ class Base_Task(gym.Env):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+-                            "X12-plus-robot-gripper-fix"):
++                            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -308,7 +308,7 @@ class Base_Task(gym.Env):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+-                            "X12-plus-robot-gripper-fix"):
++                            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -596,14 +596,19 @@ class Base_Task(gym.Env):
+                 # ── RoboTwin 2.0-Plus B1: floor texture randomization ────────────────────
+                 if bg["floor_texture"]:
+                     floor_color = tuple(np.random.uniform(0.3, 1.0) for _ in range(3))
+-                    self.ground = create_box(
+-                        self.scene,
+-                        sapien.Pose(p=[0, 0, -0.01]),
+-                        half_size=[3, 3, 0.01],
+-                        color=floor_color,
+-                        name="ground",
+-                        is_static=True,
+-                    )
++                    if _mp_fixes.on("X13-plus-background-ground-fix"):
++                        # X13: colour the ground of setup_scene (scene.add_ground) instead of adding a box whose top
++                        # face is coplanar with it; same colour draw.
++                        self.ground = _mp_plus.tint_ground(self.scene.get_all_actors(), floor_color)
++                    else:
++                        self.ground = create_box(
++                            self.scene,
++                            sapien.Pose(p=[0, 0, -0.01]),
++                            half_size=[3, 3, 0.01],
++                            color=floor_color,
++                            name="ground",
++                            is_static=True,
++                        )
+             _mp_plus.note("X05-plus-background", texture_type=texture_type, texture_file_count=file_count,
+                           wall_texture=self.wall_texture, table_texture=self.table_texture,
+                           wall_color=[float(c) for c in wall_color],
+@@ -1006,7 +1011,7 @@ class Base_Task(gym.Env):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+-                            "X12-plus-robot-gripper-fix"):
++                            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 0ef0dc05211a4621972629ad5b7e320e0dd6143d..5c40206a95ac23f888e1f47eef5ded9b31204b33 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -100,6 +100,7 @@ KNOWN: dict[str, str] = {
+     "X10-plus-light-direction-fix": "Modifier of X02-plus-light (no effect while X02 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, rt_plus_perturb.sample_light_direction): the L2 direction of the directional light is (sin t cos p, sin t sin p, -cos t), travelling downwards like RoboTwin's default [0, 0.5, -1], instead of Plus's +cos t. Same draws (theta, phi) from the X02 stream; nothing else changes.",
+     "X11-plus-light-specular-fix": "Modifier of X02-plus-light (no effect while X02 is off), new: the L3 specular change of Plus runs in setup_scene before any actor exists and so changes no material. With X11 on the same L3 values (drawn by X02 as before) are applied when the scene is built (end of _init_task_env_: table, wall, ground, robot links, task objects, distractors), with Plus's per-material logic (set_specular, then set_shininess, AttributeError counted) on the distinct render materials of every entity's render body (SAPIEN 3: RenderBodyComponent.render_shapes, each shape's parts). The original specular values are restored when the episode ends (close_env or the next episode), since meshes loaded from files can share their materials across scenes (renderer cache).",
+     "X12-plus-robot-gripper-fix": "Modifier of X04-plus-robot-init (no effect while X04 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f): Plus sets the grippers to the drawn extreme 0.05 or 0.95 and then the base code's together_open_gripper() opens them again (0.05 is undone; 0.95 is left near closed while it is reported open). With X12 on X04 draws the same values but does not call set_gripper; each hand's drawn extreme is the target of that together_open_gripper() call instead (a hand without an extreme gets the default 1), so the episode starts at that opening. Physical change, as X04.",
++    "X13-plus-background-ground-fix": "Modifier of X05-plus-background (no effect while X05 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, which gives scene.add_ground a coloured render_material): Plus adds a second static box named ground whose top face is at z = 0, coplanar with the ground plane of setup_scene. With X13 on no box is added; the scene's own ground (the entity named ground that scene.add_ground built) gets the floor colour X05 draws, as its render material's base colour (the same draw and stream as the box colour of X05 alone).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -161,7 +162,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+-            "X12-plus-robot-gripper-fix")
++            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 62650d6048ee368990500130c72d7fe2bf6853de..8bc8f1aef4d09b13f409171a56b217c4b52ff771 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -155,6 +155,12 @@ PARAMS: dict[str, dict] = {
+         "gripper": "X04's draws per hand unchanged; no set_gripper; together_open_gripper(left_pos, right_pos) with "
+                    "the drawn extreme of each hand, 1 (the default) for a hand without one",
+     },
++    "X13-plus-background-ground-fix": {
++        "source": "self-built Plus, MrZoyo/FastWAM feature/robotwin-plus@610d43f (envs/_base_task.py setup_scene: "
++                  "scene.add_ground(..., render_material=RenderMaterial(base_color=...)))",
++        "requires": "X05-plus-background",
++        "floor": "no extra box; the base colour of the existing ground's render material is X05's floor colour",
++    },
+ }
+ 
+ _episode = None
+@@ -219,6 +225,8 @@ class Episode:
+             self.record["X11-plus-light-specular-fix"] = {"active": self.on("X02-plus-light")}
+         if self.on("X12-plus-robot-gripper-fix"):
+             self.record["X12-plus-robot-gripper-fix"] = {"active": self.on("X04-plus-robot-init")}
++        if self.on("X13-plus-background-ground-fix"):
++            self.record["X13-plus-background-ground-fix"] = {"active": self.on("X05-plus-background")}
+         # X11: (render material, its specular before the episode changed it), restored by finish()
+         self.restore_specular = []
+         if self.on("X01-plus-noise"):
+@@ -569,6 +577,36 @@ def _restore_specular(episode):
+     episode.record.setdefault("X11-plus-light-specular-fix", {})["materials_restored"] = restored
+ 
+ 
++# ---------------------------------------------------------------------------
++# X13: the floor colour of X05 on the scene's own ground
++
++
++def tint_ground(actors, color):
++    """X13 (with X05): give the entity named ground (scene.add_ground in setup_scene) the colour `color`.
++
++    SAPIEN 3: add_ground builds one static entity named ground with one plane render shape whose material is a
++    new RenderMaterial (base colour white); setting its base colour equals building the ground with
++    render_material=RenderMaterial(base_color=(*color, 1)), as the self-built Plus does. Returns the entity.
++    """
++    grounds = [actor for actor in actors if actor.get_name() == "ground"]
++    if len(grounds) != 1:
++        raise RuntimeError(f"X13-plus-background-ground-fix: expected one actor named ground, found {len(grounds)}")
++    ground = grounds[0]
++    shapes = [shape for component in ground.get_components() if hasattr(component, "render_shapes")
++              for shape in component.render_shapes]
++    if not shapes:
++        raise RuntimeError("X13-plus-background-ground-fix: the ground has no render shape")
++    rgba = [float(c) for c in color] + [1.0]
++    before = []
++    for shape in shapes:
++        material = shape.get_material()
++        before.append([float(c) for c in material.get_base_color()])
++        material.set_base_color(rgba)
++    note("X13-plus-background-ground-fix", floor="ground tinted, no box added", render_shapes=len(shapes),
++         base_color_before=before, base_color=rgba)
++    return ground
++
++
+ # ---------------------------------------------------------------------------
+ # X07: instruction from the task's RoboTwin 2.0-Plus pool
+ 

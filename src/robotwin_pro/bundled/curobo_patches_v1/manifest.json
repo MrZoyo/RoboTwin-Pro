@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "name": "curobo_patches_v1",
+ "upstream": {
+  "repository": "https://github.com/NVlabs/curobo",
+  "base_commit": "d64c4b005459db10c5dd867d8b30a87d5bda9bdb",
+  "version": "0.7.8",
+  "license": "NVIDIA License (research or evaluation use only); full text in LICENSE.curobo"
+ },
+ "identity_rule": "applied_tree is git rev-parse HEAD^{tree} after git am of the series on the base commit; commit hashes are informational",
+ "overlay": {
+  "marker": "MP_OVERLAY.json",
+  "env": "MP_CUROBO_OVERLAY",
+  "layout": "<overlay>/MP_OVERLAY.json, <overlay>/MP_BUILD.log, <overlay>/src/curobo/ (tracked files of the patched tree plus the compiled extensions in src/curobo/curobolib)",
+  "used_by": "RoboTwin patch set fix P02-curobo-reduction-fix: with the switch on, envs/_mp_fixes.py puts <overlay>/src first on sys.path after checking base_commit and applied_tree in the marker"
+ },
+ "verification": "Cluster, 2026-12-08, NVIDIA (GPU reported as NVIDIA L20Y, driver 550.127.08, torch 2.4.1+cu121, nvcc 12.8.93, gcc 13.3.0). A shell prototype of the build applied the patch with git am to tree 36e575a8 and built it with setup.py build_ext --inplace in 229 s. A direct test of the L-BFGS step kernel against a float64 reference gives one result per input and a relative error of at most 4.0e-7 for all 130 shared-buffer configurations (v_dim 6..256, history 6/15/27, with and without an unrelated launch in between). The installed build of the same commit gives 200 different results in 200 launches for v_dim 96, 160, 168, 192, 196 and 224 once another launch has run. native/curobo_overlay.py itself then built the overlay on the same cluster: tree 36e575a8 matched after git am, 250 s to compile, all 5 compiled modules loaded from the overlay, verify passed, and the source cuRobo checkout was unchanged afterwards. End to end through RoboTwin fix P02-curobo-reduction-fix (tree 6bb1c0eb): twin runs of the scripted expert gave bit-identical planner calls (121 and 150 calls in two tasks), and two runs of the 50-task regression with corrected.v4 gave 812 of 1000 each with per-seed outcome and failure reason identical for 1000 of 1000 seeds; a seed's plan still depends on the seeds run before it in the same process (see the RoboTwin fixes.v1.json). Not compiled or run anywhere else.",
+ "known_limits": [
+  "The static-array variants of the L-BFGS kernel (used only when the shared-buffer variant does not fit in shared memory) need more registers after the patch, so they accept fewer threads per block: history 27: 444 -> 384, history 15: 640 -> 512, history 7: 1023 -> 896 (sm_90 register counts 118 -> 148, 92 -> 104, 64 -> 66). The shared-buffer variants are unchanged at 40 registers. RoboTwin aloha-agilex uses v_dim 168 and 6, both on the shared-buffer variant.",
+  "Not reported upstream."
+ ],
+ "patches": [
+  {
+   "file": "0001-Make-the-block-reductions-of-the-L-BFGS-and-line-sea.patch",
+   "sha256": "0efa5b8ecc57802871d50cbc830bda41889db8d16912af10d89842ab44570b57",
+   "fix_ids": [
+    "P02-curobo-reduction-fix"
+   ],
+   "files": [
+    {
+     "path": "src/curobo/curobolib/cpp/lbfgs_step_kernel.cu",
+     "blob_before": "be1445038b2dee0200b8d744429bae1e6e5d178c",
+     "blob_after": "45081603bc4c34c0f64dadfcc3a335bb6ee165fd"
+    },
+    {
+     "path": "src/curobo/curobolib/cpp/line_search_kernel.cu",
+     "blob_before": "ab13d1a69580d3b55881b632023011d4dcd5b9aa",
+     "blob_after": "8e73a97904442e6b9721690baef44c1bd2259e94"
+    }
+   ]
+  }
+ ],
+ "series_sha256": "40b91c9a27eeed5d66f7f220113bb2561cb76d293a1cdeea300d3663dcaf86e8",
+ "applied_tree": "36e575a874d5ac0d12e030b36c10ed1e2b0cde30",
+ "applied_commit": "8d96004dc6c56bdb7f0048d68a673537d6808d60",
+ "license_file": "LICENSE.curobo",
+ "license_sha256": "797d1e69fe7fd1c502e87af12c5a0ed08a84c7a8a22af1c7a3589cbfadff4364",
+ "git_identity": {
+  "GIT_AUTHOR_NAME": "model-profiling",
+  "GIT_AUTHOR_EMAIL": "model-profiling@noreply.invalid",
+  "GIT_COMMITTER_NAME": "model-profiling",
+  "GIT_COMMITTER_EMAIL": "model-profiling@noreply.invalid",
+  "GIT_AUTHOR_DATE": "2026-12-08T00:00:00+00:00",
+  "GIT_COMMITTER_DATE": "2026-12-08T00:00:00+00:00"
+ }
+}

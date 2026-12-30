@@ -1,0 +1,658 @@
+{
+  "kind": "portable",
+  "label": "v3list50",
+  "schema": 1,
+  "source_manifest_sha256": "18d7c90f266aae49afc722832117dc78cf4af9424bed271931314a6c6b8af03f",
+  "tasks": {
+    "adjust_bottle": {
+      "list": "adjust_bottle/list.json",
+      "list_sha256": "fcd6a1c43ebfc1cbc099e1c0d06de76a088ccd1f66ff8cfbe11c0818aa26dd17",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "33f22511c19609d102e30c36a2e6ae584d3c302521a57f86a1a933968bd5344f",
+      "tried": 74
+    },
+    "beat_block_hammer": {
+      "list": "beat_block_hammer/list.json",
+      "list_sha256": "30dc5cfa5e3a9931210fbcbc944ba24c6e111be35840ecd180b3cb542622f9e2",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "76c51f4c1d4bfbc20f5ef631d80e2d16015f969d26d1a65579fd42f3926a8cad",
+      "tried": 70
+    },
+    "blocks_ranking_rgb": {
+      "list": "blocks_ranking_rgb/list.json",
+      "list_sha256": "9a372633d250e902cfedb58413c1be968bd2d116fc9dff3bc3d0a2840c2f2365",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "60d2be7dcddedea62d3287eea29fa63fcf1b0587f769290ebdd8a6afdeb048bd",
+      "tried": 50
+    },
+    "blocks_ranking_size": {
+      "list": "blocks_ranking_size/list.json",
+      "list_sha256": "709c24856e624cd8e025d720fbcac1de33f602e3200bcc010dd9a2c1422db9f7",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "d308facbcece192ebc27e7135ce5226d093889175c675a50a071ac079aaabd65",
+      "tried": 56
+    },
+    "click_alarmclock": {
+      "list": "click_alarmclock/list.json",
+      "list_sha256": "f343c5847b965a559b11056a5ed6f226ec657848e45e141d1bdd9a8a09b91177",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "6b5ba3725d6242367b9bf9f6199b520d2f138b07b826bf93524ff6279bfa4b99",
+      "tried": 58
+    },
+    "click_bell": {
+      "list": "click_bell/list.json",
+      "list_sha256": "bf37af4a6790d3e9578777739e7d1391e36ac2a37b82ff815b4faaabe01e0c2b",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "038c3b677ecae686d2063e73fa2a5fc78cf3e2302e653488a6524b82d8f8308f",
+      "tried": 50
+    },
+    "dump_bin_bigbin": {
+      "list": "dump_bin_bigbin/list.json",
+      "list_sha256": "342c964ab303ca25df3cfc924e9d108fdffe34a3f17706b6b46ca81bd2232124",
+      "screening": {
+        "fix_profile_sha256": "c030c9515ba334dd8dbdefc04dd9aba1d7b6597e9cb305812320afedbf21c1b0",
+        "robotwin_tree": "3cc1c6914dfdb7df755c0fda53e7ab6247d90c4f",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "69869d50ba05f8be98a367c41ed710214a590aee814da6b19cf92ffab5702162",
+      "tried": 53
+    },
+    "grab_roller": {
+      "list": "grab_roller/list.json",
+      "list_sha256": "bd8976dfe2d182aa757067aebd3c601ffb0a0c496d45d3ce470d9f305407eb93",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "da5df53c812539a56cb08a4c1027aae0a91b8e2098259dd623d74bc435ae9c4a",
+      "tried": 54
+    },
+    "handover_block": {
+      "list": "handover_block/list.json",
+      "list_sha256": "27e9c04a4279cd6ad90b134d4f4fb6703897af615d911123ee64e151a09f2346",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "f22681a849d6776503d114990ec13414f7031491df872b05deda600f41c35ecd",
+      "tried": 58
+    },
+    "handover_mic": {
+      "list": "handover_mic/list.json",
+      "list_sha256": "297c22e23078b19349bedee726a32bf92cccd16ab34b4ef8d9b3169f25ed85ca",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "5c46876f6a05c08e01d668150e8174d74cc43328c319c08fe880317c1f103281",
+      "tried": 68
+    },
+    "hanging_mug": {
+      "list": "hanging_mug/list.json",
+      "list_sha256": "5a8e87ecbd8ac962c0cbccbfdaec299011e99a1c86aa149d1688f876ce150adf",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "91dd5e849a0ad9deee334df256fa21a0c3b094b8864778c82190fc6e69240eb8",
+      "tried": 58
+    },
+    "lift_pot": {
+      "list": "lift_pot/list.json",
+      "list_sha256": "9f0b46f3df0b54f7d3561f81239fd10fd8cb54bcedf517aaabe75ef93b002a06",
+      "screening": {
+        "fix_profile_sha256": "c030c9515ba334dd8dbdefc04dd9aba1d7b6597e9cb305812320afedbf21c1b0",
+        "robotwin_tree": "3cc1c6914dfdb7df755c0fda53e7ab6247d90c4f",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "af6f2369f80c952eefa904480191123db61e5965f21691ff79c31e0983d6dced",
+      "tried": 61
+    },
+    "move_can_pot": {
+      "list": "move_can_pot/list.json",
+      "list_sha256": "0c6f7e69007ccde0429589083936553f863ff9d8144460c8a38850f99dd9e7bc",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "59bee87e4d9c81ca44a469af099fabb6c7f50f8c75df47ecbeb2e2343f1a329b",
+      "tried": 57
+    },
+    "move_pillbottle_pad": {
+      "list": "move_pillbottle_pad/list.json",
+      "list_sha256": "dae0f634683cc792a8006977a7aa2b3cb1d68ed3bc3a1568513e9dc7d79d43b1",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "7043257933c4af18952a7183d9dec31d80f077b464710cc53236e61b64ea360f",
+      "tried": 70
+    },
+    "move_playingcard_away": {
+      "list": "move_playingcard_away/list.json",
+      "list_sha256": "0946f1f17043e128a9709b2c6ed1ae82ad454105faece324f830899af028def4",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "ec66e38c5deed8e324d9bfb71679fb6d268c44dc8670582931b98ee6e6f784c5",
+      "tried": 50
+    },
+    "move_stapler_pad": {
+      "list": "move_stapler_pad/list.json",
+      "list_sha256": "48f55ee129e17cee07612676f9c1a89d8545a8843ab05ec96a3477d009677ecc",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "84a6949fb16e5a0f39c9ee9c9d277672ad95f4e673ebb0255e547f8182702a1c",
+      "tried": 51
+    },
+    "open_laptop": {
+      "list": "open_laptop/list.json",
+      "list_sha256": "63df6aca5c99a7416f26a87a75a3b620010b04d99b0109762e21856fff650aa2",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "7a0c0fa512a47fdad928337b163b58f8c06d213ba46d15b0c5c2ecabb16fbb87",
+      "tried": 53
+    },
+    "open_microwave": {
+      "list": "open_microwave/list.json",
+      "list_sha256": "c2915fad79eb45ea8796fcb940ffcbab21aab21d3d426afcd3e3603d85d0ddfa",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "f7d4bbee2d549dfddc7b0548c007a5afcb935d7b06afb10cea23ae7e7d1af2a1",
+      "tried": 51
+    },
+    "pick_diverse_bottles": {
+      "list": "pick_diverse_bottles/list.json",
+      "list_sha256": "b81b92b8d287d39565794bdba5378613abf7f1e5e098e40b64d5c0fb4850ce9b",
+      "screening": {
+        "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+        "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "1d72701180b7cf9f6a5cbdd0047b2865003aa4e8123ecf235120f9a0336400e7",
+      "tried": 55
+    },
+    "pick_dual_bottles": {
+      "list": "pick_dual_bottles/list.json",
+      "list_sha256": "857a66b4774496c770fc05edf813d4349c78f9ea95c7d329d9c908d94df33685",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "0b3d30f8cf1bd3e82d8283beb4149ead27dbcf6bbdabfc743b4005052e169197",
+      "tried": 53
+    },
+    "place_a2b_left": {
+      "list": "place_a2b_left/list.json",
+      "list_sha256": "f105d90c907e4d0b2d529c229a1d54f6f9482df4052c8dda50f4739cf4ddf209",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "a347d57978282bbdc76ec61cf096915a1bcedf50c814593fcf01b45e2553b811",
+      "tried": 57
+    },
+    "place_a2b_right": {
+      "list": "place_a2b_right/list.json",
+      "list_sha256": "943cc81d566887f973809f3a0db428aa2ded1b3d7920b995139e10916f30f9e1",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "1c03692dfdbc542a202d3b5175dae834de88a3b21a44e1eb0d957a2e65a3d2db",
+      "tried": 56
+    },
+    "place_bread_basket": {
+      "list": "place_bread_basket/list.json",
+      "list_sha256": "38c05e9f75c20d78ecebd93df8e52002daa7b2db4431c65d17216cd1c3a63f39",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "00f6e3baa3892d1f6f224bbddee05f4e4806c4c554e3bde3ff79a8b0cbae5b99",
+      "tried": 58
+    },
+    "place_bread_skillet": {
+      "list": "place_bread_skillet/list.json",
+      "list_sha256": "d6c1f7a8daf85ac78cef66c198c4a922a379583cd5c29059074444de4b6f90b2",
+      "screening": {
+        "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+        "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "e588edbe6ab59cf611f4b16bb92857fa3a5d78743be0b107a964ebae8c0a8835",
+      "tried": 63
+    },
+    "place_burger_fries": {
+      "list": "place_burger_fries/list.json",
+      "list_sha256": "acbc4042fb0ebb5b2c9e585279ba3ce7b13f71e70ceb222662ef380e6f94be18",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "2b2fecdfc734dd46ab8a4165b570737d5aa5fbcc7cf8b16f1d2163d719214eba",
+      "tried": 51
+    },
+    "place_can_basket": {
+      "list": "place_can_basket/list.json",
+      "list_sha256": "d0df1d8fe366909c64f56517a0129db97d1aa73b0c223aeb41b74b8d9adfab52",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "b4273da0ab85ba38275d2f5b1ecad126afd2afc4cd671bafb2359bd4aa1bbd11",
+      "tried": 66
+    },
+    "place_cans_plasticbox": {
+      "list": "place_cans_plasticbox/list.json",
+      "list_sha256": "3debc61045d1746503f427c4a2192589ae21358e093606a597ce47e84af9f44a",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "ea3cbfdfb0cfa2b21f225ffef5364a9261f356f862953ad06eaae2b097638a45",
+      "tried": 50
+    },
+    "place_container_plate": {
+      "list": "place_container_plate/list.json",
+      "list_sha256": "e2ef44d0f7f04ce4236ac258e90db9e525114c2534777100786ec18c286f6897",
+      "screening": {
+        "fix_profile_sha256": "c030c9515ba334dd8dbdefc04dd9aba1d7b6597e9cb305812320afedbf21c1b0",
+        "robotwin_tree": "3cc1c6914dfdb7df755c0fda53e7ab6247d90c4f",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "0317cd9aade05d1224a713d39cc2a2e00c4cfd4ed16de219e4a68e2c4b7b2f08",
+      "tried": 52
+    },
+    "place_dual_shoes": {
+      "list": "place_dual_shoes/list.json",
+      "list_sha256": "722d243949c794e29a3732f3bf3005449b35bd0b36cb915a18a99d4064067f5c",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "39bc3669880000d7f21d342a708a55a7b61ee4ff57b0296537d0887380fae5fb",
+      "tried": 72
+    },
+    "place_empty_cup": {
+      "list": "place_empty_cup/list.json",
+      "list_sha256": "8816182c1378753200cb0a3ecebfaf9b92aa4bc241e7ef7da3c54cda6bdfa7a5",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "c61d28eb1c0f4c7111c475d0069716e2c77f6b3f19b00fcd3c0188247e1185de",
+      "tried": 62
+    },
+    "place_fan": {
+      "list": "place_fan/list.json",
+      "list_sha256": "fc4e58239c0bf6f2bf4ee8473c9dd6fcf1a954c77407bdb1581d48455b82cd09",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "e32dcd4b0098e5d40b4417b7aa9d04cfba4f815aadbbe383a0bd45af1e4cf537",
+      "tried": 64
+    },
+    "place_mouse_pad": {
+      "list": "place_mouse_pad/list.json",
+      "list_sha256": "bb81dd84dc608fd985a8e3d5c6a5c5290fb31508e1043b0bc9a4eb8297ec7f48",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "36bfbc6e38da732322586e633c89e25a2427a230e1d9694f0754b46876fc2534",
+      "tried": 50
+    },
+    "place_object_basket": {
+      "list": "place_object_basket/list.json",
+      "list_sha256": "80c7568b073460c36190921f0ff37c3f31d874da7248e7e4584fd022d10f4fb1",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "d527af5f415f28ceea55ef5ed2baa7bcf67ea4a1be76a56a00592b2009355efb",
+      "tried": 80
+    },
+    "place_object_scale": {
+      "list": "place_object_scale/list.json",
+      "list_sha256": "19769dcd3630e0264b18f06e92dd9bd26de422bef866e41f5ebb4445d80651f3",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "34de544b397cc83d59444338d4673c34b14bb6c408a5306718bbaf714a4e7801",
+      "tried": 66
+    },
+    "place_object_stand": {
+      "list": "place_object_stand/list.json",
+      "list_sha256": "e128348d99bd327eecb95ee7399a3bf4c49256f78fa7ba416cf5054488ddb3ac",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "de68179f23caa0e4f8edbedad9f180bdd12741f83aeb51fa1c86bd2c4e88e347",
+      "tried": 51
+    },
+    "place_phone_stand": {
+      "list": "place_phone_stand/list.json",
+      "list_sha256": "1a43cf8e629e6b1794e58209428dd16457b9e66beb7db46f6df413f1ec01c9c1",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "7308aacef7a41c5c5ea3b983864261cb6d85ff635593d2e4381a28eaf1adbc9b",
+      "tried": 74
+    },
+    "place_shoe": {
+      "list": "place_shoe/list.json",
+      "list_sha256": "1b994cff482aea96d7f4ea77e9ac64acac685daeba0b887add650e1bf97919cb",
+      "screening": {
+        "fix_profile_sha256": "c030c9515ba334dd8dbdefc04dd9aba1d7b6597e9cb305812320afedbf21c1b0",
+        "robotwin_tree": "3cc1c6914dfdb7df755c0fda53e7ab6247d90c4f",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "699b59962466d06bc6e43c2b2b9166f9aa57ff627b521870e4eb5ca598847927",
+      "tried": 53
+    },
+    "press_stapler": {
+      "list": "press_stapler/list.json",
+      "list_sha256": "261272e99f6d50993ee1292adfe11c1a827031780c1ec9b7f6c963390028b066",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "55427a9df2b8ee7baf379dd97d4dc62e274c589eae5f67333fdeee912f0f4bc1",
+      "tried": 56
+    },
+    "put_bottles_dustbin": {
+      "list": "put_bottles_dustbin/list.json",
+      "list_sha256": "f9fcf3aabea24c97eae7bae8e28006391fcb388cde47902fb417caf34c3fbe66",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "d26d01aa9f6b57bf5abc37793cf9137ebb99b490ba3e18cb4699488c0acd5318",
+      "tried": 62
+    },
+    "put_object_cabinet": {
+      "list": "put_object_cabinet/list.json",
+      "list_sha256": "78ea350b0467e4c7b765be001d66cf05849dca038a49e0893a90aad1d79340d6",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "ca7ebb03c2185c525088ec019d16475be725fa6bb98f079b541e1cb98f646019",
+      "tried": 92
+    },
+    "rotate_qrcode": {
+      "list": "rotate_qrcode/list.json",
+      "list_sha256": "7b942b8325818cb17f329bdffb4e7c015c8425ac4410c6bf08ab0049e3362fef",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "8d028e25ef93f802666cac6adf67a0e09a5bb15a2eeb02730952a775b81e48c9",
+      "tried": 51
+    },
+    "scan_object": {
+      "list": "scan_object/list.json",
+      "list_sha256": "7babee224cb1ca61f497cfa946ccf219ae75f61431ec4bae51e0428d4a7ce533",
+      "screening": {
+        "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+        "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "e213c7a438d7dcbdee77886485095c7c22af4b62e3b9d45286a408f746902080",
+      "tried": 147
+    },
+    "shake_bottle": {
+      "list": "shake_bottle/list.json",
+      "list_sha256": "8d38634bf98386cfcb1a71564710721079497a4e933a7253054e4498340c1ce0",
+      "screening": {
+        "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+        "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "be8ec371d889e03192d222ef3c77589b92bc95b6f3b3bea3edcd9ecad9d95bb3",
+      "tried": 52
+    },
+    "shake_bottle_horizontally": {
+      "list": "shake_bottle_horizontally/list.json",
+      "list_sha256": "b13fbb7b8bc58b9178c3b5d0ee9bc0006698e84db6fc6e49c5631a629406ecef",
+      "screening": {
+        "fix_profile_sha256": "a6f4c2b314db13c6f5263c0c2d0cfc84b1955391480d6f5a3f0c52c8380e6cd2",
+        "robotwin_tree": "e00abe479f68aa89397f2f1c31d0da789ee70e20",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "b74d13d85a1c63c4c24a0a7cb2b6102f34de31079c977a4de31765b648d4424a",
+      "tried": 50
+    },
+    "stack_blocks_three": {
+      "list": "stack_blocks_three/list.json",
+      "list_sha256": "7ed7339fc0a418863615f6807d23ca5b527baa19cd6d248e00f753238ac8e15d",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "7046dd54c50063c195ad8cf1352af7446357529a2adc2cff48476a52c3ec14eb",
+      "tried": 55
+    },
+    "stack_blocks_two": {
+      "list": "stack_blocks_two/list.json",
+      "list_sha256": "9e798060f4bc1b629714fcbda556a5f1a487bfbaeb12e80620aef292362fc76f",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "d7ec12f90e1ccd41328bd725da4263f271e0f58c963e65250b40c48bda89eca9",
+      "tried": 50
+    },
+    "stack_bowls_three": {
+      "list": "stack_bowls_three/list.json",
+      "list_sha256": "b5e790ba27a639637a68dcfc07a877d5da18a5b791430880d62a2ef8c0cc9cd9",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "640484431b9cf67a3b35aa3a0bbd626778c26a472886b034e1a4a29544e7ebbb",
+      "tried": 85
+    },
+    "stack_bowls_two": {
+      "list": "stack_bowls_two/list.json",
+      "list_sha256": "967575b2da2f24acf35e2b24c62d42480b01a1ccd55a6423471e2a942738f812",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "8f61eb3733328ff2a51a511ccbe9c08dce1466f5508f065c6cd4203c49af4fc0",
+      "tried": 67
+    },
+    "stamp_seal": {
+      "list": "stamp_seal/list.json",
+      "list_sha256": "64e7d3d5aa8afab1eac537aa0d860024256d2d5d775552dd93d6668397504993",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "6d3e61e00c305f9e11bf443ad14d8dfcf5d88627fc32146e1367d91ff8a4cfa0",
+      "tried": 57
+    },
+    "turn_switch": {
+      "list": "turn_switch/list.json",
+      "list_sha256": "c2ec6c1b6a07068be51415346f33b4af905d08406431fcddde353995e3b475d2",
+      "screening": {
+        "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+        "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+        "shard_base": 100000,
+        "shard_size": 10
+      },
+      "selected": 50,
+      "source_list_sha256": "df3db3a9f0e17f5f75142511b24fe891770729b27624f80f1526a1a0b3da6693",
+      "tried": 72
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "corrected-v2",
+  "description": "Patch set v1 fixes switched on for corrected data collection and evaluation, second revision. A03 stays off: it showed no measurable effect at the pinned upstream. U07 is off: in the cluster check of 2026-12-08 it lowered scripted-expert success on stack_bowls_three and no task was shown to benefit. The verification status of every fix is in fixes.v1.json.",
+  "fixes": {
+    "A01-bottle19-contact": true,
+    "A02-phone4-contact": true,
+    "A03-basket1-contact": false,
+    "U01-up-4babee9-grasp-none": true,
+    "U02-up-157059c-hanging-mug-retreat": true,
+    "U03-up-dd4d62b-cabinet-reach": true,
+    "U04-up-0381302-microwave-arc": true,
+    "U05-up-7a0fef8-stamp-preplace": true,
+    "U06-up-991ac96-a2b-woodenblock": true,
+    "U07-up-b7de34c-antiparallel": false,
+    "U09-up-b7de34c-hanging-mug-instr": true
+  }
+}

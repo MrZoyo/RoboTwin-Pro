@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "corrected-v6",
+  "description": "Sixth revision of the corrected profile (candidate, adopted fixes of 2026-12-11/12): corrected-v5 plus E03, A05, A06, E05, A07 and E06. E03 (re-grasp point of the scripted expert) acts in dump_bin_bigbin; A05 (pot variant 1 handle contact tilt) in lift_pot; E05 and E06 (one contact point per arm for shoe variants 2 and 4) in place_shoe; A06 (grasp and functional points of cup variant 6) and A07 (cup variant 7 at scale 0.04, a scene change) wherever those cup variants are loaded, which is only place_container_plate. Every other switch is as in corrected-v5, so the other 46 tasks run the same code. Needs the patched cuRobo overlay named by MP_CUROBO_OVERLAY, as v4 and v5. The verification status of every fix is in fixes.v1.json.",
+  "fixes": {
+    "A01-bottle19-contact": true,
+    "A02-phone4-contact": true,
+    "A03-basket1-contact": false,
+    "A05-kitchenpot1-contact-tilt": true,
+    "A06-cup6-grasp-points": true,
+    "A07-cup7-scale": true,
+    "E01-scan-object-box-offset": true,
+    "E03-dump-bin-regrasp-point": true,
+    "E05-place-shoe-shoe2-grasp": true,
+    "E06-place-shoe-shoe4-grasp": true,
+    "P01-planner-attempt-bound": true,
+    "P02-curobo-reduction-fix": true,
+    "S01-pr537-settle-damping": true,
+    "S03-dump-bin-ball-inertia": true,
+    "U01-up-4babee9-grasp-none": true,
+    "U02-up-157059c-hanging-mug-retreat": true,
+    "U03-up-dd4d62b-cabinet-reach": true,
+    "U04-up-0381302-microwave-arc": true,
+    "U05-up-7a0fef8-stamp-preplace": true,
+    "U06-up-991ac96-a2b-woodenblock": true,
+    "U07-up-b7de34c-antiparallel": false,
+    "U09-up-b7de34c-hanging-mug-instr": true,
+    "U10-pr534-gripper-friction": true
+  }
+}

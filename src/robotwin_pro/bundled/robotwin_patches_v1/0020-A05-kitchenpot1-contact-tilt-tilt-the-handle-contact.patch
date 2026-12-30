@@ -1,0 +1,197 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A05-kitchenpot1-contact-tilt: tilt the handle contact points
+ of pot variant 1, task-scoped
+
+In lift_pot both hands grasp 060_kitchenpot by its two handles (left at
+contact point 0, right at contact point 1) and lift it together. The
+task draws variant 0 or 1, so variant 1 comes up in about half of the
+seeds. On variant 1 (URDF 100023) the handle points sit 9 mm above the
+link origin, about 6.5 cm above the table top, and the annotation
+places the gripper level with the handle (approach direction almost
+horizontal, z component +-0.016); on variant 0 (URDF 100015) they sit
+at 43 mm and the approach is tilted by about 30 degrees (z component
+about 0.5). The scripted expert never succeeded on variant 1
+in the 2026-12-09/10 runs (0 of 151 seeds).
+
+Cause. Measured on 2026-12-11 (corrected.v5, scripted expert, seeds
+0-99 and 100000-100099, 102 of them with variant 1):
+- the grasp goals are reachable: for every failed planning request of
+  the diagnosis run (seeds 0-39 and 100000-100039) a separate cuRobo IK
+  solver finds a solution for the grasp pose, with and without the
+  table box
+- 51 seeds fail when the right arm moves to the pre-grasp pose
+  (trajectory optimisation, FINETUNE_TRAJOPT_FAIL, 10 attempts)
+- 39 seeds fail on the straight approach from the pre-grasp pose,
+  refused by cuRobo (INVALID_PARTIAL_POSE_COST_METRIC); on seeds 0-39
+  the arm had not ended at the planned pre-grasp pose in simulation
+  (49-167 mm and 7-74 degrees off, against 32-38 mm, the 3.5 cm
+  pre-grasp distance, and 0.2-0.7 degrees when the approach works)
+- 7 seeds have no feasible pre-grasp among the 10 yaw variants of
+  grasp_actor; 5 plan through but do not hold the handle (both TCPs end
+  11-74 cm from the handle points)
+- the table box in the planning world is not the cause: with it
+  disabled in both planners (seeds 0-39) every outcome and every
+  planning result stayed the same (only the enable_obstacle call was
+  seen to succeed; that the box was really off was not checked
+  independently)
+Not established: why the level, low grasp cannot be planned or
+executed. Inferred, not verified: the arm works near the edge of its
+workspace, and the gripper may touch the pot in simulation (the
+planning world holds no pot; no contacts were recorded).
+
+Fix. With the switch on, lift_pot.load_actors turns the two contact
+matrices of variant 1 about their own local x axis by +30 and -30
+degrees (URDF_CONTACT_TILTS, applied by the new
+_mp_fixes.apply_urdf_contact_tilt, which logs the change for
+record()); the positions are unchanged. 30 degrees is the tilt of
+variant 0's annotation. An in-memory screen on the 16 variant-1 seeds
+in 0-39 gave 8 of 16 at 15 degrees, 14 of 16 at 30 and 8 of 16 at 45
+(at 45 the lift hit IK_FAIL and the pot was gripped askew). The loader
+hook of the asset fixes (ASSET_OVERRIDES) does not cover the URDF
+loader, hence the new function. Acts only in the task listed in
+_mp_fixes.TASK_SCOPE: lift_pot. move_can_pot also loads
+060_kitchenpot and is outside the scope.
+
+Measured on the cluster on 2026-12-11 (NVIDIA, scripted
+expert, corrected.v5 against corrected.v5 plus this switch, the same
+200 seeds in the same fixed shards of 10 seeds per process), on the
+19 patches plus this change:
+- variant 1: 0 -> 81 of 102 (collection seeds 0 -> 37 of 46,
+  evaluation screening seeds 0 -> 44 of 56); 81 seeds better, none
+  worse
+- variant 0: 79 -> 80 of 98; 4 better and 3 worse, all of them placed
+  after a variant-1 seed in the same shard (the expert's result
+  depends on the seeds run before it in the same process); taken as
+  noise
+Only the scripted expert was run: no seed list re-picked, no
+demonstrations collected, no policy evaluated.
+
+Expert-script change in effect. No random draw, actor or initial pose
+changes; check_success reads only the positions of the contact points
+(get_contact_point(i)[:3]), which do not move, so the scene, the
+success check and policy rollouts in evaluation are unchanged. The
+expert's actions change, so the seeds that pass the expert check and
+the collected data change: the seed list and the demonstrations of
+lift_pot must be made again with the switch on. Other tasks are
+unchanged. Not reported upstream.
+
+Fix-Id: A05-kitchenpot1-contact-tilt
+---
+ envs/_mp_fixes.py | 60 +++++++++++++++++++++++++++++++++++++++++++++++
+ envs/lift_pot.py  |  3 +++
+ 2 files changed, 63 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index d3241232459db43b14af05ee14fef003e45f14e9..12a46b98ee041f916109cd17a956ed0f75af6a2b 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -77,6 +77,7 @@ KNOWN: dict[str, str] = {
+     "S03-dump-bin-ball-inertia": "dump_bin_bigbin garbage balls get the inertia of a solid 8 mm sphere of their 0.1 g mass (2.56e-9 instead of 1.0e-6 kg m^2). Physics change: the settled scene, expert runs and policy rollouts in evaluation change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
+     "E01-scan-object-box-offset": "scan_object scripted expert: the box hand's target is 5 cm further towards its own side (x -0.08 / +0.08 instead of -0.03 / +0.03). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task scan_object (not reported upstream).",
+     "E03-dump-bin-regrasp-point": "dump_bin_bigbin scripted expert: after the hand-over (small bin on the right side) the left hand grasps the bin at contact point DUMP_BIN_REGRASP_CONTACT_ID (4) instead of 1; the direct left grasp is unchanged. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
++    "A05-kitchenpot1-contact-tilt": "060_kitchenpot variant 1 (URDF 100023): the two handle contact points are turned about their local x axis (URDF_CONTACT_TILTS) so the gripper sits above the handle and approaches it downwards, as on variant 0; positions unchanged. Only the expert's grasp reads the orientation (check_success reads the positions), so scene, success check and policy rollouts in evaluation are unchanged; the expert's actions change; acts only in the TASK_SCOPE task lift_pot (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -86,6 +87,7 @@ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "S03-dump-bin-ball-inertia": ("dump_bin_bigbin",),
+     "E01-scan-object-box-offset": ("scan_object",),
+     "E03-dump-bin-regrasp-point": ("dump_bin_bigbin",),
++    "A05-kitchenpot1-contact-tilt": ("lift_pot",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
+@@ -122,6 +124,18 @@ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.
+ ASSET_FIX_IDS = tuple(sorted({entry["fix"] for entry in ASSET_OVERRIDES.values()}))
+ 
++# (modelname, model_id) -> turn of the contact points of an articulated (URDF) asset, whose model_data.json lists
++# "contact_points" as {"base": link name, "matrix": 4x4 in the link frame}. Applied by apply_urdf_contact_tilt() where
++# the task calls it (lift_pot.load_actors).
++#   "fix": the fix ID that switches this entry on
++#   "x_deg": one angle per contact point, degrees; the local contact rotation is right-multiplied by the rotation
++#       about its own x axis by that angle. Positions are not changed.
++URDF_CONTACT_TILTS: dict[tuple[str, int], dict] = {
++    # 060_kitchenpot variant 1 (URDF 100023): handles about 9 mm above the link origin with a horizontal approach;
++    # variant 0 (100015) has them at 43 mm with the gripper about 30 degrees above the handle.
++    ("060_kitchenpot", 1): {"fix": "A05-kitchenpot1-contact-tilt", "x_deg": (30.0, -30.0)},
++}
++
+ _PROFILE_KEYS = {"schema", "name", "fixes", "description"}
+ _AXES = {"+x": (1, 0), "-x": (-1, 0), "+y": (1, 1), "-y": (-1, 1), "+z": (1, 2), "-z": (-1, 2)}
+ _profile = None
+@@ -473,6 +487,52 @@ def apply_asset_overrides(modelname, model_id, model_data, pose=None):
+     return result
+ 
+ 
++def apply_urdf_contact_tilt(modelname, model_id, model_data):
++    """Return model_data with the URDF_CONTACT_TILTS entry of this asset variant applied.
++
++    Only applies when (modelname, int(model_id)) has a table entry and its fix is switched on; the caller checks the
++    task scope. The original dict is not modified: a shallow copy is returned with a new contact_points list whose
++    matrices have the rotation turned and the translation unchanged. The applied override is logged for record().
++    """
++    if model_id is None or not isinstance(model_data, dict):
++        return model_data
++    entry = URDF_CONTACT_TILTS.get((str(modelname), int(model_id)))
++    if entry is None or not on(entry["fix"]):
++        return model_data
++    points = model_data.get("contact_points")
++    if not points:
++        return model_data
++    degrees = [float(v) for v in entry["x_deg"]]
++    if len(degrees) != len(points):
++        raise ValueError(f"{modelname} v{model_id}: {len(points)} contact points but {len(degrees)} angles")
++    before = copy.deepcopy(points)
++    after = []
++    for index, (point, degree) in enumerate(zip(before, degrees)):
++        matrix = np.asarray(point["matrix"], dtype=np.float64)
++        if matrix.shape != (4, 4) or not np.all(np.isfinite(matrix)):
++            raise ValueError(f"{modelname} v{model_id}: contact_points[{index}] is not a finite 4x4 matrix")
++        angle = math.radians(degree)
++        turn = np.array([[1.0, 0.0, 0.0],
++                         [0.0, math.cos(angle), -math.sin(angle)],
++                         [0.0, math.sin(angle), math.cos(angle)]])
++        matrix[:3, :3] = matrix[:3, :3] @ turn
++        new_point = dict(point)
++        new_point["matrix"] = matrix.tolist()
++        after.append(new_point)
++    result = dict(model_data)
++    result["contact_points"] = after
++    _asset_log.append({
++        "fix": entry["fix"],
++        "modelname": str(modelname),
++        "model_id": int(model_id),
++        "field": "contact_points",
++        "x_deg": degrees,
++        "before": [point["matrix"] for point in before],
++        "after": [point["matrix"] for point in copy.deepcopy(after)],
++    })
++    return result
++
++
+ def record() -> dict:
+     """Describe the active profile and every asset override applied so far."""
+     profile = _load_profile()
+diff --git a/envs/lift_pot.py b/envs/lift_pot.py
+index 3012866679f4a6424695c116fe0cf64151bde823..10ef2db80c0239d11b7d223d7bcc70cbbf47f06a 100644
+--- a/envs/lift_pot.py
++++ b/envs/lift_pot.py
+@@ -1,5 +1,6 @@
+ from ._base_task import Base_Task
+ from .utils import *
++from . import _mp_fixes
+ import sapien
+ import math
+ 
+@@ -22,6 +23,8 @@ class lift_pot(Base_Task):
+             rotate_lim=[0, 0, np.pi / 8],
+             qpos=[0.704141, 0, 0, 0.71006],
+         )
++        if _mp_fixes.on("A05-kitchenpot1-contact-tilt") and _mp_fixes.in_scope("A05-kitchenpot1-contact-tilt", self.task_name):
++            self.pot.config = _mp_fixes.apply_urdf_contact_tilt(self.model_name, self.model_id, self.pot.config)
+         x, y = self.pot.get_pose().p[0], self.pot.get_pose().p[1]
+         self.prohibited_area.append([x - 0.3, y - 0.1, x + 0.3, y + 0.1])
+ 

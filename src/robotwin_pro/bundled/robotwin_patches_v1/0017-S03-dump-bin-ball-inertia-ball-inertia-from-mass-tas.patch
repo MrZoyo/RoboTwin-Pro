@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] S03-dump-bin-ball-inertia: ball inertia from mass,
+ task-scoped
+
+dump_bin_bigbin.load_actors makes five garbage balls of radius 8 mm and
+sets their mass to 0.1 g, but leaves the inertia at the value of the
+default density (1.0e-6 kg m^2, measured on the cluster on 2026-12-10),
+so a ball is about 390 times harder to spin than a solid ball of its
+mass and tends to stay in the small bin. With the switch on, at the end
+of load_actors each ball gets the inertia of a solid sphere of its
+radius and mass, 0.4 m r^2 = 2.56e-9 kg m^2. No random draw changes.
+Acts only in the task listed in _mp_fixes.TASK_SCOPE: dump_bin_bigbin.
+
+Physics change. The settled scene, the scripted expert's runs and policy
+rollouts in evaluation of dump_bin_bigbin all change, so its seed lists
+and data must be made with the switch on. Other tasks are unchanged. Not
+reported upstream.
+
+Fix-Id: S03-dump-bin-ball-inertia
+---
+ envs/_mp_fixes.py       | 3 +++
+ envs/dump_bin_bigbin.py | 7 +++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 16ad403b222535ef58854d596a406b2fe2433b36..ba325562491af8523726b31fb4ff15d9ed135625 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -74,15 +74,18 @@ KNOWN: dict[str, str] = {
+     "P02-curobo-reduction-fix": "cuRobo is imported from the patched overlay named by MP_CUROBO_OVERLAY, whose L-BFGS block sums no longer read stale shared memory (not reported upstream).",
+     "S01-pr537-settle-damping": "Port of RoboTwin PR #537 (closed without merge, head f4581ab6): angular damping 5.0 on every dynamic body while objects settle and are checked in check_stable, then restored. Physics change; acts only in the TASK_SCOPE tasks dump_bin_bigbin, shake_bottle, shake_bottle_horizontally and pick_diverse_bottles.",
+     "U10-pr534-gripper-friction": "Port of RoboTwin PR #534 (closed without merge, head 845ae6d1): the collision shapes of the gripper finger links get a material with static and dynamic friction 1.0 (restitution 0). Physics change; acts only in the TASK_SCOPE task place_bread_skillet.",
++    "S03-dump-bin-ball-inertia": "dump_bin_bigbin garbage balls get the inertia of a solid 8 mm sphere of their 0.1 g mass (2.56e-9 instead of 1.0e-6 kg m^2). Physics change: the settled scene, expert runs and policy rollouts in evaluation change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+ TASK_SCOPE: dict[str, tuple[str, ...]] = {
+     "S01-pr537-settle-damping": ("dump_bin_bigbin", "shake_bottle", "shake_bottle_horizontally", "pick_diverse_bottles"),
+     "U10-pr534-gripper-friction": ("place_bread_skillet",),
++    "S03-dump-bin-ball-inertia": ("dump_bin_bigbin",),
+ }
+ SETTLE_ANGULAR_DAMPING = 5.0  # S01: the value suggested in PR #537
+ GRIPPER_FRICTION = 1.0  # U10: the value suggested in PR #534
++GARBAGE_BALL_RADIUS = 0.008  # S03: radius of the dump_bin_bigbin garbage balls (create_sphere in load_actors)
+ 
+ # Fix P02: the patched cuRobo build ("overlay") and the tree it must be built from.
+ CUROBO_FIX_ID = "P02-curobo-reduction-fix"
+diff --git a/envs/dump_bin_bigbin.py b/envs/dump_bin_bigbin.py
+index 2164e5b619428fc46d70d285e70596de593f753e..98c32902e701eff19bfcff8249b1150757267eff 100644
+--- a/envs/dump_bin_bigbin.py
++++ b/envs/dump_bin_bigbin.py
+@@ -1,6 +1,7 @@
+ from ._base_task import Base_Task
+ from .utils import *
+ import sapien
++from . import _mp_fixes
+ from copy import deepcopy
+ 
+ 
+@@ -88,6 +89,12 @@ class dump_bin_bigbin(Base_Task):
+             ),
+         ]
+         self.pour_actions = (ArmTag('left'), action_lst)
++        if _mp_fixes.on("S03-dump-bin-ball-inertia") and _mp_fixes.in_scope("S03-dump-bin-ball-inertia", self.task_name):
++            # Only the mass of the balls is set above; give them the inertia of a solid sphere of their radius and mass.
++            for sphere in self.sphere_lst:
++                component = sphere.find_component_by_type(sapien.physx.PhysxRigidDynamicComponent)
++                inertia = 0.4 * float(component.mass) * _mp_fixes.GARBAGE_BALL_RADIUS**2
++                component.inertia = [inertia, inertia, inertia]
+ 
+     def play_once(self):
+         # Get deskbin's current position

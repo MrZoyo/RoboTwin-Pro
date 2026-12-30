@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboTwin Pro · @@title@@</title>
+<style>
+:root{--ink:#172e35;--muted:#51696e;--accent:#00796b;--green:#00675b;--red:#a33716;--line:#dce4e3;--faint:#f1f5f4;--panel:#fff;--sky:#eff4f3;--dark:#103a40;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px;color:var(--ink);background:#f5f7f6;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit;line-height:1.55;border:1px solid #cbd8d7;border-radius:7px;background:white;padding:7px 12px;max-width:100%}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #229b84;outline-offset:3px}
+code,.mono{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+.demo{display:block;color:#713404;background:#fff0d6;text-align:center;padding:5px 10px;font-size:13px;font-weight:700}
+html:has(.demo){scroll-padding-top:116px}
+dialog .demo{margin-bottom:14px}
+.top{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+nav,main{max-width:1320px;margin:auto;padding:0 clamp(16px,3.8vw,52px)}
+nav,.brand,.head,.tools,.legend,.right,.nav-actions,.switch,.dimension{display:flex;align-items:center}
+nav{gap:26px;min-height:61px;white-space:nowrap;font-size:14px}
+.brand{font-size:17px;font-weight:750;gap:10px;letter-spacing:-.03em}
+.brand svg{width:30px;height:30px;flex-shrink:0}
+nav .links{display:flex;align-self:stretch;gap:24px;color:var(--muted);overflow-x:auto;scrollbar-width:none}
+nav .links a{display:flex;align-items:center;border-bottom:3px solid transparent;padding-top:3px}
+nav .links a:hover,nav .links a.active{color:var(--green);border-color:var(--accent)}
+.nav-actions{margin-left:auto;gap:10px}
+.nav-actions button{font-size:13px;padding:5px 12px}
+header{padding:38px 0 24px}
+.eyebrow{font-size:12px;color:var(--green);font-weight:680;letter-spacing:.1em;line-height:1.6}
+h1,h2,h3{font-weight:680;letter-spacing:-.035em;line-height:1.35}
+h1{font-size:clamp(29px,3.2vw,43px);margin:7px 0 9px}
+h2{font-size:clamp(21px,2.1vw,26px)}
+h3{font-size:17px}
+p{color:var(--muted)}
+.head{justify-content:space-between;gap:15px;flex-wrap:wrap}
+.head p{margin-top:5px}
+.version{color:var(--green);background:#e2f2eb;border:1px solid #cbe5dc;border-radius:5px;letter-spacing:0;font:600 12px var(--mono);padding:4px 8px;margin-left:10px}
+.metrics{display:flex;gap:0;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:20px;row-gap:7px}
+.metrics span{padding:0 20px;line-height:1.35;border-left:1px solid #cedad8}
+.metrics span:first-child{padding-left:0;border-left:0}
+.metrics b{font-size:17px;color:var(--ink);margin-right:5px;letter-spacing:-.02em}
+section{margin-bottom:25px;padding:clamp(17px,2.3vw,30px);background:white;border:1px solid var(--line);border-radius:14px}
+.hero{display:grid;grid-template-columns:clamp(245px,23vw,300px) minmax(0,1fr);padding:0;overflow:hidden}
+.hero article{background:var(--dark);padding:clamp(21px,2.3vw,32px);color:white;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h2{font-size:24px;line-height:1.45;margin:7px 0}
+.hero article p{color:#d6e8e6;font-size:14px;line-height:1.75}
+.hero .eyebrow{color:#9fe0cd}
+.hero .big{white-space:nowrap;font-size:clamp(34px,3.35vw,46px);line-height:1.25;color:#a8f3d9;font-weight:650;letter-spacing:-.045em;margin-top:5px}
+.hero .big small{font-size:14px;letter-spacing:0;font-weight:500;margin-left:6px}
+.hero article a{margin-top:24px;font-size:13px;color:#c8f4e4;border-bottom:1px solid #668f8b}
+.rule{margin:22px 0 18px;height:1px;background:#416168;width:100%}
+.hero .body{padding:12px 15px 16px;min-width:0}
+.hero .body .note{padding:4px 11px 0}
+.scroll{overflow:auto;max-width:100%;margin-top:16px;border:1px solid var(--line);border-radius:9px;overscroll-behavior-x:contain}
+.hero .scroll{border:0;margin:0 0 8px}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:14px;text-align:right}
+td,th{padding:10px 12px;border-bottom:1px solid #e6edec}
+th{font-size:13px;font-weight:600;line-height:1.45;color:#385256;background:var(--faint)}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f6faf8}
+tbody tr.selected{background:#e9f5ef}
+.hero td,.hero th{padding:9px 10px}
+.hero th{background:white}
+.hero th:nth-child(2){text-align:left}
+.hero tr.@@focus@@{background:#fff3ec}
+.hero tr.@@focus@@ td:first-child{color:#9f3c1f;font-weight:650}
+.meter{display:flex;align-items:center;gap:10px}
+.meter span{flex:auto;min-width:76px;width:clamp(74px,8vw,130px);height:9px;background:#e6eeed;border-radius:3px}
+.meter i,.track i{display:block;height:100%;border-radius:inherit;background:#298c7b}
+.meter strong{min-width:56px;text-align:right}
+.baseline .meter i{background:#244752}
+.@@focus@@ .meter i{background:#c8572f}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:11px}
+.up{color:var(--green)}.down{color:var(--red)}
+.tools{flex-wrap:wrap;margin-top:17px;gap:10px;font-size:14px}
+.tools small,.count{font-size:13px;color:var(--muted)}
+.right{gap:10px;flex-wrap:wrap;margin-left:auto}
+input[type=search]{width:230px}
+.button-primary{background:var(--green);color:white;border-color:var(--green)}
+.button-primary:hover{background:#004f47;color:white}
+.num{font-family:var(--mono);font-size:13px;color:var(--accent);margin-right:10px;vertical-align:3px;letter-spacing:0}
+.link,.sort,.cell{border:0;border-radius:3px;background:transparent;padding:0;white-space:nowrap;font-size:inherit}
+.link{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#adc8bf}
+.link:hover,.link:focus-visible{text-decoration-color:var(--green)}
+.sort{display:block;width:100%;text-align:inherit;font-weight:600}
+.sort span{font-size:12px;color:#688681}
+th[aria-sort]:not([aria-sort=none]) .sort{color:var(--green)}
+.trigger{font-size:14px;font-weight:600;color:#005f52;text-decoration:underline;text-decoration-color:#a6c4bd;text-underline-offset:4px}
+.cell{width:100%;display:block;padding:9px 10px;text-align:right}
+.cell:focus-visible,.cell:hover{box-shadow:inset 0 0 0 2px var(--green);color:var(--ink);outline:0}
+.legend{gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:11px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.legend .key{display:inline-flex;align-items:center}
+.matrix{max-height:62vh;min-height:120px;scroll-padding-top:45px}
+.matrix table{min-width:860px}
+.matrix th,.seeds th{position:sticky;top:0;z-index:2}
+.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;z-index:1}
+.matrix td:first-child{background:white}
+.matrix tr.selected td:first-child,.matrix tr:hover td:first-child{background:#f1f7f5}
+.matrix th:first-child{z-index:3}
+#matrix td:not(:first-child){padding:0;border-left:1px solid white;border-bottom-color:white}
+#matrix th:first-child,#matrix td:first-child{width:24%}
+#matrix td:not(:first-child){width:9.5%}
+#matrix .link,.worst .link{font:13px var(--mono)}
+.empty{text-align:center!important;padding:36px 0!important;color:var(--muted)}
+#groupTable tbody tr{cursor:pointer}
+#groupTable th:first-child,#groupTable td:first-child{min-width:128px}
+#groupTable .track{height:12px;min-width:110px;display:flex;border-radius:2px;overflow:hidden;gap:0}
+.track i{border-radius:0}
+.worst{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;background:#f4f8f6;padding:13px 15px;border-radius:7px;font-size:13px}
+.worst small{font-size:12px;color:var(--muted)}
+.worst .item{display:flex;align-items:center;gap:7px}
+
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+summary{font-size:16px;font-weight:650;cursor:pointer;color:var(--green)}
+summary:hover{text-decoration:underline}
+details p{margin-top:10px}
+details .matrix{max-height:54vh}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;margin-top:18px}
+.two article{border-top:1px solid var(--line);padding:16px 0 0}
+.two p{margin-top:8px}
+
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
+footer a{text-decoration:underline}
+dialog{border:1px solid var(--line);border-radius:14px;color:inherit;padding:22px;width:min(1140px,96vw);max-height:91dvh;background:#fff}
+dialog::backdrop{background:rgba(13,40,44,.53)}
+dialog h3.mono{font-size:18px;font-weight:650;overflow-wrap:anywhere}
+dialog .seeds{max-height:55dvh}
+.seeds td,.seeds th{padding:8px 11px}
+.seeds td:last-child{white-space:normal;overflow-wrap:anywhere;max-width:185px;min-width:110px}
+.seeds tr.warn td{background:#fff3e7}
+@media(min-width:1220px){#overall td:nth-child(2){width:27%}}
+@media(max-width:1110px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero article{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:center}
+  .hero article .eyebrow,.hero .rule{display:none}
+  .hero .big{grid-row:1/3;grid-column:1;font-size:40px;margin:0}
+  .hero h2,.hero article p{grid-column:2;margin:0}
+  .hero article a{margin:0;grid-column:1;grid-row:3;justify-self:start}
+  .meter span{width:18vw}
+  nav .links{gap:18px}
+  .metrics span{padding:0 11px}
+}
+@media(max-width:850px){
+  .nav-actions{display:none}nav{gap:18px}
+  .metrics{display:grid;grid-template-columns:repeat(3,auto)}
+  .metrics span{padding:0;border:none}.metrics b{display:block}
+  .metrics span:nth-child(4),.metrics span:nth-child(5){display:none}
+  .two{grid-template-columns:1fr;gap:15px}
+
+}
+@media(max-width:650px){
+  html{font-size:14px;scroll-padding-top:66px}
+  .brand{font-size:0;gap:0}
+  nav{min-height:50px;gap:13px}
+  nav .links{gap:16px}
+  header{padding:24px 0 20px}
+  h1{font-size:clamp(21px,6.65vw,29px)}
+  header .head{margin-bottom:10px;gap:7px}
+  header .head button{font-size:13px;padding:4px 9px}
+  section{margin-bottom:17px;border-radius:10px}
+  .hero article{display:block;padding:20px}
+  .hero article h2{font-size:20px}
+  .hero article .big{font-size:36px}
+  .hero article .big small{font-size:13px}
+  .hero article p{margin-top:7px;line-height:1.6}
+  .hero article a{display:inline-block;margin-top:9px}
+  .hero .body{padding:6px 0 12px}
+  .hero .body:before{content:'Scroll sideways for more columns';font-size:12px;display:block;padding:4px 10px 0;color:var(--muted)}
+  .hero .body .note{padding:0 16px}
+  .hero .meter span{display:none}
+  .hero td,.hero th,td,th{padding:9px}
+  .hero th:nth-child(2){text-align:right}
+  .hero td:first-child,.hero th:first-child{position:sticky;left:0;background:white}
+  .hero .@@focus@@ td:first-child{background:#fff3ec}
+  .hero .meter strong{min-width:54px}
+  .tools{gap:8px}.tools .right{margin:0}
+  input[type=search]{width:100%}
+
+  .matrix th:first-child,.matrix td:first-child{width:auto!important;max-width:135px}
+  #matrix .link{font-size:12px;white-space:normal;word-break:break-all;text-align:left}
+  .matrix table{min-width:760px}
+  dialog{padding:16px}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  html{background:white;color:#14282d;font-size:11px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  nav,.tools,.nav-actions,.top,button.export,.hero article a,dialog,footer a,summary{display:none}
+  section:before{display:block;font-weight:700;color:#713404}
+  body:has(.demo) section:before{content:'@@printlabel@@'}
+  main,section,header{padding:0;max-width:100%}
+  section{margin:12px 0;break-inside:avoid}
+  #tasks{break-inside:auto}
+  section:not(.hero){border:0}
+  #tasks{break-before:page}
+  .hero{display:block}
+  .hero article{display:block;padding:10px}
+  .hero article .big,.hero article .rule{display:none}
+  .hero h2,h2{font-size:19px}
+  .hero article p,.note{font-size:11px}
+  .metrics{display:flex}
+  .metrics span{font-size:11px}
+  .metrics b{font-size:13px;display:inline}
+  .head{margin-bottom:8px}
+  .scroll,.matrix,details .matrix{max-height:none;overflow:visible}
+  .matrix table,#matrix table{min-width:0}
+  table{font-size:10px}
+  td,th,.cell,.hero th,.hero td{font-size:10px;padding:4px}
+  #matrix .link,.worst .link{font-size:10px}
+  .matrix td:first-child,.matrix th,.matrix th:first-child{position:static;max-width:none}
+  tr{break-inside:avoid}
+  .link{text-decoration:none}
+  thead{display:table-header-group}
+  .two{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="top">@@badge@@
+<nav aria-label="Report sections">
+  <a class="brand" href="#overview" aria-label="RoboTwin Pro overview">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#103a40"></rect>
+      <path d="M7 23h6m-3 0v-6l6-8 7 4v5m-3-1 3 3 3-3" stroke="#a8f3d9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="10" cy="17" r="2.7" fill="#103a40" stroke="white" stroke-width="1.8"></circle>
+      <circle cx="16" cy="9" r="2.5" fill="#103a40" stroke="white" stroke-width="1.8"></circle>
+    </svg>RoboTwin Pro
+  </a>
+  <div class="links">
+    <a class="active" href="#overview">Overview</a><a href="#paired">Paired results</a><a href="#tasks">Tasks</a>
+    <a href="#recipe">Protocol</a>
+  </div>
+  <div class="nav-actions"><button id="print">Print report</button></div>
+</nav>
+</div>
+<main>
+<header id="overview">
+  <div class="eyebrow">@@title@@<span class="version">v3list50</span></div>
+  <div class="head"><h1>RoboTwin Pro · Seven perturbations</h1><button class="export button-primary" id="exportSummary">Export scores</button></div>
+  <p>@@subtitle@@</p>
+  <div class="metrics" id="metrics"><span><b>@@units@@</b>runs</span><span><b>@@slots@@</b>cases</span><span><b>@@built@@</b>stable scenes</span><span><b>@@calls@@</b>policy calls</span><span><b>@@steps@@</b>steps</span></div>
+</header>
+<section class="hero" aria-label="Fixed-list scores">
+  <article>
+    <div class="eyebrow">Lowest perturbed score</div>
+    <h2>@@name@@</h2>
+    <div class="big">@@drop@@<small>pp</small></div>
+    <p>Success rate changed from @@baseline@@ at baseline to @@current@@ under this perturbation.</p>
+    <div class="rule"></div>
+    <p>Every condition uses the same 50 tasks and 50 seeds per task. Each run changes just one factor.</p>
+    <a href="#paired">Inspect paired outcomes ↓</a>
+  </article>
+  <div class="body">
+    <div class="scroll"><table aria-label="Conditions ranked by success rate">
+      <thead><tr><th>Condition</th><th>Full-list rate</th><th>Wins / total</th><th>Δ (pp)</th><th>Unstable</th><th>Stable<br>rate</th><th>Calls</th></tr></thead>
+      <tbody id="overall">@@rows@@</tbody>
+    </table></div>
+    <p class="note">Each full-list rate uses all 2,500 cases. Unstable setups (@@unstable@@ across all conditions) have zero policy calls and steps. Stable rates exclude them. Deltas are in percentage points (pp).</p>
+  </div>
+</section>
+<noscript>Enable JavaScript for task details and CSV exports.</noscript>
+<section id="paired">
+  <div class="head">
+    <div><h2><span class="num">01</span>Which outcomes changed?</h2>
+      <p>Compare the same seeds when both setups were stable. Select a row to inspect individual tasks.</p></div>
+    <button class="export" id="exportPairs">Export pairs</button>
+  </div>
+  <div class="legend">
+    <span class="key"><i style="background:#177a6d"></i>Both won</span>
+    <span class="key"><i style="background:#cd623a"></i>Lost</span>
+    <span class="key"><i style="background:#75c4a0"></i>Gained</span>
+    <span class="key"><i style="background:#d6dfdf"></i>Both failed</span>
+  </div>
+  <div class="scroll">
+    <table id="groupTable" aria-label="Paired outcomes by condition">
+      <thead><tr><th>Condition</th><th>Pairs</th><th>Baseline wins</th><th>New wins</th><th>Δ (pp)</th>
+        <th>Transitions</th><th>Both won</th><th>Lost</th><th>Gained</th><th>Both failed</th></tr></thead>
+      <tbody id="groups"></tbody>
+    </table>
+  </div>
+  <div class="worst" id="worst" aria-live="polite"></div>
+  <p class="note">The table uses stable pairs. The task list ranks changes across all 50 seeds per task, including unstable cases.</p>
+</section>
+<section id="tasks">
+  <div class="head"><div><h2><span class="num">02</span>Task matrix</h2>
+    <p>Select a column to sort or a cell to inspect all 50 seeds. A single success adds two percentage points to the full-list rate.</p></div></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Find a task, e.g. bottle" aria-label="Filter task names">
+    <select id="view" aria-label="Metric">
+      <option value="rate">Full-list rate</option><option value="gap">Full-list change (pp)</option>
+      <option value="paired">Paired change (pp)</option><option value="success">Wins / stable scenes</option>
+      <option value="unstable">Unstable count</option><option value="built">Stable rate</option>
+    </select>
+    <select id="filter" aria-label="Setup stability"><option value="all">All tasks</option><option value="unstable">Any unstable</option><option value="built">All stable</option></select>
+    <button id="reset">Reset</button><div class="right"><span class="count" id="count" aria-live="polite"></span><button id="exportMatrix">Export view</button></div>
+  </div>
+  <div class="legend" id="matrixNote"></div>
+  <div class="scroll matrix" id="matrix" tabindex="0" aria-label="Scrollable task matrix">
+    <table aria-label="Eight conditions per task"><thead id="heading"></thead><tbody id="details"></tbody></table>
+  </div>
+  <p class="note">Rendering can vary across processes. A few changed outcomes out of 50 cases are weak evidence of a policy improvement.</p>
+</section>
+
+<section id="recipe">
+  <h2><span class="num">03</span>Evaluation protocol</h2>
+  <div class="two">
+    <article><h3>Scoring</h3>
+      <p>Each of the @@units@@ cells uses the same 50 ordered seeds for that task. Layout and robot start permit unstable setups. These stay separate from policy failures.</p>
+      <p>All 17,500 perturbed cases are paired with baseline cases by task and seed.</p>
+    </article>
+    <article><h3>Policy</h3>
+      <p>The <code>v3list50</code> protocol uses <code>demo_clean</code>, three RGB streams and explicit noise. Each policy call returns a chunk of 50 actions.</p>
+    </article>
+
+  </div>
+  <details><summary>What each perturbation changes</summary>
+    <div class="scroll"><table aria-label="Condition details">
+      <thead><tr><th>Condition</th><th>Switches</th><th style="text-align:left">Change</th></tr></thead><tbody id="protocol"></tbody>
+    </table></div>
+  </details>
+</section>
+<footer class="head"><span>@@scope@@</span><a href="#overview">Back to overview ↑</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="chosen">@@badge@@
+  <div class="head"><h3 id="chosen" class="mono"></h3><button id="close" aria-label="Close seed details">Close ×</button></div>
+  <div class="tools">
+    <select id="condition" aria-label="Condition"></select>
+    <select id="outcome" aria-label="Outcome filter">
+      <option value="all">All seeds</option><option value="lost">Lost</option><option value="gained">Gained</option>
+      <option value="unstable">Either setup unstable</option><option value="retained">Both won</option><option value="both_failed">Both failed</option>
+    </select>
+    <div class="right"><span class="count" id="visibleSeeds" aria-live="polite"></span><button id="exportSeeds">Export seeds</button></div>
+  </div>
+  <p class="note" id="seedNote"></p>
+  <div class="scroll seeds"><table aria-label="Selected task seeds"><thead id="seedHeading"></thead><tbody id="seeds"></tbody></table></div>
+  <div class="tools"><button id="prev">← Previous</button><button id="next">Next →</button><small id="position"></small></div>
+</dialog>
+<script type="application/json" id="source">@@data@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('source').textContent);
+const {labels,cases,codes}=data;
+const groups=Object.keys(codes), conditions=groups.slice(1), tasks=Object.keys(cases).sort();
+const keyed=(rows,key)=>Object.fromEntries(rows.map(r=>[r[key],r]));
+const matrix=Object.fromEntries(tasks.map(t=>[t,keyed(data.by_task.filter(r=>r.task===t),'condition')]));
+const effects=Object.fromEntries(tasks.map(t=>[t,keyed(data.effects.filter(r=>r.task===t),'condition')]));
+const totals=keyed(data.by_condition,'condition');
+const number=n=>Number(n).toLocaleString('en-US');
+const percent=p=>p==null?'—':p.toFixed(2)+'%';
+const signed=n=>n==null?'—':(n>0?'+':'')+n.toFixed(2);
+const sign=n=>n>0?'up':n<0?'down':'';
+const ratio=(a,n)=>`${number(a)} / ${number(n)}`;
+
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty=n=>`<tr><td class="empty" colspan="${n}">No results match the filters</td></tr>`;
+const taskLink=(task,g)=>`<button class="link" data-task="${safe(task)}" data-group="${g}">${safe(task)}</button>`;
+function save(name,header,rows){
+  if(data.synthetic){
+    name='synthetic-demo-'+name;
+    header=['Source',...header];
+    rows=rows.map(row=>['synthetic_demo',...row]);
+  }
+  function quote(v){
+    let s=String(v??'');
+    if(typeof v==='string' && /^[=+\-@\t\r]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  const csv=[header,...rows].map(row=>row.map(quote).join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='RoboTwin-Pro-'+name+'.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$('exportSummary').onclick=()=>save('conditions',
+  ['Condition','Switches','Wins','Scheduled','Rate (%)','Change (pp)','Unstable','Stable scenes','Stable rate (%)','Policy failures','Calls','Steps'],
+  data.by_condition.map(r=>[labels[r.condition],codes[r.condition],r.success,r.n,r.success_pct,
+    r.condition==='baseline'?null:+(r.success_pct-totals.baseline.success_pct).toFixed(2),r.unstable,r.evaluated,r.evaluated_pct,r.policy_failed,r.inferences,r.steps]));
+const states={success:'Success',failed:'Failed',unstable:'Unstable'};
+const changes={retained:'Both won',lost:'Lost',gained:'Gained',both_failed:'Both failed',unstable:'Unstable'};
+const segments={retained:'#177a6d',lost:'#cd623a',gained:'#75c4a0',both_failed:'#d6dfdf'};
+function setGroup(g){
+  for(const tr of $('groups').rows){
+    const active=tr.dataset.group===g;
+    tr.classList.toggle('selected',active);
+    tr.querySelector('button').setAttribute('aria-pressed',active);
+  }
+  const rows=data.effects.filter(r=>r.condition===g).sort((a,b)=>a.delta_pp-b.delta_pp||a.task.localeCompare(b.task)).slice(0,3);
+  $('worst').innerHTML=`<strong>${safe(labels[g])} · Three lowest changes (pp)</strong>`+rows.map(r=>
+    `<span class="item">${taskLink(r.task,g)}<b class="${sign(r.delta_pp)}">${signed(r.delta_pp)}</b><small>Unstable ${r.unstable}</small></span>`).join('');
+}
+$('groups').innerHTML=[...data.valid_effects].sort((a,b)=>a.valid_delta_pp-b.valid_delta_pp).map(r=>{
+  const n=r.valid_n;
+  const bars=Object.entries(segments).map(([k,color])=>
+    `<i title="${changes[k]} ${r[k]}" style="background:${color};width:${n?100*r[k]/n:0}%"></i>`).join('');
+  return `<tr data-group="${r.condition}"><td><button class="link">${safe(labels[r.condition])}</button></td>
+    <td>${number(n)}</td><td>${number(r.valid_baseline)}</td><td>${number(r.perturbed)}</td>
+    <td class="${sign(r.valid_delta_pp)}">${signed(r.valid_delta_pp)}</td><td><div class="track">${bars}</div></td>
+    <td>${number(r.retained)}</td><td class="down">${number(r.lost)}</td><td class="up">${number(r.gained)}</td><td>${number(r.both_failed)}</td></tr>`;
+}).join('');
+$('groups').onclick=e=>{const tr=e.target.closest('tr');if(tr)setGroup(tr.dataset.group)};
+setGroup('@@focus@@');
+$('exportPairs').onclick=()=>save('pairs',
+  ['Condition','Stable pairs','Baseline wins','Perturbed wins','Change (pp)','Both won','Lost','Gained','Both failed'],
+  data.valid_effects.map(r=>[labels[r.condition],r.valid_n,r.valid_baseline,r.perturbed,r.valid_delta_pp,r.retained,r.lost,r.gained,r.both_failed]));
+
+let field='task',factor=1,visibleTasks=[];
+const label=g=>g==='task'?'Task':g==='robot'?'Robot start':labels[g];
+const explanations={
+  rate:'Darker cells indicate more successes across the full list.',
+  built:'Darker cells indicate higher success rates among stable scenes.',
+  gap:'Perturbed rate minus baseline across all 50 seeds, in percentage points. Green shows gains and orange shows losses.',
+  paired:'Both setups must be stable. Green shows gains and orange shows losses, in percentage points.',
+  success:'Wins divided by stable setups. Colors and sorting use the corresponding rate.',
+  unstable:'Darker cells indicate more unstable setups.'
+};
+function value(t,g){
+  if(g==='task')return t;
+  const r=matrix[t][g],view=$('view').value;
+  if(view==='paired'||view==='gap'){
+    if(g==='baseline')return null;
+    return view==='paired'?effects[t][g].valid_delta_pp:effects[t][g].delta_pp;
+  }
+  if(view==='unstable')return r.unstable;
+  return view==='rate'?r.success_pct:r.evaluated_pct;
+}
+function cell(t,g){
+  const v=value(t,g),view=$('view').value,r=matrix[t][g];
+  let text='—',bg='#f6f8f8';
+  if(v!=null){
+    const strength=Math.min(1,Math.abs(v)/100);
+    if(view==='paired'||view==='gap'){
+      text=signed(v);
+      bg=v<0?`rgba(208,93,42,${0.05+strength*.48})`:v>0?`rgba(10,150,119,${.1+strength*.55})`:bg;
+    }else if(view==='unstable'){
+      text=v;bg=v?`rgba(208,93,42,${.1+v/115})`:bg;
+    }else{
+      text=view==='success'?ratio(r.success,r.evaluated):view==='rate'?v+'%':percent(v);
+      bg=`rgba(17,145,124,${.025+strength*.36})`;
+    }
+  }
+  const title=`${t} · ${labels[g]} · ${r.success} wins, ${r.evaluated} stable, ${r.unstable} unstable, ${r.inferences} calls`;
+  return `<td style="background:${bg}"><button class="cell" data-task="${safe(t)}" data-group="${g}" title="${safe(title)}" aria-label="${safe(title)}">${text}</button></td>`;
+}
+function drawMatrix(){
+  const q=$('q').value.trim().toLowerCase(),filter=$('filter').value;
+  visibleTasks=tasks.filter(t=>{
+    const unstable=groups.some(g=>matrix[t][g].unstable>0);
+    return t.toLowerCase().includes(q)&&(filter==='all'||(filter==='unstable'?unstable:!unstable));
+  });
+  visibleTasks.sort((a,b)=>{
+    const x=value(a,field),y=value(b,field);
+    if(x===y)return a.localeCompare(b);
+    if(x==null)return 1;
+    if(y==null)return -1;
+    return (x<y?-1:1)*factor;
+  });
+  $('heading').innerHTML='<tr>'+['task',...groups].map(g=>{
+    const current=field===g;
+    return `<th aria-sort="${current?(factor===1?'ascending':'descending'):'none'}"><button class="sort" data-sort="${g}">${safe(label(g))} <span>${current?(factor===1?'↑':'↓'):'↕'}</span></button></th>`;
+  }).join('')+'</tr>';
+  $('details').innerHTML=visibleTasks.map(t=>`<tr><td>${taskLink(t,'@@focus@@')}</td>${groups.map(g=>cell(t,g)).join('')}</tr>`).join('')||empty(9);
+  $('matrixNote').textContent=explanations[$('view').value];
+  $('count').textContent=`${visibleTasks.length} / ${tasks.length} tasks`;
+  $('exportMatrix').disabled=!visibleTasks.length;
+  $('matrix').scrollTop=0;
+}
+$('heading').onclick=e=>{
+  const btn=e.target.closest('[data-sort]');if(!btn)return;
+  const k=btn.dataset.sort;
+  factor=field===k?-factor:k==='task'?1:-1;field=k;
+  drawMatrix();
+  $('heading').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true});
+};
+$('q').oninput=drawMatrix;
+$('view').onchange=$('filter').onchange=drawMatrix;
+$('reset').onclick=()=>{$('q').value='';$('filter').value='all';$('view').value='rate';field='task';factor=1;drawMatrix()};
+$('exportMatrix').onclick=()=>{
+  const col=$('view').selectedOptions[0].textContent;
+  const columns=$('view').value==='success'?groups.flatMap(g=>[labels[g]+' wins',labels[g]+' stable']):groups.map(g=>labels[g]+' '+col);
+  save('matrix-'+$('view').value,['Task',...columns],visibleTasks.map(t=>
+    [t,...groups.flatMap(g=>$('view').value==='success'?[matrix[t][g].success,matrix[t][g].evaluated]:[value(t,g)])]));
+};
+drawMatrix();
+
+function transition(a,b){
+  if(a==='unstable'||b==='unstable')return 'unstable';
+  if(a==='success')return b==='success'?'retained':'lost';
+  return b==='success'?'gained':'both_failed';
+}
+let selectedTask='',siblings=[],seedRows=[],seedHeader=[];
+$('condition').innerHTML=conditions.map(g=>`<option value="${g}">Baseline → ${safe(labels[g])}</option>`).join('');
+function showSeeds(){
+  const g=$('condition').value,all=cases[selectedTask];
+  const filter=$('outcome').value;
+  $('chosen').textContent=selectedTask;
+  $('seedNote').textContent='The list retains the frozen seed order. Calls and setup errors refer to the selected perturbation.';
+  seedHeader=['Seed','Baseline',labels[g],'Change','Base steps','New steps','Calls','Setup error'];
+  $('seedHeading').innerHTML='<tr>'+seedHeader.map(k=>`<th>${safe(k)}</th>`).join('')+'</tr>';
+  seedRows=[];
+  for(const [seed,c] of all){
+    const baseline=c.baseline,target=c[g];
+    const tr=transition(baseline[0],target[0]);
+    if(filter!=='all'&&tr!==filter)continue;
+    const reason=String(target[3]||'—').replace(/^Objects is unstable in seed\(\d+\), unstable objects:\s*/,'Unstable objects ');
+    const row=[seed,states[baseline[0]],states[target[0]],changes[tr],baseline[1],target[1],target[2],reason];
+    seedRows.push(row);
+  }
+  $('seeds').innerHTML=seedRows.map(row=>'<tr'+(row.includes('Unstable')?' class="warn"':'')+'>'+row.map(v=>{
+    const tone=['Success','Gained'].includes(v)?'up':['Unstable','Lost'].includes(v)?'down':'';
+    return `<td class="${tone}">${safe(v)}</td>`;
+  }).join('')+'</tr>').join('')||empty(seedHeader.length);
+  $('visibleSeeds').textContent=`${seedRows.length} / ${all.length} seeds`;
+  $('exportSeeds').disabled=!seedRows.length;
+  const ix=siblings.indexOf(selectedTask);
+  $('prev').disabled=ix<=0;$('next').disabled=ix+1>=siblings.length;
+  $('position').textContent=`Task ${ix+1} / ${siblings.length}`;
+  $('seeds').closest('.scroll').scrollTo(0,0);
+}
+function pickTask(name,group,source){
+  siblings=source;
+  selectedTask=name;
+  $('condition').value=group==='baseline'?'@@focus@@':group;
+  $('outcome').value='all';
+  showSeeds();
+  $('detail').showModal();
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-task]');if(!btn)return;
+  const list=btn.closest('#details')?visibleTasks:tasks;
+  pickTask(btn.dataset.task,btn.dataset.group,list);
+});
+$('prev').onclick=()=>{selectedTask=siblings[siblings.indexOf(selectedTask)-1];showSeeds()};
+$('next').onclick=()=>{selectedTask=siblings[siblings.indexOf(selectedTask)+1];showSeeds()};
+$('close').onclick=()=>$('detail').close();
+$('condition').onchange=$('outcome').onchange=showSeeds;
+$('exportSeeds').onclick=()=>save(selectedTask+'-'+$('condition').value+'-'+$('outcome').value,['Task',...seedHeader],seedRows.map(r=>[selectedTask,...r]));
+
+const configs={
+  baseline:'Run the corrected.v6 baseline without perturbations.',
+  noise:'Select one of five image noise modes per seed and apply level 2 or 3. Preserve draw order across skipped frames.',
+  light:'Vary color, direction and shadows. Keep the lights pointing downward.',
+  camera:'Change the head camera pose and hold both wrist cameras fixed.',
+  robot:'Vary the starting joint angles and gripper openings. Correct arm contact and enforce gripper travel limits.',
+  background:'Replace wall and table textures. Vary material parameters and the existing floor. Keep X15 off.',
+  layout:'Rotate around the vertical world axis. Move objects and distractors. Track unstable setups separately.',
+  language:'Fill revised templates using the frozen scene and verify the actual policy prompt.'
+};
+$('protocol').innerHTML=groups.map(g=>`<tr><td>${safe(labels[g])}</td><td>${codes[g]}</td><td style="text-align:left;white-space:normal;min-width:240px">${configs[g]}</td></tr>`).join('');
+const links=Array.from(document.querySelectorAll('nav .links a'));
+function markSection(){
+  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=100).pop()||links[0];
+  for(const link of links)link.classList.toggle('active',link===current);
+}
+window.addEventListener('scroll',markSection,{passive:true});
+$('print').onclick=()=>window.print();
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=Array.from(document.querySelectorAll('details:not([open])'));closed.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));
+</script>
+</body>
+</html>

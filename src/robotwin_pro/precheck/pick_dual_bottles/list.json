@@ -1,0 +1,971 @@
+{
+  "complete": true,
+  "instruction": {
+    "config_eval_instruction": null,
+    "generator": "generate_episode_descriptions",
+    "made_by": "survey.py expert (fixed shards)",
+    "max_descriptions": 1,
+    "select": "random.Random(f'{seed}:select').choice",
+    "type": "seen"
+  },
+  "schema": 2,
+  "seed_start": 100000,
+  "selected": [
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both the narrow-necked bottle and the bottle with ridges near base simultaneously.",
+      "seed": 100000,
+      "shard_index": 0,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Grasp both bottles, the bottle with ridges on bottom and the medium green bottle with capped neck, simultaneously.",
+      "seed": 100001,
+      "shard_index": 0,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise the plastic drink bottle and the bottle with ridges near base at the same time.",
+      "seed": 100002,
+      "shard_index": 0,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Hold both the long thin bottle and the medium-sized green bottle, one in each arm.",
+      "seed": 100003,
+      "shard_index": 0,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Lift the narrow-necked bottle and the smooth green bottle together with both arms.",
+      "seed": 100004,
+      "shard_index": 0,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise the bottle with white neck and red top and the medium-sized green bottle at the same time.",
+      "seed": 100005,
+      "shard_index": 0,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use both arms together to pick the Coca-Cola bottle and the smooth green plastic bottle.",
+      "seed": 100006,
+      "shard_index": 0,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Secure the red-capped bottle and the smooth green plastic bottle simultaneously with separate arms.",
+      "seed": 100007,
+      "shard_index": 0,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Reach for the long thin bottle and the medium green bottle with both arms simultaneously.",
+      "seed": 100008,
+      "shard_index": 0,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Grab both bottles at once: the bottle with white neck and red top and the medium green bottle with capped neck.",
+      "seed": 100009,
+      "shard_index": 0,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick up the medium dark brown bottle and the green bottle with indented base simultaneously.",
+      "seed": 100011,
+      "shard_index": 1,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use both arms to lift the bottle with ridges on bottom and the medium-sized green bottle together.",
+      "seed": 100012,
+      "shard_index": 1,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Lift the two bottles the hand-sized soda bottle and the medium-sized green bottle together.",
+      "seed": 100013,
+      "shard_index": 1,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both bottles together, the brown bottle with red label and the medium green bottle with capped neck.",
+      "seed": 100014,
+      "shard_index": 1,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Catch the brown bottle with red label and the bottle with ridges near base in parallel.",
+      "seed": 100015,
+      "shard_index": 1,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick up the medium dark brown bottle and the smooth green bottle in one synchronized motion.",
+      "seed": 100016,
+      "shard_index": 1,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use both arms together to pick the dark drink bottle with logo and the medium green bottle with capped neck.",
+      "seed": 100017,
+      "shard_index": 1,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use each arm to secure one bottle, the long thin bottle and the bottle with narrow top.",
+      "seed": 100018,
+      "shard_index": 1,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both the narrow-necked bottle and the green bottle with indented base simultaneously.",
+      "seed": 100019,
+      "shard_index": 1,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use each arm to grab one of the plastic drink bottle and the bottle with narrow top.",
+      "seed": 100020,
+      "shard_index": 2,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use separate arms to grasp the hand-sized soda bottle and the medium-sized green bottle simultaneously.",
+      "seed": 100021,
+      "shard_index": 2,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick up the smooth bottle with red lid and the smooth green plastic bottle simultaneously.",
+      "seed": 100022,
+      "shard_index": 2,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both the brown bottle with red label and the smooth green bottle simultaneously.",
+      "seed": 100023,
+      "shard_index": 2,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Hold both the long thin bottle and the medium green bottle, one in each arm.",
+      "seed": 100024,
+      "shard_index": 2,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Catch the bottle with white neck and red top and the bottle with white printed label in parallel.",
+      "seed": 100025,
+      "shard_index": 2,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both bottles together, the narrow-necked bottle and the bottle with white printed label.",
+      "seed": 100026,
+      "shard_index": 2,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Take hold of the smooth bottle with red lid and the bottle with white printed label at once.",
+      "seed": 100028,
+      "shard_index": 2,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use each arm to secure one bottle, the smooth bottle with red lid and the bottle with narrow top.",
+      "seed": 100029,
+      "shard_index": 2,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Lift the plastic drink bottle and the green bottle with indented base together with both arms.",
+      "seed": 100030,
+      "shard_index": 3,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Grab both bottles at once: the plastic drink bottle and the medium green bottle with capped neck.",
+      "seed": 100031,
+      "shard_index": 3,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Secure the Coca-Cola bottle and the plastic bottle simultaneously with separate arms.",
+      "seed": 100032,
+      "shard_index": 3,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Each arm should lift one bottle: the bottle with white neck and red top and the smooth green bottle.",
+      "seed": 100033,
+      "shard_index": 3,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Hold both the Coca-Cola bottle and the medium green bottle, one in each arm.",
+      "seed": 100034,
+      "shard_index": 3,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Simultaneously grasp and lift the hand-sized soda bottle and the medium green bottle.",
+      "seed": 100035,
+      "shard_index": 3,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick up the smooth bottle with red lid and the smooth green bottle simultaneously.",
+      "seed": 100037,
+      "shard_index": 3,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Lift the narrow-necked bottle with one arm and the medium green bottle with capped neck with the other.",
+      "seed": 100038,
+      "shard_index": 3,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Hold both the brown bottle with red label and the smooth green bottle, one in each arm.",
+      "seed": 100039,
+      "shard_index": 3,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use one arm for the hand-sized soda bottle and the other for the smooth green plastic bottle.",
+      "seed": 100040,
+      "shard_index": 4,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use one arm for the medium dark brown bottle and the other for the handheld green bottle.",
+      "seed": 100041,
+      "shard_index": 4,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use each arm to secure one bottle, the Coca-Cola bottle and the bottle with ridges near base.",
+      "seed": 100042,
+      "shard_index": 4,
+      "shard_pos": 2
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Reach for the dark drink bottle with logo and the handheld green bottle with both arms simultaneously.",
+      "seed": 100043,
+      "shard_index": 4,
+      "shard_pos": 3
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Simultaneously grasp and lift the dark drink bottle with logo and the plastic bottle.",
+      "seed": 100044,
+      "shard_index": 4,
+      "shard_pos": 4
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Reach for the bottle with ridges on bottom and the smooth green plastic bottle with both arms simultaneously.",
+      "seed": 100045,
+      "shard_index": 4,
+      "shard_pos": 5
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Raise both the bottle with ridges on bottom and the smooth green bottle simultaneously.",
+      "seed": 100046,
+      "shard_index": 4,
+      "shard_pos": 6
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Grab the red-capped bottle and the medium green bottle with capped neck together.",
+      "seed": 100047,
+      "shard_index": 4,
+      "shard_pos": 7
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use both arms to lift the dark drink bottle with logo and the bottle with white printed label together.",
+      "seed": 100048,
+      "shard_index": 4,
+      "shard_pos": 8
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick the hand-sized soda bottle and the smooth green bottle up in parallel.",
+      "seed": 100049,
+      "shard_index": 4,
+      "shard_pos": 9
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Pick the medium dark brown bottle as the other arm picks the plastic bottle.",
+      "seed": 100050,
+      "shard_index": 5,
+      "shard_pos": 0
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Take the brown bottle with red label and the plastic bottle together, one per arm.",
+      "seed": 100051,
+      "shard_index": 5,
+      "shard_pos": 1
+    },
+    {
+      "info": {
+        "{A}": "001_bottle/base13",
+        "{B}": "001_bottle/base16"
+      },
+      "instruction": "Use each arm to secure one bottle, the plastic drink bottle and the plastic bottle.",
+      "seed": 100052,
+      "shard_index": 5,
+      "shard_pos": 2
+    }
+  ],
+  "source": {
+    "first_shard": 0,
+    "fix_profile_sha256": "d685055b5ce9321fcefe71b8942058771ae5b370480771eddebd3ef785b4e1f4",
+    "robotwin_tree": "6bb1c0eb23041b38c75025f28299f35add645e35",
+    "shard_base": 100000,
+    "shard_size": 10,
+    "shards_used": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "task": "pick_dual_bottles",
+  "task_config": "demo_clean",
+  "tried": [
+    {
+      "seed": 100000,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100001,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100002,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100003,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100004,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100005,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100006,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100007,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100008,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100009,
+      "selected": true,
+      "shard_index": 0,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100010,
+      "selected": false,
+      "shard_index": 1,
+      "shard_pos": 0,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100011,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100012,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100013,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100014,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100015,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100016,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100017,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100018,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100019,
+      "selected": true,
+      "shard_index": 1,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100020,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100021,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100022,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100023,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100024,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100025,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100026,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100027,
+      "selected": false,
+      "shard_index": 2,
+      "shard_pos": 7,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100028,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100029,
+      "selected": true,
+      "shard_index": 2,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100030,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100031,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100032,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100033,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100034,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100035,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "check_success": false,
+      "error_type": null,
+      "plan_success": false,
+      "seed": 100036,
+      "selected": false,
+      "shard_index": 3,
+      "shard_pos": 6,
+      "stage": "check",
+      "status": "fail",
+      "success": false
+    },
+    {
+      "seed": 100037,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100038,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100039,
+      "selected": true,
+      "shard_index": 3,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100040,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100041,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100042,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100043,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 3,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100044,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 4,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100045,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 5,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100046,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 6,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100047,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 7,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100048,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 8,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100049,
+      "selected": true,
+      "shard_index": 4,
+      "shard_pos": 9,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100050,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 0,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100051,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 1,
+      "status": "success",
+      "success": true
+    },
+    {
+      "seed": 100052,
+      "selected": true,
+      "shard_index": 5,
+      "shard_pos": 2,
+      "status": "success",
+      "success": true
+    }
+  ],
+  "want": 50
+}

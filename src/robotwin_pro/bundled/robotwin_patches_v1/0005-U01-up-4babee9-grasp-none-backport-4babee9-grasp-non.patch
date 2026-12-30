@@ -1,0 +1,102 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U01-up-4babee9-grasp-none: backport 4babee9 grasp-none
+ planning failure
+
+Backport of upstream 4babee9 behind a switch. When choose_grasp_pose
+finds no reachable grasp pose, grasp_actor sets plan_success = False and
+returns (None, []) instead of building a move with target_pose=None and
+failing with an AssertionError. put_bottles_dustbin only edits the
+returned grasp actions when planning succeeded.
+
+With the switch on, envs/_base_task.py and envs/put_bottles_dustbin.py
+fold to the upstream 4babee9 versions.
+
+Upstream: 4babee9f9ceb689dd683331e9f1e7b25e12ec541
+Fix-Id: U01-up-4babee9-grasp-none
+---
+ envs/_base_task.py          |  6 ++++++
+ envs/_mp_fixes.py           |  1 +
+ envs/put_bottles_dustbin.py | 19 +++++++++++++++----
+ 3 files changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index ace13e6c80f911ac32fb05332ac2e9896e37547c..2ef434bb0aa709dc3b5f69ffb4bcca9565ed0b60 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -27,6 +27,7 @@ import glob
+ 
+ 
+ from ._GLOBAL_CONFIGS import *
++from . import _mp_fixes
+ 
+ from typing import Optional, Literal
+ 
+@@ -1273,6 +1274,11 @@ class Base_Task(gym.Env):
+             target_dis=grasp_dis,
+             contact_point_id=contact_point_id,
+         )
++        if _mp_fixes.on("U01-up-4babee9-grasp-none"):
++            if pre_grasp_pose is None or grasp_pose is None:
++                # no contact point has a reachable grasp pose (choose_best_pose found no plan): a planning failure
++                self.plan_success = False
++                return None, []
+         if pre_grasp_pose == grasp_pose:
+             return arm_tag, [
+                 Action(arm_tag, "move", target_pose=pre_grasp_pose),
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index b609c98b6a64572bd4bb7704c54b4552aecc2b14..4ee4b4251ad1e72e5ec63e75753bc16995362fb2 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -44,6 +44,7 @@ KNOWN: dict[str, str] = {
+     "A01-bottle19-contact": "001_bottle variant 19: contact points moved to 0.15 m height (upstream #482).",
+     "A02-phone4-contact": "077_phone variant 4: contact points moved to 0.0179 m and flipped 180 deg about local X, only when placed local +y up (upstream #486).",
+     "A03-basket1-contact": "110_basket variant 1: contact points moved up to the rim at 0.1719 m (not reported upstream).",
++    "U01-up-4babee9-grasp-none": "Backport 4babee9: no reachable grasp pose is a planning failure, not an AssertionError.",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+diff --git a/envs/put_bottles_dustbin.py b/envs/put_bottles_dustbin.py
+index bb26da0c3fa210154b8660098520653eef028af5..51ef03b283287507491f55930df59d422bcdcf24 100644
+--- a/envs/put_bottles_dustbin.py
++++ b/envs/put_bottles_dustbin.py
+@@ -1,5 +1,6 @@
+ from ._base_task import Base_Task
+ from .utils import *
++from . import _mp_fixes
+ import sapien
+ from copy import deepcopy
+ 
+@@ -94,8 +95,13 @@ class put_bottles_dustbin(Base_Task):
+             else:
+                 # Grasp the bottle with right arm while moving left arm to origin
+                 right_action = self.grasp_actor(bottle, arm_tag=arm_tag, pre_grasp_dis=0.1)
+-                right_action[1][0].target_pose[2] += delta_dis
+-                right_action[1][1].target_pose[2] += delta_dis
++                if _mp_fixes.on("U01-up-4babee9-grasp-none"):
++                    if self.plan_success:
++                        right_action[1][0].target_pose[2] += delta_dis
++                        right_action[1][1].target_pose[2] += delta_dis
++                else:
++                    right_action[1][0].target_pose[2] += delta_dis
++                    right_action[1][1].target_pose[2] += delta_dis
+                 self.move(right_action, self.back_to_origin("left"))
+                 # Move right arm up
+                 self.move(self.move_by_displacement(arm_tag, z=0.1))
+@@ -113,8 +119,13 @@ class put_bottles_dustbin(Base_Task):
+                     ))
+                 # Grasp the bottle with left arm (adjusted height)
+                 left_action = self.grasp_actor(bottle, arm_tag="left", pre_grasp_dis=0.1)
+-                left_action[1][0].target_pose[2] -= delta_dis
+-                left_action[1][1].target_pose[2] -= delta_dis
++                if _mp_fixes.on("U01-up-4babee9-grasp-none"):
++                    if self.plan_success:
++                        left_action[1][0].target_pose[2] -= delta_dis
++                        left_action[1][1].target_pose[2] -= delta_dis
++                else:
++                    left_action[1][0].target_pose[2] -= delta_dis
++                    left_action[1][1].target_pose[2] -= delta_dis
+                 self.move(left_action)
+                 # Open right gripper
+                 self.move(self.open_gripper(ArmTag("right")))

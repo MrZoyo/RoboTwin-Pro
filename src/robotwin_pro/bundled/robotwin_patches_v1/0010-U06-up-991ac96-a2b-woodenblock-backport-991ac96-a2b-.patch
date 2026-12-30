@@ -1,0 +1,93 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] U06-up-991ac96-a2b-woodenblock: backport 991ac96 a2b object A
+ pool
+
+Backport of upstream 991ac96 behind a switch. place_a2b_left and
+place_a2b_right no longer draw 086_woodenblock as the grasped object A;
+it stays a candidate for the reference object B. As upstream does,
+place_a2b_right then draws A from the filtered object_list rather than
+from object_list_np. With the switch on, some seeds draw a different
+object A, and the random draws after it shift.
+
+With the switch on, both files fold to the upstream 991ac96 versions.
+
+Upstream: 991ac96bea20ce98a1e70a76f3970dac2701ccf3
+Fix-Id: U06-up-991ac96-a2b-woodenblock
+---
+ envs/_mp_fixes.py       |  1 +
+ envs/place_a2b_left.py  | 11 ++++++++++-
+ envs/place_a2b_right.py | 11 ++++++++++-
+ 3 files changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index f1577cf517b23a63a5a49a4fa017981424512eb5..265b17b8096ddbc8b8c8a38fbd3c71c9b65b9bd0 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -49,6 +49,7 @@ KNOWN: dict[str, str] = {
+     "U03-up-dd4d62b-cabinet-reach": "Backport dd4d62b: put_object_cabinet pulls the drawer 5 times and places with pre_dis 0.10, dis 0.07.",
+     "U04-up-0381302-microwave-arc": "Backport 0381302: open_microwave swings the gripper about the door hinge and re-grasps at most twice.",
+     "U05-up-7a0fef8-stamp-preplace": "Backport 7a0fef8: stamp_seal places the seal with pre_dis 0.03 instead of 0.1.",
++    "U06-up-991ac96-a2b-woodenblock": "Backport 991ac96: place_a2b_left/right never draw 086_woodenblock as the grasped object A.",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+diff --git a/envs/place_a2b_left.py b/envs/place_a2b_left.py
+index 0d2aa254d59a0180fed0ab824cf06e37bc5344d5..40be8530dc4ec42eb3007db341db1be898a8760b 100644
+--- a/envs/place_a2b_left.py
++++ b/envs/place_a2b_left.py
+@@ -3,6 +3,7 @@ from .model_utils import get_available_model_ids
+ from .utils import *
+ import sapien
+ import math
++from . import _mp_fixes
+ from ._GLOBAL_CONFIGS import *
+ from copy import deepcopy
+ import numpy as np
+@@ -68,7 +69,15 @@ class place_a2b_left(Base_Task):
+         if try_num > try_lim:
+             raise "Actor create limit!"
+ 
+-        self.selected_modelname_A = np.random.choice(object_list)
++        if _mp_fixes.on("U06-up-991ac96-a2b-woodenblock"):
++            # "086_woodenblock" is only kept as an object B (reference) candidate:
++            # it has no usable contact points for grasp pose generation and its
++            # extent (~10.3 cm) exceeds the gripper opening (~9 cm), so it can
++            # never be grasped as object A.
++            object_list_A = [name for name in object_list if name != "086_woodenblock"]
++            self.selected_modelname_A = np.random.choice(object_list_A)
++        else:
++            self.selected_modelname_A = np.random.choice(object_list)
+ 
+         available_model_ids = get_available_model_ids(self.selected_modelname_A)
+         if not available_model_ids:
+diff --git a/envs/place_a2b_right.py b/envs/place_a2b_right.py
+index a0c5223c6d287dc84e89df3abd4eee17fd7840ad..a9f6383718251cb49eebf56f0945776eaede0d3a 100644
+--- a/envs/place_a2b_right.py
++++ b/envs/place_a2b_right.py
+@@ -3,6 +3,7 @@ from .model_utils import get_available_model_ids
+ from .utils import *
+ import sapien
+ import math
++from . import _mp_fixes
+ from ._GLOBAL_CONFIGS import *
+ from copy import deepcopy
+ import numpy as np
+@@ -69,7 +70,15 @@ class place_a2b_right(Base_Task):
+         if try_num > try_lim:
+             raise "Actor create limit!"
+ 
+-        self.selected_modelname_A = np.random.choice(object_list_np)
++        if _mp_fixes.on("U06-up-991ac96-a2b-woodenblock"):
++            # "086_woodenblock" is only kept as an object B (reference) candidate:
++            # it has no usable contact points for grasp pose generation and its
++            # extent (~10.3 cm) exceeds the gripper opening (~9 cm), so it can
++            # never be grasped as object A.
++            object_list_A = [name for name in object_list if name != "086_woodenblock"]
++            self.selected_modelname_A = np.random.choice(object_list_A)
++        else:
++            self.selected_modelname_A = np.random.choice(object_list_np)
+         available_model_ids = get_available_model_ids(self.selected_modelname_A)
+         self.selected_model_id_A = np.random.choice(available_model_ids)
+         if not available_model_ids:

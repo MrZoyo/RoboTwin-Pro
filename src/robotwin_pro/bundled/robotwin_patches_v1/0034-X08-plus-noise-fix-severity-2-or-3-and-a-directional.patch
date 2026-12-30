@@ -1,0 +1,202 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X08-plus-noise-fix: severity 2 or 3 and a directional motion
+ kernel
+
+Modifier of X01-plus-noise; it has no effect while X01 is off. Ports
+the two image changes of MrZoyo/RoboTwin2.0-Plus@e05a854 (branch
+fix/noise-severity-motion-blur of a fork of RoboTwin 2.0-Plus):
+- severity uniform over {2, 3} (the fork draws integers(2, 4)) instead
+  of RoboTwin 2.0-Plus's np.random.randint(2, 3), which is always 2
+- the motion-blur kernel is one row of the 1-D Gaussian (row r of a
+  (2r+1) x (2r+1) kernel), rotated by the per-frame angle and
+  normalised, so the blur has a direction; Plus's kernel is the outer
+  product of the 1-D Gaussian, which is isotropic, so its rotation has
+  no effect
+The severity comes from a stream derived from (X08, task, seed); the
+fork's other change, a default_rng(seed) stream for the noise draws, is
+superseded by the streams of envs/_mp_plus.py and not ported. Besides
+envs/_mp_plus.py and the registry, the patch only adds X08 to the three
+X tests of envs/_base_task.py, so that X08 alone switches the per-episode
+record on (a record-only control run).
+
+Upstream: MrZoyo/RoboTwin2.0-Plus@e05a854
+Fix-Id: X08-plus-noise-fix
+---
+ envs/_base_task.py |  6 ++---
+ envs/_mp_fixes.py  |  3 ++-
+ envs/_mp_plus.py   | 57 ++++++++++++++++++++++++++++++++++------------
+ 3 files changed, 48 insertions(+), 18 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 2f42260555bd26635d481c0b0d516b66234444e7..00ef670c952dcfb8027b41b39086016d708e56f1 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -85,7 +85,7 @@ class Base_Task(gym.Env):
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background", "X06-plus-layout", "X07-plus-language"):
++                            "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -279,7 +279,7 @@ class Base_Task(gym.Env):
+ 
+         self.stage_success_tag = False
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background", "X06-plus-layout", "X07-plus-language"):
++                            "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -971,7 +971,7 @@ class Base_Task(gym.Env):
+ 
+     def close_env(self, clear_cache=False):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-                            "X05-plus-background", "X06-plus-layout", "X07-plus-language"):
++                            "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 5016a0435803e03cabc47dcf86334c3a894784a4..990f57fdfc05310e204e9b3639508fe15bfd7b2c 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -95,6 +95,7 @@ KNOWN: dict[str, str] = {
+     "X05-plus-background": "RoboTwin 2.0-Plus background (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_background_plus.yml): the base background texture swap with clean_background_rate 0.02 (unseen textures in eval mode), B1 wall colour tint uniform [0.4, 1.8] per channel (seen only where the wall has no texture), B2 tabletop metallic [0, 0.8], roughness [0.05, 0.95] and colour tint [0.4, 1.8] (create_table gets the surface_params argument while the switch is on), and a static floor box named ground with a colour uniform [0.3, 1.0]. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_background false.",
+     "X06-plus-layout": "RoboTwin 2.0-Plus object layout (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_objects_plus.yml): after load_actors every named actor except table, wall, ground and names starting with link or base is moved by Gaussian x, y noise (std 0.02 m) and turned by a uniform angle in [-15, 15] deg about its local z axis (O2); then the cluttered table is built with clean_background_rate 0.02 and a distractor count uniform in [3, 15] (O1). Physical change: task objects move and distractors are added; the draws come from a stream derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream is unchanged. Needs cluttered_table false.",
+     "X07-plus-language": "RoboTwin 2.0-Plus language (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_language_plus.yml, mode language_plus): Base_Task.set_instruction replaces the instruction it is given by one drawn from the task's pool r1_distraction + r2_commonsense + r3_reasoning in description/task_instruction_plus/<task>.json (byte copies of Plus). The draw comes from a stream derived from (task, seed) in envs/_mp_plus.py; a missing file or an empty pool raises.",
++    "X08-plus-noise-fix": "Modifier of X01-plus-noise (no effect while X01 is off), after MrZoyo/RoboTwin2.0-Plus@e05a854: the noise severity is 2 or 3 (uniform) instead of always 2, and the motion-blur kernel is directional (one row of the 1-D Gaussian, rotated) instead of Plus's isotropic outer product. The severity comes from a stream derived from (task, seed) in envs/_mp_plus.py; nothing else of e05a854 is ported.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -154,7 +155,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+-            "X05-plus-background", "X06-plus-layout", "X07-plus-language")
++            "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index aed7db02c7c5735933955b61dc2118befd1bac39..9ab4b8b1a6082334e67a4999c7570f215c4c2da8 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -121,6 +121,13 @@ PARAMS: dict[str, dict] = {
+         "pools": ("r1_distraction", "r2_commonsense", "r3_reasoning"),
+         "directory": "description/task_instruction_plus",
+     },
++    "X08-plus-noise-fix": {
++        "source": "MrZoyo/RoboTwin2.0-Plus@e05a854c7850fcc787c2e1a5ab70f2730f1e4a3c (severity and motion kernel only)",
++        "requires": "X01-plus-noise",
++        # The fork draws integers(2, 4): severity 2 or 3
++        "severity_randint": (2, 4),
++        "motion_kernel": "directional: one row of the 1-D Gaussian, then rotated",
++    },
+ }
+ 
+ _episode = None
+@@ -175,9 +182,11 @@ class Episode:
+         }
+         self.frames_rng = None
+         self.noise = None
++        if self.on("X08-plus-noise-fix"):
++            self.record["X08-plus-noise-fix"] = {"active": self.on("X01-plus-noise")}
+         if self.on("X01-plus-noise"):
+             _cv2()  # fail at setup, not at the first frame
+-            self.noise = noise_episode(task, seed)
++            self.noise = noise_episode(task, seed, self.on("X08-plus-noise-fix"))
+             # Per-frame draws (apply probability, motion angle, glass displacement maps): one stream per episode.
+             self.frames_rng = stream_rng("X01-plus-noise", "frames", task, seed)
+             self.record["X01-plus-noise"] = {
+@@ -305,13 +314,20 @@ def finish(reason):
+ # X01: sensor noise N1-N5 on the RGB of every camera in get_obs
+ 
+ 
+-def noise_episode(task, seed):
+-    """Episode-level noise parameters: type (seed % 5), severity, s and the (unused) zoom factor."""
++def noise_episode(task, seed, fix=False):
++    """Episode-level noise parameters: type (seed % 5), severity, s and the (unused) zoom factor.
++
++    fix: X08-plus-noise-fix is on too: severity 2 or 3 from X08's own stream, and the directional motion kernel.
++    """
+     cfg = PARAMS["X01-plus-noise"]
+     types = cfg["types"]
+     noise_type = types[int(seed) % len(types)]
+-    lo, hi = cfg["severity_randint"]
+-    severity = int(stream_rng("X01-plus-noise", "severity", task, seed).randint(lo, hi))
++    if fix:
++        lo, hi = PARAMS["X08-plus-noise-fix"]["severity_randint"]
++        severity = int(stream_rng("X08-plus-noise-fix", "severity", task, seed).randint(lo, hi))
++    else:
++        lo, hi = cfg["severity_randint"]
++        severity = int(stream_rng("X01-plus-noise", "severity", task, seed).randint(lo, hi))
+     s = (severity - 1) / 4.0
+     zoom_factor = None
+     if noise_type == "zoom":
+@@ -319,15 +335,24 @@ def noise_episode(task, seed):
+         zoom_min = 1.00
+         zoom_max = 1.1 + s * (1.56 - 1.11)
+         zoom_factor = float(stream_rng("X01-plus-noise", "zoom", task, seed).uniform(zoom_min, zoom_max))
+-    return {"type": noise_type, "severity": severity, "s": s, "zoom_factor": zoom_factor}
++    return {"type": noise_type, "severity": severity, "s": s, "zoom_factor": zoom_factor,
++            "motion_kernel": "directional" if fix else "isotropic"}
+ 
+ 
+-def motion_kernel(r, sigma, angle):
++def motion_kernel(r, sigma, angle, directional=False):
+     cv2 = _cv2()
+     ksize = 2 * r + 1
+-    # Correct way — no dst argument
+-    kernel_1d = cv2.getGaussianKernel(ksize, sigma, cv2.CV_32F)
+-    kernel = kernel_1d @ kernel_1d.T  # outer product
++    if directional:
++        # X08 (fork e05a854): one row of the 1-D Gaussian, an oriented motion path
++        kernel_1d = cv2.getGaussianKernel(
++            ksize, sigma, cv2.CV_32F
++        ).ravel()
++        kernel = np.zeros((ksize, ksize), dtype=np.float32)
++        kernel[r, :] = kernel_1d   # oriented Gaussian motion path
++    else:
++        # Correct way — no dst argument
++        kernel_1d = cv2.getGaussianKernel(ksize, sigma, cv2.CV_32F)
++        kernel = kernel_1d @ kernel_1d.T  # outer product
+ 
+     # Rotate kernel
+     M = cv2.getRotationMatrix2D(((ksize - 1) / 2, (ksize - 1) / 2), angle, 1.0)
+@@ -336,8 +361,11 @@ def motion_kernel(r, sigma, angle):
+     return kernel
+ 
+ 
+-def corrupt_image(img, noise_type, s, rng):
+-    """One camera image (H, W, 3) uint8 -> corrupted copy; per-frame draws from `rng` (Plus: np.random)."""
++def corrupt_image(img, noise_type, s, rng, directional=False):
++    """One camera image (H, W, 3) uint8 -> corrupted copy; per-frame draws from `rng` (Plus: np.random).
++
++    directional: the motion kernel of X08-plus-noise-fix instead of Plus's isotropic one.
++    """
+     cv2 = _cv2()
+     h, w = img.shape[:2]
+ 
+@@ -346,7 +374,7 @@ def corrupt_image(img, noise_type, s, rng):
+         r = int(3 + s * (15 - 3))  # r: 3 → 15
+         sigma = 1.0 + s * (8 - 1.0)  # sigma: 1.0 → 8.0
+         angle = rng.uniform(-30, 30)  # slightly narrower angle range
+-        kernel = motion_kernel(r, sigma, angle)
++        kernel = motion_kernel(r, sigma, angle, directional)
+         img = cv2.filter2D(img, -1, kernel)
+ 
+     # ── 2. Gaussian Blur (N2) ──────────────────────────────
+@@ -427,7 +455,8 @@ def corrupt_rgb(rgb):
+     rec["frames_corrupted"] += 1
+     for camera_name in rgb.keys():
+         img = rgb[camera_name]['rgb'].copy()  # shape (H, W, 3) uint8
+-        rgb[camera_name]['rgb'] = corrupt_image(img, episode.noise["type"], episode.noise["s"], episode.frames_rng)
++        rgb[camera_name]['rgb'] = corrupt_image(img, episode.noise["type"], episode.noise["s"], episode.frames_rng,
++                                                episode.noise["motion_kernel"] == "directional")
+         rec["images_corrupted"] += 1
+         if camera_name not in rec["cameras"]:
+             rec["cameras"].append(camera_name)

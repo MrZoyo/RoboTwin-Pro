@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.patch -text
+*.json -text
+*.csv -text
+src/robotwin_pro/harness/** -text

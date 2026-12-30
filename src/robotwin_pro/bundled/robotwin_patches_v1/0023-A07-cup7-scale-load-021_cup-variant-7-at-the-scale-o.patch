@@ -1,0 +1,139 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A07-cup7-scale: load 021_cup variant 7 at the scale of
+ variant 6 (scene change)
+
+place_container_plate draws its container from 002_bowl 1/2/3/5 and
+021_cup 1-7. With corrected.v5 the scripted expert never succeeded on
+021_cup variant 7: 0 of 31 seeds (left arm 0 of 17, right 0 of 14),
+all seeds of 0-399 that draw it. A06 gives variant 6 the grasp layout
+of variants 1-5 across the whole mug (0 -> 32 of 32) but leaves
+variant 7 alone, because no annotation works on it at its asset scale.
+
+Measured (2026-12-11, collision and visual meshes, scripted expert):
+- variant 7 is loaded at scale 0.08, variant 6 at 0.04, and the two
+  meshes are nearly the same size in model units: visual mesh bounds
+  1.352 wide and 1.590 high for 7, 1.344 and 1.448 for 6; collision
+  mesh bounds 1.385 wide with the top at 1.607 for 7, 1.376 and 1.464
+  for 6 (width across local x, the handle sits at local -z)
+- at scale 0.08 variant 7 is 10.8 cm wide and 12.7 cm high by the
+  visual mesh bounds (11.1 cm and 12.9 cm above the origin by the
+  collision mesh bounds), larger than variants 1-5 and wider than the
+  open gripper; its convex collision parts fill the inside from about
+  1.4 cm below the rim
+- eight grasp layouts screened in memory on its 31 seeds, none works:
+  0 of 31 for four (rim at -x for both arms, across the whole body,
+  top of the handle, the asset's own side point), 0 of 17 for the two
+  left-arm-only rim layouts, 2 of 31 for the rim layout of variants
+  1-5, 6 of 31 for the handle from above
+Inferred, not verified: the scale 0.08 of variant 7 is a mistake in
+the asset data and 0.04, the scale of variant 6, is the intended one;
+the only evidence is that the meshes are nearly the same size. Only
+the value 0.04 was tried.
+
+Fix. With the switch on, the asset override of variant 7 (an entry
+of kind "replace_fields", added by A06) replaces "scale" by
+[0.04, 0.04, 0.04] together with the grasp, functional and target
+points of A06's "body" layout computed for that size (cup67_fields()
+gains a scale argument); create_actor re-reads the scale from the
+returned model data when the switch is on, so the mug is built at
+0.04. By the visual mesh bounds the mug becomes 5.4 cm wide and 6.4 cm
+high. Only create_actor re-reads the scale (create_obj and create_glb
+do not); place_container_plate loads its container with create_actor
+and is the only task that draws variant 7. With the switch on and the
+model data of any other asset the re-read gives the scale already read
+(the upstream code keeps model_data only when it has a "scale").
+Independent of A06: either switch acts only on its own variant.
+
+This is a scene change, unlike A06 and the E fixes: on the seeds that
+draw variant 7 the mug in the scene is half the size, so the scene,
+the expert runs and policy rollouts in evaluation change on those
+seeds (about 8% of the task's seeds); the success check code is
+unchanged.
+
+Measured on the cluster on 2026-12-11 (NVIDIA, scripted expert,
+corrected.v5 against corrected.v5 plus the candidate switches of A06,
+E05, A07 and E06, fixed shards of 50 seeds per process; E05 and E06
+act only in place_shoe), on a candidate tree of the 19 patches plus
+the candidate patches (cupshoe-20261211-p514119d9):
+- variant 7: 0 -> 31 of 31 (left 17 of 17, right 14 of 14)
+- variant 6: 32 of 32 with the switches on
+- other containers, seeds 0-99 (87 seeds, own shards): 85 -> 85, every
+  seed the same in outcome, trace, setup poses, end poses and scene
+  hash
+- switches off: the 63 mug seeds the same as on the 19-patch tree in
+  all five
+- the plate's setup pose is the same on all 31 variant-7 seeds; the mug
+  keeps its horizontal position and settles 0.7 mm lower (the
+  collision mesh reaches 0.0174 model units below the origin); all 31
+  pass the stability check; in the success check the largest errors
+  are 4.9, 11.7 and 7.8 mm in x, y, z against thresholds of 50, 50 and
+  30 mm, the largest tilt after placing 0.9 degrees
+
+Scene change in effect. With the switch on, the seed list and the
+demonstrations of place_container_plate must be made again, and policy
+rollouts on variant-7 seeds are rollouts in a changed scene, so the
+task must be re-evaluated on the new list. Not reported upstream.
+
+Fix-Id: A07-cup7-scale
+---
+ envs/_mp_fixes.py          | 17 ++++++++++++++---
+ envs/utils/create_actor.py |  2 ++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 49f3ed13786f0c8b38cb54d39284916ae5c5a1be..5b23f62f3c9b76771ca367e9b941b0fbeff299ca 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -80,6 +80,7 @@ KNOWN: dict[str, str] = {
+     "A05-kitchenpot1-contact-tilt": "060_kitchenpot variant 1 (URDF 100023): the two handle contact points are turned about their local x axis (URDF_CONTACT_TILTS) so the gripper sits above the handle and approaches it downwards, as on variant 0; positions unchanged. Only the expert's grasp reads the orientation (check_success reads the positions), so scene, success check and policy rollouts in evaluation are unchanged; the expert's actions change; acts only in the TASK_SCOPE task lift_pot (not reported upstream).",
+     "A06-cup6-grasp-points": "021_cup variant 6 (and 7 if listed in CUP67_LAYOUT): contact points, groups, functional point and target point replaced by the layout of variants 1-5 (4 contact points grasped from above in 2 groups, 1 bottom functional point); variant 6 is grasped across the whole body because its convex collision fills the inside from 1.4 cm below the rim (not reported upstream). Only place_container_plate draws these variants. Expert only: scene, success check and policy rollouts in evaluation unchanged.",
+     "E05-place-shoe-shoe2-grasp": "place_shoe scripted expert: for 041_shoe variant 2 the shoe gets one contact point per arm (SHOE2_GRASP: left = the asset's point 1, right = the asset's point 0, both moved 1.65 cm towards the heel, where both side faces are near-parallel), because squeezing it at the asset's points often tips it 11-16 deg in the gripper (one side face leans in by about 15 deg) and the place pose is then out of reach (cuRobo IK_FAIL). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task place_shoe (place_dual_shoes also draws variant 2 and is not changed; not reported upstream).",
++    "A07-cup7-scale": "021_cup variant 7 is loaded at scale 0.04 instead of 0.08 (the scale of variant 6, whose mesh is nearly the same size), i.e. 5.4 cm wide and 6.4 cm high instead of 10.8 by 12.7 cm (visual mesh bounds), with the grasp, functional and target points of A06's layout for that size. Scene change: this mug's size changes wherever variant 7 is drawn (only place_container_plate draws it), so expert runs and policy rollouts in evaluation change for those seeds; the success check is unchanged (not reported upstream).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -150,9 +151,12 @@ def _m4(rotation, p):
+     return [list(rotation[0]) + [p[0]], list(rotation[1]) + [p[1]], list(rotation[2]) + [p[2]], [0.0, 0.0, 0.0, 1.0]]
+ 
+ 
+-def cup67_fields(model_id, layout=None):
+-    """The model_data fields that A06 replaces for 021_cup variant 6 or 7 (unscaled model frame, like the asset files)."""
+-    g = CUP67_RIM[int(model_id)]
++def cup67_fields(model_id, layout=None, scale=None):
++    """The model_data fields that A06 replaces for 021_cup variant 6 or 7 (unscaled model frame, like the asset files);
++    `scale` (A07): the scale the variant is loaded at, if not the asset's."""
++    g = dict(CUP67_RIM[int(model_id)])
++    if scale is not None:
++        g["scale"] = float(scale)
+     layout = CUP67_LAYOUT[int(model_id)] if layout is None else layout
+     zc = g["zc"]
+     rc = g["zin"] + CUP67_WALL_FRACTION * (g["zout"] - g["zin"]) - zc
+@@ -203,6 +207,13 @@ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
+ }
+ ASSET_OVERRIDES.update({("021_cup", m): {"fix": "A06-cup6-grasp-points", "replace_fields": cup67_fields(m)}
+                         for m in sorted(CUP67_LAYOUT)})
++# A07: 021_cup 7 at the scale of variant 6, with A06's "body" layout computed for that size; "scale" is replaced too, and
++# create_actor re-reads it from the returned model_data when A07 is on.
++CUP7_SCALE = 0.04
++ASSET_OVERRIDES[("021_cup", 7)] = {
++    "fix": "A07-cup7-scale",
++    "replace_fields": dict(cup67_fields(7, "body", scale=CUP7_SCALE), scale=[CUP7_SCALE] * 3),
++}
+ 
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.
+ ASSET_FIX_IDS = tuple(sorted({entry["fix"] for entry in ASSET_OVERRIDES.values()}))
+diff --git a/envs/utils/create_actor.py b/envs/utils/create_actor.py
+index 38c20e3c7c7ca3445dc9db4d20cbfa6bbaf7d4c8..c5b386448e484e3b0fd8cdbf87214a79fceade58 100644
+--- a/envs/utils/create_actor.py
++++ b/envs/utils/create_actor.py
+@@ -544,6 +544,8 @@ def create_actor(
+         model_data = None
+     if _mp_fixes.on_any(*_mp_fixes.ASSET_FIX_IDS):
+         model_data = _mp_fixes.apply_asset_overrides(modelname, model_id, model_data, pose)
++    if _mp_fixes.on("A07-cup7-scale") and isinstance(model_data, dict):
++        scale = model_data["scale"]  # the same value as above unless an asset override replaced it
+ 
+     builder = scene.create_actor_builder()
+     if is_static:

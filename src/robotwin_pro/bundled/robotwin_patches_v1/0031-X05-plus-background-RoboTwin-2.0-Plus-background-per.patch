@@ -1,0 +1,517 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X05-plus-background: RoboTwin 2.0-Plus background
+ perturbation
+
+Port of the background perturbation of RoboTwin 2.0-Plus
+(create_table_and_wall and create_table) with the values of its
+task_config/demo_background_plus.yml. With the switch on,
+create_table_and_wall runs the base background texture swap as with
+random_background true and clean_background_rate 0.02 (seen textures, or
+unseen in eval mode), then:
+- B1: the wall colour is uniform in [0.4, 1.8] per channel; as upstream
+  it is passed to create_box, which ignores the colour of a textured box,
+  so it is visible only when the wall has no texture (record:
+  wall_color_visible)
+- B2: the tabletop material gets metallic uniform in [0, 0.8], roughness
+  in [0.05, 0.95] and a colour tint in [0.4, 1.8] per channel, through
+  the surface_params argument of create_table
+- a static floor box "ground" (half size 3 x 3 x 0.01 m, top at z = 0)
+  with a colour uniform in [0.3, 1.0] per channel
+Draws in the upstream order, from the global np.random stream reseeded
+by _mp_plus.swapped() and restored afterwards; the texture choice that
+the switch turns on is drawn there too. The switch refuses
+random_background true, whose base draws it would replace.
+
+create_table is defined twice in envs/utils/create_actor.py, under the
+switch: with it on, the Plus definition with surface_params (which
+builds the upstream table when surface_params is None); with it off,
+the upstream definition. The switch is read when the module is imported.
+
+Upstream: Robot-Robustness/RoboTwin2.0-Plus@8f07761
+Fix-Id: X05-plus-background
+---
+ envs/_base_task.py         | 163 +++++++++++++++++++++-------
+ envs/_mp_fixes.py          |   4 +-
+ envs/_mp_plus.py           |  12 +++
+ envs/utils/create_actor.py | 214 +++++++++++++++++++++++++++----------
+ 4 files changed, 295 insertions(+), 98 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 10e11cf089700b831fc3048615008cc3e3269b90..5398af5bae81f60bad4e6866229060a1bf8f9e97 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -84,7 +84,8 @@ class Base_Task(gym.Env):
+         self.crazy_random_light_rate = random_setting.get("crazy_random_light_rate", 0)
+         self.crazy_random_light = (0 if not self.random_light else np.random.rand() < self.crazy_random_light_rate)
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
++                            "X05-plus-background"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -213,7 +214,8 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
++                            "X05-plus-background"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -433,46 +435,128 @@ class Base_Task(gym.Env):
+         wall_texture, table_texture = None, None
+         table_height += self.table_z_bias
+ 
+-        if self.random_background:
+-            texture_type = "seen" if not self.eval_mode else "unseen"
+-            directory_path = f"./assets/background_texture/{texture_type}"
+-            file_count = len(
+-                [name for name in os.listdir(directory_path) if os.path.isfile(os.path.join(directory_path, name))])
++        if _mp_fixes.on("X05-plus-background"):
++            from . import _mp_plus
++            _mp_plus.require_base_off("X05-plus-background", "random_background", self.random_background)
++            bg = _mp_plus.PARAMS["X05-plus-background"]
++            floor_color = None
++            with _mp_plus.swapped("X05-plus-background", "background"):
++                # Base texture swap, on as in Plus demo_background_plus.yml (random_background true) with its
++                # clean_background_rate
++                texture_type = "seen" if not self.eval_mode else "unseen"
++                directory_path = f"./assets/background_texture/{texture_type}"
++                file_count = len(
++                    [name for name in os.listdir(directory_path) if os.path.isfile(os.path.join(directory_path, name))])
++
++                wall_texture, table_texture = np.random.randint(0, file_count), np.random.randint(0, file_count)
++
++                self.wall_texture, self.table_texture = (
++                    f"{texture_type}/{wall_texture}",
++                    f"{texture_type}/{table_texture}",
++                )
++                if np.random.rand() <= bg["clean_background_rate"]:
++                    self.wall_texture = None
++                if np.random.rand() <= bg["clean_background_rate"]:
++                    self.table_texture = None
++
++                # ── RoboTwin 2.0-Plus B1: wall color tint (harder than plain texture swap) ──
++                wall_color = (1, 0.9, 0.9)
++                if bg["color_tint"]:
++                    lo, hi = bg["tint_range"]
++                    wall_color = tuple(np.random.uniform(lo, hi) for _ in range(3))
++
++                self.wall = create_box(
++                    self.scene,
++                    sapien.Pose(p=[0, 1, 1.5]),
++                    half_size=[3, 0.6, 1.5],
++                    color=wall_color,
++                    name="wall",
++                    texture_id=self.wall_texture,
++                    is_static=True,
++                )
+ 
+-            # wall_texture, table_texture = random.randint(0, file_count - 1), random.randint(0, file_count - 1)
+-            wall_texture, table_texture = np.random.randint(0, file_count), np.random.randint(0, file_count)
++                # ── RoboTwin 2.0-Plus B2: table surface material randomization ───────────
++                table_surface_params = None
++                if bg["surface_material"]:
++                    table_surface_params = {
++                        "metallic": np.random.uniform(*bg["metallic_range"]),
++                        "roughness": np.random.uniform(*bg["roughness_range"]),
++                        "color_tint": tuple(np.random.uniform(*bg["tint_range"]) for _ in range(3)),
++                    }
++
++                self.table = create_table(
++                    self.scene,
++                    sapien.Pose(p=[table_xy_bias[0], table_xy_bias[1], table_height]),
++                    length=1.2,
++                    width=0.7,
++                    height=table_height,
++                    thickness=0.05,
++                    is_static=True,
++                    texture_id=self.table_texture,
++                    surface_params=table_surface_params,
++                )
+ 
+-            self.wall_texture, self.table_texture = (
+-                f"{texture_type}/{wall_texture}",
+-                f"{texture_type}/{table_texture}",
+-            )
+-            if np.random.rand() <= self.clean_background_rate:
+-                self.wall_texture = None
+-            if np.random.rand() <= self.clean_background_rate:
+-                self.table_texture = None
++                # ── RoboTwin 2.0-Plus B1: floor texture randomization ────────────────────
++                if bg["floor_texture"]:
++                    floor_color = tuple(np.random.uniform(0.3, 1.0) for _ in range(3))
++                    self.ground = create_box(
++                        self.scene,
++                        sapien.Pose(p=[0, 0, -0.01]),
++                        half_size=[3, 3, 0.01],
++                        color=floor_color,
++                        name="ground",
++                        is_static=True,
++                    )
++            _mp_plus.note("X05-plus-background", texture_type=texture_type, texture_file_count=file_count,
++                          wall_texture=self.wall_texture, table_texture=self.table_texture,
++                          wall_color=[float(c) for c in wall_color],
++                          wall_color_visible=self.wall_texture is None,
++                          table_surface=None if table_surface_params is None else {
++                              "metallic": float(table_surface_params["metallic"]),
++                              "roughness": float(table_surface_params["roughness"]),
++                              "color_tint": [float(c) for c in table_surface_params["color_tint"]]},
++                          floor_color=None if floor_color is None else [float(c) for c in floor_color])
+         else:
+-            self.wall_texture, self.table_texture = None, None
+-
+-        self.wall = create_box(
+-            self.scene,
+-            sapien.Pose(p=[0, 1, 1.5]),
+-            half_size=[3, 0.6, 1.5],
+-            color=(1, 0.9, 0.9),
+-            name="wall",
+-            texture_id=self.wall_texture,
+-            is_static=True,
+-        )
++            if self.random_background:
++                texture_type = "seen" if not self.eval_mode else "unseen"
++                directory_path = f"./assets/background_texture/{texture_type}"
++                file_count = len(
++                    [name for name in os.listdir(directory_path) if os.path.isfile(os.path.join(directory_path, name))])
++
++                # wall_texture, table_texture = random.randint(0, file_count - 1), random.randint(0, file_count - 1)
++                wall_texture, table_texture = np.random.randint(0, file_count), np.random.randint(0, file_count)
++
++                self.wall_texture, self.table_texture = (
++                    f"{texture_type}/{wall_texture}",
++                    f"{texture_type}/{table_texture}",
++                )
++                if np.random.rand() <= self.clean_background_rate:
++                    self.wall_texture = None
++                if np.random.rand() <= self.clean_background_rate:
++                    self.table_texture = None
++            else:
++                self.wall_texture, self.table_texture = None, None
+ 
+-        self.table = create_table(
+-            self.scene,
+-            sapien.Pose(p=[table_xy_bias[0], table_xy_bias[1], table_height]),
+-            length=1.2,
+-            width=0.7,
+-            height=table_height,
+-            thickness=0.05,
+-            is_static=True,
+-            texture_id=self.table_texture,
+-        )
++            self.wall = create_box(
++                self.scene,
++                sapien.Pose(p=[0, 1, 1.5]),
++                half_size=[3, 0.6, 1.5],
++                color=(1, 0.9, 0.9),
++                name="wall",
++                texture_id=self.wall_texture,
++                is_static=True,
++            )
++
++            self.table = create_table(
++                self.scene,
++                sapien.Pose(p=[table_xy_bias[0], table_xy_bias[1], table_height]),
++                length=1.2,
++                width=0.7,
++                height=table_height,
++                thickness=0.05,
++                is_static=True,
++                texture_id=self.table_texture,
++            )
+ 
+     def get_cluttered_table(self, cluttered_numbers=10, xlim=[-0.59, 0.59], ylim=[-0.34, 0.34], zlim=[0.741]):
+         self.record_cluttered_objects = []  # record cluttered objects
+@@ -819,7 +903,8 @@ class Base_Task(gym.Env):
+         self.eval_video_ffmpeg = ffmpeg
+ 
+     def close_env(self, clear_cache=False):
+-        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init"):
++        if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
++                            "X05-plus-background"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 7c8dfe5a3b31529169bd85bf4a23b390e7c181ae..477776116fea84720541b46adcd6f627648be3a9 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -92,6 +92,7 @@ KNOWN: dict[str, str] = {
+     "X02-plus-light": "RoboTwin 2.0-Plus lighting (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_light.yml, the apply_lighting_ablation branch of setup_scene): every directional and point light gets a colour uniform in [0, 3.5] per channel (L1); with 50 % shadows are on (L4) and then the directional light gets a random direction (L2); with 50 % the L3 specular block runs. Ambient light is the base code's. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_light false.",
+     "X03-plus-camera": "RoboTwin 2.0-Plus camera viewpoint (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_camera.yml), head camera only: C1 scales its distance to the point (0, 0, table_z_bias + 0.37) by a factor uniform in [0.85, 1.0]; C3 turns it by yaw, pitch and roll each uniform in [0, 5] deg with a random sign; C2 is disabled as in Plus and not ported. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py after the base jitter draws, so the global np.random stream and the scene are as with the switch off.",
+     "X04-plus-robot-init": "RoboTwin 2.0-Plus initial robot state (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_robot_state.yml): after move_to_homestate the arm joint targets of both arms get Gaussian noise (std 0.1 rad, clipped to +-0.225 rad around home), and with probability 0.25 both grippers are set to 0.05 or 0.95. Physical change: the robot's initial state differs from the base run; the draws come from a stream derived from (task, seed) in envs/_mp_plus.py, so the global np.random stream is unchanged.",
++    "X05-plus-background": "RoboTwin 2.0-Plus background (Robot-Robustness/RoboTwin2.0-Plus@8f07761, demo_background_plus.yml): the base background texture swap with clean_background_rate 0.02 (unseen textures in eval mode), B1 wall colour tint uniform [0.4, 1.8] per channel (seen only where the wall has no texture), B2 tabletop metallic [0, 0.8], roughness [0.05, 0.95] and colour tint [0.4, 1.8] (create_table gets the surface_params argument while the switch is on), and a static floor box named ground with a colour uniform [0.3, 1.0]. Drawn from a stream derived from (task, seed) in envs/_mp_plus.py; needs random_background false.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -150,7 +151,8 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # X layer: the RoboTwin 2.0-Plus perturbation switches (envs/_mp_plus.py), in patch order. The three call sites in
+ # envs/_base_task.py that need the per-episode context of envs/_mp_plus.py test _mp_fixes.on_any() with these IDs
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+-PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init")
++PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
++            "X05-plus-background")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 89d87f108a91d995ba74d1acd6eb999962642d73..bea7857781672758ea10117d91340871ac33c462 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -93,6 +93,18 @@ PARAMS: dict[str, dict] = {
+         "gripper_extreme_prob": 0.25,
+         "apply_to_both_arms": True,
+     },
++    "X05-plus-background": {
++        "source": "task_config/demo_background_plus.yml: random_background true, clean_background_rate 0.02, "
++                  "background_plus enabled",
++        "clean_background_rate": 0.02,
++        "color_tint": True,
++        "tint_range": (0.4, 1.8),
++        "surface_material": True,
++        "metallic_range": (0.0, 0.8),
++        "roughness_range": (0.05, 0.95),
++        "floor_texture": True,
++        # The floor colour range is a literal in Plus (not tint_range): uniform [0.3, 1.0] per channel.
++    },
+ }
+ 
+ _episode = None
+diff --git a/envs/utils/create_actor.py b/envs/utils/create_actor.py
+index c5b386448e484e3b0fd8cdbf87214a79fceade58..adbc9499f1eda43f521fdbde389ac94c1be3d4b6 100644
+--- a/envs/utils/create_actor.py
++++ b/envs/utils/create_actor.py
+@@ -322,72 +322,170 @@ def create_visual_box(
+     return entity
+ 
+ 
+-def create_table(
+-        scene,
+-        pose: sapien.Pose,
+-        length: float,
+-        width: float,
+-        height: float,
+-        thickness=0.1,
+-        color=(1, 1, 1),
+-        name="table",
+-        is_static=True,
+-        texture_id=None,
+-) -> sapien.Entity:
+-    """Create a table with specified dimensions."""
+-    scene, pose = preprocess(scene, pose)
+-    builder = scene.create_actor_builder()
++# X05: create_table with the surface_params argument of RoboTwin 2.0-Plus (B2 tabletop material); with
++# surface_params None it builds the same table as the upstream definition in the else branch.
++if _mp_fixes.on("X05-plus-background"):
++
++    def create_table(
++            scene,
++            pose: sapien.Pose,
++            length: float,
++            width: float,
++            height: float,
++            thickness=0.1,
++            color=(1, 1, 1),
++            name="table",
++            is_static=True,
++            texture_id=None,
++            surface_params=None,
++    ) -> sapien.Entity:
++        """Create a table with specified dimensions.
++
++        Args:
++            surface_params: RoboTwin 2.0-Plus B2 dict with keys:
++                metallic (float), roughness (float), color_tint (tuple of 3 floats)
++                If provided, overrides the default material properties on the tabletop.
++        """
++        scene, pose = preprocess(scene, pose)
++        builder = scene.create_actor_builder()
++
++        if is_static:
++            builder.set_physx_body_type("static")
++        else:
++            builder.set_physx_body_type("dynamic")
+ 
+-    if is_static:
+-        builder.set_physx_body_type("static")
+-    else:
+-        builder.set_physx_body_type("dynamic")
++        # Tabletop
++        tabletop_pose = sapien.Pose([0.0, 0.0, -thickness / 2])  # Center the tabletop at z=0
++        tabletop_half_size = [length / 2, width / 2, thickness / 2]
++        builder.add_box_collision(
++            pose=tabletop_pose,
++            half_size=tabletop_half_size,
++            material=scene.default_physical_material,
++        )
+ 
+-    # Tabletop
+-    tabletop_pose = sapien.Pose([0.0, 0.0, -thickness / 2])  # Center the tabletop at z=0
+-    tabletop_half_size = [length / 2, width / 2, thickness / 2]
+-    builder.add_box_collision(
+-        pose=tabletop_pose,
+-        half_size=tabletop_half_size,
+-        material=scene.default_physical_material,
+-    )
++        # Add texture
++        if texture_id is not None:
++
++            # test for both .png and .jpg
++            texturepath = f"./assets/background_texture/{texture_id}.png"
++            # create texture from file
++            texture2d = sapien.render.RenderTexture2D(texturepath)
++            material = sapien.render.RenderMaterial()
++            material.set_base_color_texture(texture2d)
++            # renderer.create_texture_from_file(texturepath)
++            # material.set_diffuse_texture(texturepath)
++            material.base_color = [1, 1, 1, 1]
++            material.metallic = 0.1
++            material.roughness = 0.3
++
++            # RoboTwin 2.0-Plus B2: override surface material properties
++            if surface_params is not None:
++                tint = surface_params.get("color_tint", (1, 1, 1))
++                material.base_color = [tint[0], tint[1], tint[2], 1]
++                material.metallic = surface_params.get("metallic", 0.1)
++                material.roughness = surface_params.get("roughness", 0.3)
++
++            builder.add_box_visual(pose=tabletop_pose, half_size=tabletop_half_size, material=material)
++
++        elif surface_params is not None:
++            # RoboTwin 2.0-Plus B2: no texture, but randomize material properties
++            material = sapien.render.RenderMaterial()
++            tint = surface_params.get("color_tint", (1, 1, 1))
++            material.base_color = [tint[0], tint[1], tint[2], 1]
++            material.metallic = surface_params.get("metallic", 0.1)
++            material.roughness = surface_params.get("roughness", 0.3)
++            builder.add_box_visual(pose=tabletop_pose, half_size=tabletop_half_size, material=material)
+ 
+-    # Add texture
+-    if texture_id is not None:
++        else:
++            builder.add_box_visual(
++                pose=tabletop_pose,
++                half_size=tabletop_half_size,
++                material=color,
++            )
++
++        # Table legs (x4)
++        leg_spacing = 0.1
++        for i in [-1, 1]:
++            for j in [-1, 1]:
++                x = i * (length / 2 - leg_spacing / 2)
++                y = j * (width / 2 - leg_spacing / 2)
++                table_leg_pose = sapien.Pose([x, y, -height / 2 - 0.002])
++                table_leg_half_size = [thickness / 2, thickness / 2, height / 2 - 0.002]
++                builder.add_box_collision(pose=table_leg_pose, half_size=table_leg_half_size)
++                builder.add_box_visual(pose=table_leg_pose, half_size=table_leg_half_size, material=color)
++
++        builder.set_initial_pose(pose)
++        table = builder.build(name=name)
++        return table
++
++else:
++
++    def create_table(
++            scene,
++            pose: sapien.Pose,
++            length: float,
++            width: float,
++            height: float,
++            thickness=0.1,
++            color=(1, 1, 1),
++            name="table",
++            is_static=True,
++            texture_id=None,
++    ) -> sapien.Entity:
++        """Create a table with specified dimensions."""
++        scene, pose = preprocess(scene, pose)
++        builder = scene.create_actor_builder()
++
++        if is_static:
++            builder.set_physx_body_type("static")
++        else:
++            builder.set_physx_body_type("dynamic")
+ 
+-        # test for both .png and .jpg
+-        texturepath = f"./assets/background_texture/{texture_id}.png"
+-        # create texture from file
+-        texture2d = sapien.render.RenderTexture2D(texturepath)
+-        material = sapien.render.RenderMaterial()
+-        material.set_base_color_texture(texture2d)
+-        # renderer.create_texture_from_file(texturepath)
+-        # material.set_diffuse_texture(texturepath)
+-        material.base_color = [1, 1, 1, 1]
+-        material.metallic = 0.1
+-        material.roughness = 0.3
+-        builder.add_box_visual(pose=tabletop_pose, half_size=tabletop_half_size, material=material)
+-    else:
+-        builder.add_box_visual(
++        # Tabletop
++        tabletop_pose = sapien.Pose([0.0, 0.0, -thickness / 2])  # Center the tabletop at z=0
++        tabletop_half_size = [length / 2, width / 2, thickness / 2]
++        builder.add_box_collision(
+             pose=tabletop_pose,
+             half_size=tabletop_half_size,
+-            material=color,
++            material=scene.default_physical_material,
+         )
+ 
+-    # Table legs (x4)
+-    leg_spacing = 0.1
+-    for i in [-1, 1]:
+-        for j in [-1, 1]:
+-            x = i * (length / 2 - leg_spacing / 2)
+-            y = j * (width / 2 - leg_spacing / 2)
+-            table_leg_pose = sapien.Pose([x, y, -height / 2 - 0.002])
+-            table_leg_half_size = [thickness / 2, thickness / 2, height / 2 - 0.002]
+-            builder.add_box_collision(pose=table_leg_pose, half_size=table_leg_half_size)
+-            builder.add_box_visual(pose=table_leg_pose, half_size=table_leg_half_size, material=color)
+-
+-    builder.set_initial_pose(pose)
+-    table = builder.build(name=name)
+-    return table
++        # Add texture
++        if texture_id is not None:
++
++            # test for both .png and .jpg
++            texturepath = f"./assets/background_texture/{texture_id}.png"
++            # create texture from file
++            texture2d = sapien.render.RenderTexture2D(texturepath)
++            material = sapien.render.RenderMaterial()
++            material.set_base_color_texture(texture2d)
++            # renderer.create_texture_from_file(texturepath)
++            # material.set_diffuse_texture(texturepath)
++            material.base_color = [1, 1, 1, 1]
++            material.metallic = 0.1
++            material.roughness = 0.3
++            builder.add_box_visual(pose=tabletop_pose, half_size=tabletop_half_size, material=material)
++        else:
++            builder.add_box_visual(
++                pose=tabletop_pose,
++                half_size=tabletop_half_size,
++                material=color,
++            )
++
++        # Table legs (x4)
++        leg_spacing = 0.1
++        for i in [-1, 1]:
++            for j in [-1, 1]:
++                x = i * (length / 2 - leg_spacing / 2)
++                y = j * (width / 2 - leg_spacing / 2)
++                table_leg_pose = sapien.Pose([x, y, -height / 2 - 0.002])
++                table_leg_half_size = [thickness / 2, thickness / 2, height / 2 - 0.002]
++                builder.add_box_collision(pose=table_leg_pose, half_size=table_leg_half_size)
++                builder.add_box_visual(pose=table_leg_pose, half_size=table_leg_half_size, material=color)
++
++        builder.set_initial_pose(pose)
++        table = builder.build(name=name)
++        return table
+ 
+ 
+ # create obj model

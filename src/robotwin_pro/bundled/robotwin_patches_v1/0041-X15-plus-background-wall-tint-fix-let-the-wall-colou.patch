@@ -1,0 +1,174 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X15-plus-background-wall-tint-fix: let the wall colour tint
+ the wall texture
+
+Modifier of X05-plus-background; it has no effect while X05 is off.
+Our own fix. RoboTwin 2.0-Plus passes the B1 wall colour (each channel
+times uniform [0.4, 1.8], not clipped) to create_box as `color`, but
+create_entity_box ignores the colour when it is given a texture: it
+builds a new RenderMaterial with the base colour texture and base
+colour [1, 1, 1, 1]. The wall gets a texture unless the clean
+background rate (0.02) hits, so B1 on the wall is invisible in about
+98 % of episodes.
+
+With X15 on and a wall texture, the wall colour X05 drew (the same
+draw, not clipped, as X05 does not clip the table tint either) becomes
+the base colour of the wall's render material after create_box built
+it, so it multiplies the texture, as create_table's B2 colour_tint does
+for the tabletop. create_box is not changed. Without a wall texture
+nothing changes: the colour is already visible. There must be exactly
+one actor named wall, else RuntimeError.
+
+The X15 record has the wall texture, whether it was tinted, the numbers
+of render shapes and materials, whether each material reports a base
+colour texture (None where the binding does not expose it), and the
+base colours before and after; X05's record is unchanged. That the tint
+shows on the textured wall in the render is to be checked in the
+simulator. X15 is added to the three X tests of envs/_base_task.py.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py L535-545
+Fix-Id: X15-plus-background-wall-tint-fix
+---
+ envs/_base_task.py | 10 +++++++---
+ envs/_mp_fixes.py  |  4 +++-
+ envs/_mp_plus.py   | 47 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 57 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index 54a03409385454f202ab48d0a17f2139ee5437fd..e2d92a5128a966bb95781b57b1b2eb43859779ed 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -92,7 +92,7 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -314,7 +314,7 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -577,6 +577,10 @@ class Base_Task(gym.Env):
+                     texture_id=self.wall_texture,
+                     is_static=True,
+                 )
++                if _mp_fixes.on("X15-plus-background-wall-tint-fix"):
++                    # X15: create_box ignores the colour of a textured wall; with a texture, the wall colour becomes
++                    # the base colour of the wall's material, multiplying the texture. No draw of its own.
++                    _mp_plus.tint_wall(self.scene.get_all_actors(), self.wall_texture, wall_color)
+ 
+                 # ── RoboTwin 2.0-Plus B2: table surface material randomization ───────────
+                 table_surface_params = None
+@@ -1021,7 +1025,7 @@ class Base_Task(gym.Env):
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+                             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+                             "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix",
+-                            "X14-plus-language-templated"):
++                            "X14-plus-language-templated", "X15-plus-background-wall-tint-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 7209c35e97f1608871e3463ab2af3731ef7c83a4..27a5c44078d10aa05f060c3a48634d0e6e117903 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -102,6 +102,7 @@ KNOWN: dict[str, str] = {
+     "X12-plus-robot-gripper-fix": "Modifier of X04-plus-robot-init (no effect while X04 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f): Plus sets the grippers to the drawn extreme 0.05 or 0.95 and then the base code's together_open_gripper() opens them again (0.05 is undone; 0.95 is left near closed while it is reported open). With X12 on X04 draws the same values but does not call set_gripper; each hand's drawn extreme is the target of that together_open_gripper() call instead (a hand without an extreme gets the default 1), so the episode starts at that opening. Physical change, as X04.",
+     "X13-plus-background-ground-fix": "Modifier of X05-plus-background (no effect while X05 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, which gives scene.add_ground a coloured render_material): Plus adds a second static box named ground whose top face is at z = 0, coplanar with the ground plane of setup_scene. With X13 on no box is added; the scene's own ground (the entity named ground that scene.add_ground built) gets the floor colour X05 draws, as its render material's base colour (the same draw and stream as the box colour of X05 alone).",
+     "X14-plus-language-templated": "Language perturbation with templates, after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f; replaces X07-plus-language, both on raises): Base_Task.set_instruction replaces the instruction it is given by one of the task's 50 templated instructions (the plus list of description/task_instruction_plus_templated/<task>.json, a replaceable data pool described by its _pool.json; bundled: version selfbuilt-610d43f-raw, byte copies of the self-built files), which keep RoboTwin's placeholders. The templates whose placeholders match the episode's scene info are kept by RoboTwin's filter_instructions rule (re-implemented without its shuffle, file order kept), one is chosen and filled with RoboTwin's replace_placeholders (description/utils/generate_episode_instructions.py, given a derived rng); the scene info is self.info['info'] when set_instruction runs, else the one play_once left from the previous episode of the same task and seed (the expert check), else empty for tasks whose RoboTwin templates have no placeholders. Without scene info, or when no template can be filled, the instruction is kept. Draws come from streams derived from (task, seed) in envs/_mp_plus.py.",
++    "X15-plus-background-wall-tint-fix": "Modifier of X05-plus-background (no effect while X05 is off), our own: Plus passes the B1 wall colour (each channel times uniform [0.4, 1.8], not clipped) to create_box, which ignores the colour when the wall has a texture (create_entity_box builds the textured material with base colour 1), so in the about 98 % of episodes with a wall texture the tint is invisible. With X15 on and a wall texture, the wall colour X05 drew becomes the base colour of the wall's textured render material, which multiplies the texture (as create_table does with the B2 colour_tint); without a wall texture nothing changes (the colour is already visible). No draw of its own.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -163,7 +164,8 @@ MICROWAVE_APPROACH_REPLANS = 8
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+             "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix",
+-            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix", "X14-plus-language-templated")
++            "X12-plus-robot-gripper-fix", "X13-plus-background-ground-fix", "X14-plus-language-templated",
++            "X15-plus-background-wall-tint-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index 37f06a6c38c34008259eae4065bc3e3e39e5197a..1910f20f0633cc7b53ca5af643308f91b3a88fd7 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -165,6 +165,13 @@ PARAMS: dict[str, dict] = {
+         "requires": "X05-plus-background",
+         "floor": "no extra box; the base colour of the existing ground's render material is X05's floor colour",
+     },
++    "X15-plus-background-wall-tint-fix": {
++        "source": "this project (Plus 8f07761 envs/_base_task.py L535-545: the wall tint goes to create_box, which "
++                  "ignores the colour with a texture)",
++        "requires": "X05-plus-background",
++        "wall": "with a wall texture, the base colour of the wall's textured render material is X05's wall colour "
++                "(not clipped), multiplying the texture; without one, unchanged",
++    },
+     "X14-plus-language-templated": {
+         "source": "self-built Plus, MrZoyo/FastWAM feature/robotwin-plus@610d43f: description/task_instruction_plus/"
+                   "<task>.json (key plus) and description/utils/generate_episode_instructions.py (use_plus)",
+@@ -251,6 +258,8 @@ class Episode:
+             self.record["X12-plus-robot-gripper-fix"] = {"active": self.on("X04-plus-robot-init")}
+         if self.on("X13-plus-background-ground-fix"):
+             self.record["X13-plus-background-ground-fix"] = {"active": self.on("X05-plus-background")}
++        if self.on("X15-plus-background-wall-tint-fix"):
++            self.record["X15-plus-background-wall-tint-fix"] = {"active": self.on("X05-plus-background")}
+         # X14: the scene info carried from the previous episode of the same task and seed, if any
+         self.carried_scene_info = None
+         # X11: (render material, its specular before the episode changed it), restored by finish()
+@@ -637,6 +646,44 @@ def tint_ground(actors, color):
+     return ground
+ 
+ 
++# ---------------------------------------------------------------------------
++# X15: the wall colour of X05 on the textured wall
++
++
++def tint_wall(actors, wall_texture, color):
++    """X15 (with X05): with a wall texture, make X05's wall colour `color` the base colour of the wall's material.
++
++    create_entity_box builds a textured box with a new RenderMaterial whose base colour is 1 and ignores `color`;
++    the base colour multiplies the base colour texture, as in create_table's B2 colour_tint. Not clipped (X05 does
++    not clip the table tint either). Without a texture the wall already has the colour; nothing changes.
++    """
++    walls = [actor for actor in actors if actor.get_name() == "wall"]
++    if len(walls) != 1:
++        raise RuntimeError(f"X15-plus-background-wall-tint-fix: expected one actor named wall, found {len(walls)}")
++    shapes = [shape for component in walls[0].get_components() if hasattr(component, "render_shapes")
++              for shape in component.render_shapes]
++    if not shapes:
++        raise RuntimeError("X15-plus-background-wall-tint-fix: the wall has no render shape")
++    materials = []
++    for shape in shapes:
++        material = shape.get_material()
++        if not any(material == seen for seen in materials):
++            materials.append(material)
++    before = [[float(c) for c in material.get_base_color()] for material in materials]
++    # Whether the material carries a base colour texture, where the binding exposes it (None: not exposed).
++    getter = [getattr(material, "get_base_color_texture", None) for material in materials]
++    on_material = [None if g is None else g() is not None for g in getter]
++    rgba = [float(c) for c in color] + [1.0]
++    textured = wall_texture is not None
++    if textured:
++        for material in materials:
++            material.set_base_color(rgba)
++    note("X15-plus-background-wall-tint-fix", wall_texture=wall_texture, textured=textured, tinted=textured,
++         render_shapes=len(shapes), materials=len(materials), texture_on_material=on_material,
++         base_color_before=before, base_color=[[float(c) for c in m.get_base_color()] for m in materials],
++         wall_color=rgba[:3])
++
++
+ # ---------------------------------------------------------------------------
+ # X07: instruction from the task's RoboTwin 2.0-Plus pool
+ 

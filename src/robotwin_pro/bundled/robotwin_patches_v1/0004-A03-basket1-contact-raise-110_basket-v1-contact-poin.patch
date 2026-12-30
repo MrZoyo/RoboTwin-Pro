@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A03-basket1-contact: raise 110_basket v1 contact points to
+ the rim
+
+The contact points of 110_basket variant 1 sit about 12 mm below the
+basket rim. When the switch is on, each contact matrix gets local y
+translation 0.1719 / scale[1] (0.1719 m). Whether the unpatched variant
+fails in the official basket tasks is not yet established.
+
+Fix-Id: A03-basket1-contact
+---
+ envs/_mp_fixes.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 21025984c6dddbe5edf66b31ce56775aaa16b265..b609c98b6a64572bd4bb7704c54b4552aecc2b14 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -43,6 +43,7 @@ SCHEMA = 1
+ KNOWN: dict[str, str] = {
+     "A01-bottle19-contact": "001_bottle variant 19: contact points moved to 0.15 m height (upstream #482).",
+     "A02-phone4-contact": "077_phone variant 4: contact points moved to 0.0179 m and flipped 180 deg about local X, only when placed local +y up (upstream #486).",
++    "A03-basket1-contact": "110_basket variant 1: contact points moved up to the rim at 0.1719 m (not reported upstream).",
+ }
+ 
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+@@ -61,6 +62,7 @@ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
+         "contact_point_height_m": 0.0179,
+         "post_rotation_rpy_deg": [180, 0, 0],
+     },
++    ("110_basket", 1): {"fix": "A03-basket1-contact", "contact_point_height_m": 0.1719},
+ }
+ 
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.

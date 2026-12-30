@@ -1,0 +1,213 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] X11-plus-light-specular-fix: apply L3 to the built scene
+
+Modifier of X02-plus-light; it has no effect while X02 is off. A new
+fix: neither RoboTwin 2.0-Plus nor the self-built Plus has a working
+L3. The L3 block of Plus runs in setup_scene, before the table, the
+robot and the objects exist, and asks each actor for get_materials(),
+which a SAPIEN 3 Entity does not have; so it changes no material. With
+X11 on, the L3 values X02 drew (specular strength and shininess, same
+stream and draws) are applied at the end of _init_task_env_, when the
+table, wall, ground, robot links, task objects and distractors exist:
+to the distinct render materials of every entity of the scene, found
+through RenderBodyComponent.render_shapes, each shape's get_parts()
+and each part's get_material(), with the per-material logic of Plus
+(set_specular, then set_shininess, AttributeError counted). In the
+SAPIEN 3.0.0b1 sources RenderMaterial has set_specular (the fresnel
+term) and no shininess, so every changed material also counts one
+AttributeError; to be confirmed in the simulator.
+
+Meshes loaded from files can share their materials across scenes (the
+renderer's resource manager caches the models it loads from files;
+sapien.render.clear_cache empties it), so each changed material gets
+its original specular back when the episode ends
+(close_env, or the start of the next episode); otherwise a later
+episode would render with an earlier episode's values. The X11 record
+has the values, what was walked (entities, render bodies, shapes,
+parts), the material count, the set and error counts and the number
+restored. X11 is added to the three X tests of envs/_base_task.py.
+
+Corrects: Robot-Robustness/RoboTwin2.0-Plus@8f07761 envs/_base_task.py L484-485
+Fix-Id: X11-plus-light-specular-fix
+---
+ envs/_base_task.py | 11 ++++--
+ envs/_mp_fixes.py  |  3 +-
+ envs/_mp_plus.py   | 83 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 93 insertions(+), 4 deletions(-)
+
+diff --git a/envs/_base_task.py b/envs/_base_task.py
+index d44b17692d36006f6ea94517fcb045ae2c383538..e42cec3d2f8479d0ec10d6185b51042802c6dc53 100644
+--- a/envs/_base_task.py
++++ b/envs/_base_task.py
+@@ -86,7 +86,7 @@ class Base_Task(gym.Env):
+         self.random_embodiment = random_setting.get("random_embodiment", False)  # TODO
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
+             from . import _mp_plus
+             _mp_plus.begin_episode(self.task_name, kwags.get("seed", 0), _mp_fixes.plus_switches(),
+                                    profile=_mp_fixes.record(), ep_num=self.ep_num, eval_mode=self.eval_mode)
+@@ -285,9 +285,14 @@ class Base_Task(gym.Env):
+         self.info["info"] = {}
+ 
+         self.stage_success_tag = False
++        if _mp_fixes.on("X11-plus-light-specular-fix") and _mp_fixes.on("X02-plus-light"):
++            from . import _mp_plus
++            # X11: the L3 change of X02 on the built scene (table, wall, ground, robot links, task objects,
++            # distractors); in setup_scene it ran before any actor existed.
++            _mp_plus.specular_after_setup(self.scene.get_entities())
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
+             from . import _mp_plus
+             _mp_plus.setup_done([(actor.get_name(), actor.get_pose().p, actor.get_pose().q)
+                                  for actor in self.scene.get_all_actors()])
+@@ -984,7 +989,7 @@ class Base_Task(gym.Env):
+     def close_env(self, clear_cache=False):
+         if _mp_fixes.on_any("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+                             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix"):
++                            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix"):
+             from . import _mp_plus
+             _mp_plus.finish("close_env")
+         if clear_cache:
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 2bfc2d93e5154a5f635508798a82e584128270ff..a0d41d6d7d5f3a4109c2eefebea2577f638d3d3f 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -98,6 +98,7 @@ KNOWN: dict[str, str] = {
+     "X08-plus-noise-fix": "Modifier of X01-plus-noise (no effect while X01 is off), after MrZoyo/RoboTwin2.0-Plus@e05a854: the noise severity is 2 or 3 (uniform) instead of always 2, and the motion-blur kernel is directional (one row of the 1-D Gaussian, rotated) instead of Plus's isotropic outer product. The severity comes from a stream derived from (task, seed) in envs/_mp_plus.py; nothing else of e05a854 is ported.",
+     "X09-plus-layout-yaw-fix": "Modifier of X06-plus-layout (no effect while X06 is off), our own fix, not reported upstream: the O2 turn of each actor is composed about the world z axis (new_q = qmult(dq, q)) instead of the actor's local z axis (Plus: qmult(q, dq)), which for objects modelled y-up (e.g. the stamp of stamp_seal, q = [0.5, 0.5, 0.5, 0.5]) is a tilt about a horizontal axis. Same stream, draws and actors as X06, so positions and distractors are those of X06 alone; only the orientations differ.",
+     "X10-plus-light-direction-fix": "Modifier of X02-plus-light (no effect while X02 is off), after the self-built Plus (MrZoyo/FastWAM feature/robotwin-plus@610d43f, rt_plus_perturb.sample_light_direction): the L2 direction of the directional light is (sin t cos p, sin t sin p, -cos t), travelling downwards like RoboTwin's default [0, 0.5, -1], instead of Plus's +cos t. Same draws (theta, phi) from the X02 stream; nothing else changes.",
++    "X11-plus-light-specular-fix": "Modifier of X02-plus-light (no effect while X02 is off), new: the L3 specular change of Plus runs in setup_scene before any actor exists and so changes no material. With X11 on the same L3 values (drawn by X02 as before) are applied when the scene is built (end of _init_task_env_: table, wall, ground, robot links, task objects, distractors), with Plus's per-material logic (set_specular, then set_shininess, AttributeError counted) on the distinct render materials of every entity's render body (SAPIEN 3: RenderBodyComponent.render_shapes, each shape's parts). The original specular values are restored when the episode ends (close_env or the next episode), since meshes loaded from files can share their materials across scenes (renderer cache).",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -158,7 +159,7 @@ MICROWAVE_APPROACH_REPLANS = 8
+ # as string literals: patch-fidelity folds that file with U01 on and cannot resolve *_mp_fixes.PLUS_IDS then.
+ PLUS_IDS = ("X01-plus-noise", "X02-plus-light", "X03-plus-camera", "X04-plus-robot-init",
+             "X05-plus-background", "X06-plus-layout", "X07-plus-language", "X08-plus-noise-fix",
+-            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix")
++            "X09-plus-layout-yaw-fix", "X10-plus-light-direction-fix", "X11-plus-light-specular-fix")
+ 
+ 
+ def shoe4_grasp_config(config, arm):
+diff --git a/envs/_mp_plus.py b/envs/_mp_plus.py
+index adc55289da2c0edf137d6b01f76e56d73a685eba..f2a1a7f2f702a30eb149467d1b73058226afaabd 100644
+--- a/envs/_mp_plus.py
++++ b/envs/_mp_plus.py
+@@ -139,6 +139,15 @@ PARAMS: dict[str, dict] = {
+         "requires": "X02-plus-light",
+         "direction": "L2: (sin t cos p, sin t sin p, -cos t), downwards like the base [0, 0.5, -1] (Plus: +cos t)",
+     },
++    "X11-plus-light-specular-fix": {
++        "source": "own fix of X02-plus-light (not in RoboTwin 2.0-Plus or the self-built Plus)",
++        "requires": "X02-plus-light",
++        "when": "end of Base_Task._init_task_env_, after the scene is built (Plus: in setup_scene, no actors yet)",
++        "materials": "distinct render materials of every entity (scene.get_entities()): RenderBodyComponent "
++                     "render_shapes -> get_parts() -> get_material()",
++        "per_material": "Plus: set_specular(specular_strength), then set_shininess(shininess); AttributeError counted",
++        "restore": "each changed material gets its original specular back when the episode ends",
++    },
+ }
+ 
+ _episode = None
+@@ -199,6 +208,10 @@ class Episode:
+             self.record["X09-plus-layout-yaw-fix"] = {"active": self.on("X06-plus-layout")}
+         if self.on("X10-plus-light-direction-fix"):
+             self.record["X10-plus-light-direction-fix"] = {"active": self.on("X02-plus-light")}
++        if self.on("X11-plus-light-specular-fix"):
++            self.record["X11-plus-light-specular-fix"] = {"active": self.on("X02-plus-light")}
++        # X11: (render material, its specular before the episode changed it), restored by finish()
++        self.restore_specular = []
+         if self.on("X01-plus-noise"):
+             _cv2()  # fail at setup, not at the first frame
+             self.noise = noise_episode(task, seed, self.on("X08-plus-noise-fix"))
+@@ -322,6 +335,8 @@ def finish(reason):
+     if _episode is None or _episode.finished:
+         return
+     _episode.finished = True
++    if _episode.restore_specular:
++        _restore_specular(_episode)
+     _emit("final", reason=reason)
+ 
+ 
+@@ -477,6 +492,74 @@ def corrupt_rgb(rgb):
+             rec["cameras"].append(camera_name)
+ 
+ 
++# ---------------------------------------------------------------------------
++# X11: the L3 specular change of X02 on the built scene
++
++
++def render_materials(entities):
++    """Distinct render materials of the entities' render bodies, and what was walked to find them.
++
++    SAPIEN 3 (checked against the 3.0.0b1 sources): an Entity has no get_materials(), which is what the L3 block
++    of Plus asks for; a RenderBodyComponent has render_shapes, every RenderShape (primitive or triangle mesh) has
++    get_parts(), and every part has get_material(). get_material() returns a new Python wrapper each call;
++    RenderMaterial.__eq__ compares the underlying material, so shared materials are counted once.
++    """
++    materials = []
++    counts = {"entities": 0, "entities_with_get_materials": 0, "render_bodies": 0, "shapes": 0, "parts": 0}
++    for entity in entities:
++        counts["entities"] += 1
++        counts["entities_with_get_materials"] += int(hasattr(entity, "get_materials"))
++        for component in entity.get_components():
++            if not hasattr(component, "render_shapes"):
++                continue
++            counts["render_bodies"] += 1
++            for shape in component.render_shapes:
++                counts["shapes"] += 1
++                for part in shape.get_parts():
++                    counts["parts"] += 1
++                    mat = part.get_material()
++                    if mat is not None and not any(mat == seen for seen in materials):
++                        materials.append(mat)
++    return materials, counts
++
++
++def specular_after_setup(entities):
++    """X11 (with X02): apply the L3 values X02 drew to the materials of the built scene; count and remember them."""
++    episode = current()
++    l3 = episode.record.get("X02-plus-light", {}).get("l3")
++    if l3 is None:
++        # X02 did not draw L3 for this episode (probability 0.5): nothing to apply.
++        note("X11-plus-light-specular-fix", l3_specular=False, materials=0, materials_specular_set=0,
++             materials_shininess_set=0, materials_attribute_error=0)
++        return
++    specular_strength, shininess = l3["specular_strength"], l3["shininess"]
++    materials, counts = render_materials(entities)
++    specular_set = shininess_set = attribute_error = 0
++    for mat in materials:
++        # The per-material block of Plus (setup_scene, L3), plus remembering the old value.
++        try:
++            old = mat.get_specular()
++            mat.set_specular(specular_strength)
++            episode.restore_specular.append((mat, old))
++            specular_set += 1
++            mat.set_shininess(shininess)
++            shininess_set += 1
++        except AttributeError:
++            attribute_error += 1
++    note("X11-plus-light-specular-fix", l3_specular=True, specular_strength=specular_strength, shininess=shininess,
++         **counts, materials=len(materials), materials_specular_set=specular_set,
++         materials_shininess_set=shininess_set, materials_attribute_error=attribute_error)
++
++
++def _restore_specular(episode):
++    restored = 0
++    for mat, old in reversed(episode.restore_specular):
++        mat.set_specular(old)
++        restored += 1
++    episode.restore_specular = []
++    episode.record.setdefault("X11-plus-light-specular-fix", {})["materials_restored"] = restored
++
++
+ # ---------------------------------------------------------------------------
+ # X07: instruction from the task's RoboTwin 2.0-Plus pool
+ 

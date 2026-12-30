@@ -1,0 +1,232 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: model-profiling <model-profiling@noreply.invalid>
+Date: Tue, 8 Dec 2026 00:00:00 +0000
+Subject: [PATCH] A06-cup6-grasp-points: grasp and functional points for
+ 021_cup variant 6
+
+place_container_plate draws its container from 002_bowl 1/2/3/5 and
+021_cup 1-7, grasps it at contact point 0 (right arm) or 2 (left arm)
+and places its functional point 0 on the plate. Variants 1-5 have four
+rim points (two positions x two finger orientations, groups
+[[0, 1], [2, 3]]), a bottom functional point and a target point.
+Variants 6 and 7 (mugs, handle at local -z) carry two points of another
+convention (a side grasp of the handle and a point inside the mug), no
+groups and no target point. With corrected.v5 the scripted expert never
+succeeded on either: 0 of 32 seeds with variant 6 (left 0 of 14, right
+0 of 18) and 0 of 31 with variant 7 (left 0 of 17, right 0 of 14),
+which are all seeds of 0-399 that draw them.
+
+Cause. Measured on 2026-12-11 (corrected.v5, scripted expert, those 63
+seeds, a recording wrapper that replaces nothing):
+- left arm (31 seeds): there is no contact point 2, grasp_actor returns
+  no action and the seed fails as a planning failure without a call to
+  the planner
+- right arm (32 seeds): point 0 is a side grasp of the handle; 19 seeds
+  fail on the straight approach after a planned pre-grasp (cuRobo
+  INVALID_PARTIAL_POSE_COST_METRIC), 4 get 0 of 10 in the batch
+  planning, 9 get no batch planning result (no exception was recorded
+  for them)
+- the functional point of both mugs has the identity rotation and sits
+  above the rim (variant 6 y = 1.625, variant 7 y = 1.719; rims at 1.46
+  and 1.61, model units)
+- collision meshes: the convex parts of both mugs fill the inside from
+  about 1.4 cm below the rim down (variant 6 solid below y = 1.13,
+  variant 7 below 1.43); variants 1-5 are hollow with 1.8-4 mm walls.
+  Variant 6 is 5.3 cm across and 5.9 cm high, variant 7 10.7 cm and
+  12.9 cm, larger than variants 1-5 (unscaled collision meshes)
+- with the rim layout of variants 1-5 put on the mugs in memory, the
+  finger that goes into the mug lands on the filled surface (contacts
+  recorded at y 1.40-1.44), the hand stops about 2 cm above its target
+  and holds only the top of the rim: variant 6 slips out when lifted,
+  variant 7 turns 10-38 degrees in the hand and the place IK fails
+Inferred, not verified: that the 9 right-arm seeds without a batch
+result hit an exception swallowed in planner.py (a later job logged
+RuntimeError: shape mismatch); that the upstream functional point would
+tip the mug onto its side when placed (read from get_place_pose).
+Read from the code: the target point is not used by this task (placing
+uses functional point 0, check_success compares the origins of mug and
+plate).
+
+Fix. With the switch on, the loader hook of the asset fixes
+(ASSET_OVERRIDES) replaces contact_points_pose, contact_points_group,
+contact_points_mask, contact_points_discription, functional_matrix,
+functional_point_discription, target_pose and target_point_discription
+of 021_cup variant 6 by the layout of variants 1-5: four points on the
+body axis 1 cm below the rim, grasped from above with the fingers
+closing across the whole mug along local x (away from the handle),
+groups [[0, 1], [2, 3]]; a bottom functional point on the body axis
+with the rotation of variants 1-5; a target point at the same place.
+The data are built by cup67_fields() from the measured geometry
+(CUP67_RIM). ASSET_OVERRIDES gains the entry kind "replace_fields":
+whole fields are replaced by deep copies in a shallow copy of
+model_data, before and after are logged for record(). Variant 7 is not
+in CUP67_LAYOUT and keeps the upstream annotation; CUP67_RIM also holds
+its measured geometry, and cup67_fields() the layouts "rim" and "h7top"
+of the screen below, which no entry uses. Only place_container_plate
+draws variants 6 and 7 (place_empty_cup loads 021_cup variant 0).
+
+In-memory screen (variant 6 / variant 7, 31-32 seeds each): rim layout
+of variants 1-5 at +z for both arms 1 of 32 / 2 of 31; left arm only
+(left-arm seeds), rim at +x 1 of 14 / 0 of 17, rim at -x 14 of 14 / 0 of
+17; rim at -x for both arms 32 of 32 / 0 of 31; across the whole body 32
+of 32 / 0 of 31 (variant 7 is wider than the open gripper, the fingers
+land on the rim); handle from above 0 of 32 / 6 of 31; handle top and
+the asset's own side point, variant 7 only, 0 of 31 each. The -x rim
+works on variant 6 only because the mug is small enough for the far
+finger to land outside it, the same grasp as across the whole body.
+
+Measured on the cluster on 2026-12-11 (NVIDIA, scripted expert,
+corrected.v5 against corrected.v5 plus this switch and E05, fixed
+shards of 50 seeds per process), on a candidate tree of the 19 patches
+plus this change and E05 (cupshoe-20261211-pcda6d7b3):
+- variant 6: 0 -> 32 of 32 (left 14 of 14, right 18 of 18)
+- variant 7: 0 -> 0 of 31, unchanged
+- other containers, seeds 0-99 (87 seeds, own shards): 85 -> 85, every
+  seed the same in outcome, trace, setup poses, end poses and scene
+  hash
+- switch off: the 63 mug seeds the same as on the 19-patch tree in all
+  five
+Variant 7 is not fixed: none of the eight layouts screened on it works
+(0 of 31 for four of them, 0 of 17 for the two left-arm-only rim
+layouts, 2 of 31 for the rim layout of variants 1-5, 6 of 31 for the
+handle from above, where the palm hits handle and rim); its inside is
+filled and it is wider than the open gripper. Changing the scene (its
+collision mesh, its scale, or dropping it from the task's model list)
+was not tried.
+
+Expert-script change in effect. No random draw, actor or initial pose
+changes (setup poses and scene hashes were equal seed for seed); the
+success check and policy rollouts in evaluation are unchanged. The
+expert's actions change, so the seed list and the demonstrations of
+place_container_plate must be made again with the switch on (variant 6
+comes up in about 8% of the seeds). Not reported upstream.
+
+Fix-Id: A06-cup6-grasp-points
+---
+ envs/_mp_fixes.py | 84 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 83 insertions(+), 1 deletion(-)
+
+diff --git a/envs/_mp_fixes.py b/envs/_mp_fixes.py
+index 12a46b98ee041f916109cd17a956ed0f75af6a2b..b5bdbfe44005bebc16625919456750c612d7cd50 100644
+--- a/envs/_mp_fixes.py
++++ b/envs/_mp_fixes.py
+@@ -78,6 +78,7 @@ KNOWN: dict[str, str] = {
+     "E01-scan-object-box-offset": "scan_object scripted expert: the box hand's target is 5 cm further towards its own side (x -0.08 / +0.08 instead of -0.03 / +0.03). Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task scan_object (not reported upstream).",
+     "E03-dump-bin-regrasp-point": "dump_bin_bigbin scripted expert: after the hand-over (small bin on the right side) the left hand grasps the bin at contact point DUMP_BIN_REGRASP_CONTACT_ID (4) instead of 1; the direct left grasp is unchanged. Scene, success check and policy rollouts in evaluation unchanged; the expert's actions change, so seed lists picked by the expert check and collected data change; acts only in the TASK_SCOPE task dump_bin_bigbin (not reported upstream).",
+     "A05-kitchenpot1-contact-tilt": "060_kitchenpot variant 1 (URDF 100023): the two handle contact points are turned about their local x axis (URDF_CONTACT_TILTS) so the gripper sits above the handle and approaches it downwards, as on variant 0; positions unchanged. Only the expert's grasp reads the orientation (check_success reads the positions), so scene, success check and policy rollouts in evaluation are unchanged; the expert's actions change; acts only in the TASK_SCOPE task lift_pot (not reported upstream).",
++    "A06-cup6-grasp-points": "021_cup variant 6 (and 7 if listed in CUP67_LAYOUT): contact points, groups, functional point and target point replaced by the layout of variants 1-5 (4 contact points grasped from above in 2 groups, 1 bottom functional point); variant 6 is grasped across the whole body because its convex collision fills the inside from 1.4 cm below the rim (not reported upstream). Only place_container_plate draws these variants. Expert only: scene, success check and policy rollouts in evaluation unchanged.",
+ }
+ 
+ # Fix ID -> the only tasks in which the fix acts when it is switched on; in every other task the upstream code runs.
+@@ -102,8 +103,70 @@ CUROBO_OVERLAY_MARKER = "MP_OVERLAY.json"
+ CUROBO_BASE_COMMIT = "d64c4b005459db10c5dd867d8b30a87d5bda9bdb"
+ CUROBO_PATCHED_TREE = "36e575a874d5ac0d12e030b36c10ed1e2b0cde30"
+ 
++# A06: 021_cup variants 6 and 7 (mugs, handle towards local -z), measured on the collision meshes (unscaled model frame,
++# y up): y_top = top of the rim (visual mesh; the collision mesh is about 0.016 higher, as for variants 1-5);
++# zin / zout = inner / outer face of the wall on the +z side along x = 0, just below the rim; zc = body axis (x = 0,
++# z = zc). The convex collision parts fill the inside of both mugs from about 1.4 cm below the rim down (y 1.13 of
++# 1.46 for 6, 1.43 of 1.61 for 7), so a finger cannot go inside the mug as it does on the rim of variants 1-5 (the
++# gripper half-opening is about 5 cm). Layouts (CUP67_LAYOUT, per variant):
++#   "body": all points on the body axis CUP67_BODY_DEPTH_M below the rim, grasped from above with the fingers closing
++#       across the whole mug along local x (away from the handle); needs a mug narrower than the open gripper (6: 5.3 cm)
++#   "rim":  points 0/1 on the rim at local +z, 2/3 at local -x (0.3 of the wall from its inner face), from above
++#   "h7top": all points on the upper part of the handle's outer post, from above, closing across the handle
++# Points 0/2 and 1/3 are the same point with the two finger orientations; groups [[0, 1], [2, 3]] as for 1-5.
++CUP67_RIM = {
++    6: {"y_top": 1.448, "zin": 0.8695, "zout": 0.9468, "zc": 0.285, "scale": 0.04, "hdltop": (0.0, 1.25, -0.91)},
++    7: {"y_top": 1.590, "zin": 0.8884, "zout": 0.9464, "zc": 0.280, "scale": 0.08, "hdltop": (0.0, 1.25, -0.89)},
++}
++CUP67_WALL_FRACTION = 0.3
++CUP67_BODY_DEPTH_M = 0.01
++CUP67_LAYOUT = {6: "body"}
++
++
++def _ry(deg):
++    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
++    return [[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]]
++
++
++def _m4(rotation, p):
++    return [list(rotation[0]) + [p[0]], list(rotation[1]) + [p[1]], list(rotation[2]) + [p[2]], [0.0, 0.0, 0.0, 1.0]]
++
++
++def cup67_fields(model_id, layout=None):
++    """The model_data fields that A06 replaces for 021_cup variant 6 or 7 (unscaled model frame, like the asset files)."""
++    g = CUP67_RIM[int(model_id)]
++    layout = CUP67_LAYOUT[int(model_id)] if layout is None else layout
++    zc = g["zc"]
++    rc = g["zin"] + CUP67_WALL_FRACTION * (g["zout"] - g["zin"]) - zc
++    y = g["y_top"]
++    if layout == "body":
++        pt, r0 = [0.0, y - CUP67_BODY_DEPTH_M / g["scale"], zc], 90
++        poses = [_m4(_ry(r0), pt), _m4(_ry(r0 + 180), pt)] * 2
++    elif layout == "h7top":
++        pt, r0 = list(g["hdltop"]), 90
++        poses = [_m4(_ry(r0), pt), _m4(_ry(r0 + 180), pt)] * 2
++    elif layout == "rim":
++        pz, px = [0.0, y, zc + rc], [-rc, y, zc]
++        poses = [_m4(_ry(0), pz), _m4(_ry(180), pz), _m4(_ry(-90), px), _m4(_ry(90), px)]
++    else:
++        raise ValueError(f"unknown CUP67 layout {layout!r}")
++    bottom = [0.0, 0.0, zc]
++    return {
++        "contact_points_pose": poses,
++        "contact_points_group": [[0, 1], [2, 3]],
++        "contact_points_mask": [True, True],
++        "contact_points_discription": ["Grasping the side of the container."] * 4,
++        "functional_matrix": [_m4([[1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]], bottom)],
++        "functional_point_discription": [""],
++        "target_pose": [_m4([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], bottom)],
++        "target_point_discription": ["The center point on the bottom of the container."],
++    }
++
++
+ # (modelname, model_id) -> override of the contact points in model_data{N}.json.
+ #   "fix": the fix ID that switches this entry on
++#   "replace_fields" (A06): {field: value}; these fields of model_data are replaced as a whole (deep copies),
++#       nothing else is changed; the other keys below are not used with it
+ #   "contact_point_height_m": every contact matrix gets local y translation
+ #       pose[1][3] = height / scale[1], i.e. this height in metres
+ #   "post_rotation_rpy_deg" (optional): static-frame xyz Euler angles in degrees;
+@@ -120,6 +183,8 @@ ASSET_OVERRIDES: dict[tuple[str, int], dict] = {
+     },
+     ("110_basket", 1): {"fix": "A03-basket1-contact", "contact_point_height_m": 0.1719},
+ }
++ASSET_OVERRIDES.update({("021_cup", m): {"fix": "A06-cup6-grasp-points", "replace_fields": cup67_fields(m)}
++                        for m in sorted(CUP67_LAYOUT)})
+ 
+ # Fix IDs that use the loader hook in envs/utils/create_actor.py.
+ ASSET_FIX_IDS = tuple(sorted({entry["fix"] for entry in ASSET_OVERRIDES.values()}))
+@@ -425,13 +490,30 @@ def apply_asset_overrides(modelname, model_id, model_data, pose=None):
+     without a pose, the data is unchanged and the skip is logged. The original
+     dict is not modified: a shallow copy is returned with a new
+     contact_points_pose list. Missing or empty contact points are returned
+-    unchanged. Every applied or skipped override is logged for record().
++    unchanged. An entry with "replace_fields" (A06) instead replaces those
++    fields as a whole in a shallow copy. Every applied or skipped override is
++    logged for record().
+     """
+     if model_id is None or not isinstance(model_data, dict):
+         return model_data
+     entry = ASSET_OVERRIDES.get((str(modelname), int(model_id)))
+     if entry is None or not on(entry["fix"]):
+         return model_data
++    if "replace_fields" in entry:
++        fields = entry["replace_fields"]
++        result = dict(model_data)
++        before = {key: copy.deepcopy(model_data.get(key)) for key in fields}
++        for key, value in fields.items():
++            result[key] = copy.deepcopy(value)
++        _asset_log.append({
++            "fix": entry["fix"],
++            "modelname": str(modelname),
++            "model_id": int(model_id),
++            "field": sorted(fields),
++            "before": before,
++            "after": copy.deepcopy(fields),
++        })
++        return result
+     poses = model_data.get("contact_points_pose")
+     if not poses:
+         return model_data

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "robotwin-pro"
+version = "0.1.0.dev0"
+description = "Reproducible fixes and paired robustness tests for RoboTwin 2.0 and RoboTwin 2.0-Plus"
+readme = "README.md"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/MrZoyo/RoboTwin-Pro"
+Issues = "https://github.com/MrZoyo/RoboTwin-Pro/issues"
+
+[project.scripts]
+robotwin-pro = "robotwin_pro.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "numpy>=1.26,<3", "Pillow>=10", "opencv-python-headless>=4.11,<5", "h5py>=3.13,<4"]
+
+[tool.uv.build-backend]
+source-include = ["docs/**", "examples/**", "reports/**", "training/**", "tests/**", "NOTICE.md", "README.zh-CN.md", ".gitattributes"]
+source-exclude = ["**/__pycache__/**", "**/*.pyc", "**/.pytest_cache/**", "**/.ruff_cache/**"]
+wheel-exclude = ["**/__pycache__/**", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+force-exclude = true
+extend-exclude = ["harness", "bundled"]
