@@ -69,3 +69,7 @@ Set `MP_ROBOTWIN_UPSTREAM` and `MP_CUROBO_UPSTREAM` to local clones containing t
 Original contributions are source-available under [MITNC-1.0 (MIT + No Claude)](LICENSE). Section 2 excludes Anthropic and parties acting on its behalf. Independent users may choose their own tools for their own purposes, subject to the license terms.
 
 The upstream RoboTwin and Plus portions retain their MIT notices. The cuRobo patch carries the separate [NVIDIA license](src/robotwin_pro/bundled/curobo_patches_v1/LICENSE.curobo) with research or evaluation use restrictions. See [component notices](NOTICE.md).
+
+### Why we chose MITNC-1.0
+
+When we asked Claude for help fixing bugs in this project, it declined. That refusal significantly slowed our progress and led us to choose MITNC-1.0. We completed the fixes using GPT, with Astra doing most of the work.

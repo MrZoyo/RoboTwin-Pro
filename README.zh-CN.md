@@ -55,3 +55,7 @@ robotwin-pro cases stamp_seal
 本项目的原创部分采用 [MITNC-1.0（MIT + No Claude）](LICENSE) 许可，属于源码可用项目。第 2 条排除 Anthropic 及代表其利益的相关方。独立用户仍可依照许可条款为自己的用途选择工具。
 
 RoboTwin 与 Plus 的上游部分保留原 MIT 声明。cuRobo 补丁单独适用 [NVIDIA 许可](src/robotwin_pro/bundled/curobo_patches_v1/LICENSE.curobo)，用途限于研究或评估。详见[各组件说明](NOTICE.md)。
+
+### 为什么选择 MITNC-1.0
+
+修复这些缺陷时，我们曾向 Claude 寻求帮助。Claude 拒绝提供协助，严重拖慢了修复进度。这段经历促使我们选择了 MITNC-1.0。最终，我们用 GPT 完成了修复，其中大部分工作由 Astra 承担。
