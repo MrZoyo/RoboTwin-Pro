@@ -4,7 +4,15 @@
 
 **机器人抓不起瓶子，是策略没对准，还是标注的抓点根本夹不住？** RoboTwin 的 19 号瓶有 8 个抓点，全在瓶身约 94 毫米宽的位置，超过夹爪最大开度。把抓点移到较窄处后，规则专家在抽到这款瓶子的 10 个种子中，从 0/10 成功提高到 4/10。剩下 6 次都在放置阶段失败。[查看这个案例的修复范围](docs/bug-fixes.zh-CN.md#robotwin-20)。
 
-RoboTwin Pro 把 [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) 的双臂任务和 [RoboTwin 2.0-Plus](https://github.com/Robot-Robustness/RoboTwin2.0-Plus) 的七类扰动整合进同一套采集、训练和评测流程。每个修复都有独立开关。50 个任务各固定 50 条用例，让不同策略按相同顺序面对同一批场景。
+## 为什么单独维护 RoboTwin Pro
+
+我把 [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) 的 50 个双臂任务和 [RoboTwin 2.0-Plus](https://github.com/Robot-Robustness/RoboTwin2.0-Plus) 的七类扰动整合到了一起，也修复了两个项目中的一批已知问题。有的问题会让任务在策略接手前就失败，有的会让想测的扰动在初始化时悄悄失效。
+
+我也向两个上游报告了问题并提交了修复。在 RoboTwin 仓库，我把 [14 个问题](docs/bug-fixes.zh-CN.md#robotwin-20)逐项登记，修复汇总在 [PR #595](https://github.com/RoboTwin-Platform/RoboTwin/pull/595)。在 Plus 仓库，我提交了 [issue #1](https://github.com/Robot-Robustness/RoboTwin2.0-Plus/issues/1) 和 [PR #2](https://github.com/Robot-Robustness/RoboTwin2.0-Plus/pull/2)，修正噪声强度和运动模糊方向。
+
+社区里也有人参与排查，给[手机](https://github.com/RoboTwin-Platform/RoboTwin/pull/542)和[瓶子](https://github.com/RoboTwin-Platform/RoboTwin/pull/543)的抓取问题提交了修复方案。到 2026 年 12 月 30 日 Pro 首次公开时，我提交的两份 PR 都还没有合并，也没有公开的评审记录。其中，Plus 的修复已经等了将近五个月。
+
+我希望其他人能直接用上这些修复，不必等上游合并，也不用从各个 issue 里找补丁、自己拼版本。于是我把整合后的版本单独维护为 RoboTwin Pro。大家可以在同一套环境里采集示范、训练和评测，逐项开关修复，让不同策略按相同顺序跑同一批 2,500 条用例。
 
 ## 两个上游分别修了什么
 

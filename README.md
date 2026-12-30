@@ -4,7 +4,15 @@
 
 **When a grasp fails, did the policy miss, or was the target wider than the open gripper?** In one RoboTwin bottle variant, all eight annotated grasp points lie on a section about 94 mm wide. Moving the targets to a narrower section took the scripted expert from 0/10 to 4/10 successful episodes on the affected seeds. All six remaining failures happened during placement. [See the case and its limits](docs/bug-fixes.md#robotwin-20).
 
-RoboTwin Pro brings [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) and the seven perturbation families from [RoboTwin 2.0-Plus](https://github.com/Robot-Robustness/RoboTwin2.0-Plus) into one evaluation pipeline. Each correction has a switch. Each policy sees the same 2,500 ordered cases across 50 tasks, with one factor changed at a time.
+## Why I maintain RoboTwin Pro
+
+I combined the 50 bimanual tasks from [RoboTwin 2.0](https://github.com/RoboTwin-Platform/RoboTwin) with the seven perturbation families from [RoboTwin 2.0-Plus](https://github.com/Robot-Robustness/RoboTwin2.0-Plus). Along the way, I fixed bugs that could make a task fail before a policy had a chance to act, or silently cancel the very perturbation I wanted to test.
+
+I reported these problems upstream and submitted patches to both projects. For RoboTwin, I documented [14 issues](docs/bug-fixes.md#robotwin-20) and grouped the fixes in [PR #595](https://github.com/RoboTwin-Platform/RoboTwin/pull/595). For Plus, I filed [issue #1](https://github.com/Robot-Robustness/RoboTwin2.0-Plus/issues/1) and submitted [PR #2](https://github.com/Robot-Robustness/RoboTwin2.0-Plus/pull/2) to fix noise severity and motion blur.
+
+Other contributors investigated some reports and proposed fixes for the [phone](https://github.com/RoboTwin-Platform/RoboTwin/pull/542) and [bottle](https://github.com/RoboTwin-Platform/RoboTwin/pull/543) grasps. When I published Pro on December 30, 2026, my two pull requests were still open with no public reviews. The Plus patch had been waiting nearly five months.
+
+I wanted other teams to be able to use the fixes right away, without waiting for a merge or piecing together patches from issue threads. Pro gives them one versioned workflow for collecting demonstrations, training and evaluation. Each correction has its own switch, and every policy can run the same 2,500 cases in the same order.
 
 ## What we fixed
 
