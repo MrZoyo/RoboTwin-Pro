@@ -5,10 +5,22 @@ For new training, prepare the simulator, cuRobo overlay, XPolicyLab policy envir
 and tokenizer from that guide. Keep the same shell and paths. Use the source checkout,
 as the training tools live outside the Python package.
 
-This recipe targets a new run on the 42-patch tree with `corrected.v6`. The historical
-training dataset combined demonstrations from several screening revisions. The public
-training adapter uses XPolicyLab's bundled openpi. It has not been validated in an
-end-to-end GPU run. A new dataset, checkpoint or renderer needs its own evaluation.
+## What data do I need?
+
+Start with the [upstream simulator assets](runtime.md#fetch-and-verify-the-simulator-inputs).
+The repository includes the [evaluation lists](../src/robotwin_pro/precheck).
+Use the collection script below to generate training trajectories with separate seeds.
+
+| Data | Contents | Use |
+| --- | --- | --- |
+| [Bundled evaluation cases](protocol.md#which-trials-count) | 50 fixed cases per task, with seeds, prompts and scene metadata | Evaluate a policy. Keep these seeds out of training. |
+| Demonstrations you collect below | Target of 50 successful `demo_clean` episodes per task, 2,500 across all 50 tasks | Train a policy on the three RGB views, states, actions and prompts after conversion. |
+
+This recipe uses `corrected.v6` on the 42-patch tree for all tasks.
+The [seven Plus perturbations](protocol.md#how-to-compare-two-runs) are evaluation conditions.
+
+The public training adapter uses XPolicyLab's bundled openpi and still needs an end-to-end GPU run.
+A new dataset, checkpoint or renderer needs its own evaluation.
 
 ## Collect on NVIDIA
 

@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "robotwin-pro"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Reproducible fixes and paired robustness tests for RoboTwin 2.0 and RoboTwin 2.0-Plus"
 readme = "README.md"
 license = "LicenseRef-MITNC-1.0"

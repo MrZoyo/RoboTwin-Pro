@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title description">
+  <title id="title">RoboTwin Pro</title>
+  <desc id="description">Two articulated arms reach for an orange cube. 50 tasks, 2,500 evaluation cases, 7 perturbations.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".3">
+      <stop stop-color="#081828"/><stop offset="1" stop-color="#123750"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#197979" stop-opacity=".46"/><stop offset="1" stop-color="#196082" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x2=".95" y2=".3">
+      <stop stop-color="#9abdd1"/><stop offset=".18" stop-color="#f8ffff"/><stop offset=".75" stop-color="#d7ecf6"/><stop offset="1" stop-color="#79a2b9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#ebfbff"/><stop offset="1" stop-color="#88aabe"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#90d5ed" stroke-opacity=".10"/>
+      <circle r="1.5" fill="#abe2f7" fill-opacity=".29"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="gridFade"><path fill="url(#fade)" d="M420 0H840V320H420Z"/><path fill="white" d="M840 0H1280V320H840Z"/></mask>
+    <clipPath id="frame"><rect width="1280" height="320" rx="20"/></clipPath>
+    <g id="joint">
+      <circle r="27" fill="#102c42" stroke="#091b2b" stroke-width="3"/>
+      <circle r="24" fill="url(#edge)"/>
+      <circle r="18" fill="#17344a" stroke="#698fa9" stroke-width="2"/>
+      <path d="M-13 0A13 13 0 0 1 11-7" fill="none" stroke="#6de5dd" stroke-width="2.4" stroke-linecap="round"/>
+      <circle r="8" fill="#44667f"/><circle r="5" fill="#9abace"/>
+      <path d="M-2 2L2-2" stroke="#385871" stroke-width="2"/>
+    </g>
+    <g id="arm" stroke-linejoin="round">
+      <ellipse cx="751" cy="261" rx="63" ry="10" fill="#061a2b" opacity=".65"/>
+      <path d="M731 200H770L775 241H726Z" fill="url(#shell)" stroke="#0a2133" stroke-width="3"/>
+      <path d="M723 229H779V244H723Z" fill="#274c64" stroke="#0b2436" stroke-width="3"/>
+      <path d="M712 242H790L799 253V261H703V253Z" fill="url(#edge)" stroke="#0a2133" stroke-width="3"/>
+      <path d="M705 255H797" stroke="#577f97" stroke-width="2"/>
+      <path d="M726 235H759" stroke="#6ce2dc" stroke-width="3"/>
+      <path d="M735 195C698 154 738 83 788 88Q819 57 848 81L886 107" fill="none" stroke="#081928" stroke-width="8"/>
+      <path d="M735 195C698 154 738 83 788 88Q819 57 848 81L886 107" fill="none" stroke="#507994" stroke-width="2"/>
+      <g transform="translate(751 200) rotate(19)">
+        <path d="M-23 0L-18-124H18L23 0Z" fill="url(#shell)" stroke="#0a2133" stroke-width="3"/>
+        <path d="M-11-97H11L13-34H-13Z" fill="#799fb6"/>
+        <path d="M-7-94H7L8-39H-8Z" fill="#284c66"/>
+        <path d="M0-88V-58" stroke="#82e6e3" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-19-30H19" stroke="#607f99" stroke-width="3"/>
+      </g>
+      <g transform="translate(792 81) rotate(22)">
+        <path d="M0-20H64L84-15H106V15H84L64 20H0Z" fill="url(#edge)" stroke="#0a2133" stroke-width="3"/>
+        <path d="M22-12H64L76-8V-4H22Z" fill="#f3fcff"/>
+        <path d="M30 7H69" stroke="#4e728c" stroke-width="3" stroke-linecap="round"/>
+        <path d="M78-15H89V15H78Z" fill="#18384f"/>
+        <path d="M80-14V14" stroke="#62e0d4" stroke-width="3"/>
+      </g>
+      <use xlink:href="#joint" transform="translate(751 200) scale(1.13)"/>
+      <use xlink:href="#joint" transform="translate(792 81)"/>
+      <g transform="translate(888 120) rotate(54)">
+        <path d="M6-14H37V14H6Z" fill="url(#edge)" stroke="#0a2133" stroke-width="3"/>
+        <rect x="22" y="-16" width="13" height="32" rx="2" fill="#23465c" stroke="#091b2b" stroke-width="2"/>
+        <path d="M24-15V15" stroke="#ffa958" stroke-width="3"/>
+      </g>
+      <use xlink:href="#joint" transform="translate(888 120) scale(.74)"/>
+      <g transform="translate(907 149)">
+        <path d="M-11-5H11V30H-11Z" fill="url(#edge)" stroke="#0a2133" stroke-width="3"/>
+        <path d="M-6 3H6V22H-6Z" fill="#36596f"/>
+        <path d="M7 3H16L25 11V16H19V14L14 10H7ZM7 29H15L20 25V22H26V28L17 36H7Z" fill="#c6d9e3" stroke="#0c2537" stroke-width="2"/>
+      </g>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0H1280V320H0Z" fill="url(#background)"/>
+    <ellipse cx="968" cy="151" rx="357" ry="275" fill="url(#halo)"/>
+    <path d="M0 0H1280V320H0Z" fill="url(#grid)" mask="url(#gridFade)"/>
+    <g stroke="#82d8dd" fill="none">
+      <circle cx="968" cy="165" r="127" stroke-opacity=".23" stroke-dasharray="4 7"/>
+      <path d="M968 28V290M673 261H1263" stroke-opacity=".28"/>
+      <ellipse cx="968" cy="254" rx="87" ry="19" stroke-opacity=".46"/>
+      <ellipse cx="968" cy="254" rx="64" ry="13" stroke-opacity=".5" stroke-dasharray="4 5"/>
+      <path d="M968 206V254M940 189V255M996 189V255" stroke-dasharray="3 5" stroke-opacity=".52"/>
+      <path d="M921 124V111H934M1002 111H1015V124M921 206V219H934M1002 219H1015V206" stroke-width="2.5"/>
+    </g>
+    <use xlink:href="#arm"/>
+    <use xlink:href="#arm" transform="translate(1936 0) scale(-1 1)"/>
+    <g stroke-width="1.5" stroke-linejoin="round">
+      <path d="M939 147L968 131L997 147V182L968 199L939 182Z" fill="#ff8645" stroke="#ffce87"/>
+      <path d="M939 147L968 131L997 147L968 164Z" fill="#ffc16a"/>
+      <path d="M968 164L997 147V182L968 199Z" fill="#e15932"/>
+      <path d="M939 147L968 164L997 147M968 164V199" fill="none" stroke="#ffda91"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <path fill="#65e1d1" d="M60 66L69 48H77L68 66ZM73 66L82 48H90L81 66ZM86 66L95 48H103L94 66Z"/>
+      <text x="118" y="64" fill="#8fe9de" font-size="18" font-weight="bold" letter-spacing="3.3">BIMANUAL MANIPULATION</text>
+      <text x="55" y="165" font-size="99" font-weight="bold" letter-spacing="-5" fill="#f5fbff">RoboTwin<tspan dx="18" fill="#ff9a54">Pro</tspan></text>
+      <path d="M60 198H627M199 224V274M417 224V274" stroke="#60849a" stroke-opacity=".55"/>
+      <g fill="#f5fbff" font-size="34" font-weight="bold">
+        <text x="60" y="248">50</text><text x="237" y="248">2,500</text><text x="455" y="248">7</text>
+      </g>
+      <g fill="#a5c4d6" font-size="18" font-weight="bold" letter-spacing="1.4">
+        <text x="60" y="276">TASKS</text><text x="237" y="276">EVAL CASES</text><text x="455" y="276">PERTURBATIONS</text>
+      </g>
+    </g>
+  </g>
+</svg>
